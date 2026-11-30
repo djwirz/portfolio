@@ -181,6 +181,40 @@
       "case_study": "case-studies/token-keeper.md"
     },
     {
+      "name": "Coverage Check",
+      "one_liner": "Bulk insurance eligibility checks against a rate-limited, unreliable mock payer, with FHIR results, on Kubernetes",
+      "status": "live",
+      "backs": [
+        {
+          "story": "insurance-eligibility-automation",
+          "org": "Kyros",
+          "label": "Monthly insurance eligibility checks"
+        }
+      ],
+      "url": "",
+      "repo": "https://github.com/djwirz/coverage-check",
+      "depth": 3,
+      "skills": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "FHIR",
+        "Kubernetes",
+        "Docker",
+        "Amazon EKS",
+        "AWS CDK",
+        "CI/CD",
+        "Observability"
+      ],
+      "evidence": [
+        "Chaos runs that kill pods mid-batch, with every invariant passing",
+        "Measured in a demo window on AWS EKS, then destroyed",
+        "Dashboard, one trace per check, alerts fired on purpose",
+        "ADRs 0001 to 0014 and a runbook"
+      ],
+      "case_study": "case-studies/coverage-check.md"
+    },
+    {
       "name": "Crapless",
       "one_liner": "A crapless craps table for friends: join by link on a phone, take a seat, pass the dice; play money only",
       "status": "live",
@@ -251,32 +285,6 @@
         "LLM APIs"
       ],
       "evidence": []
-    },
-    {
-      "name": "Coverage Check",
-      "one_liner": "Bulk insurance eligibility checks against an unreliable, rate-limited payer, with FHIR output, on Kubernetes; its members come from the shared synthetic-cohort package",
-      "status": "building",
-      "backs": [
-        {
-          "story": "insurance-eligibility-automation",
-          "org": "Kyros",
-          "label": "Monthly insurance eligibility checks"
-        }
-      ],
-      "url": "",
-      "repo": "https://github.com/djwirz/coverage-check",
-      "depth": 1,
-      "skills": [
-        "Python",
-        "FastAPI",
-        "PostgreSQL",
-        "FHIR",
-        "Kubernetes",
-        "Docker"
-      ],
-      "evidence": [
-        "Correct under chaos on a local Kubernetes cluster while pods are killed"
-      ]
     },
     {
       "name": "synthetic-cohort",
