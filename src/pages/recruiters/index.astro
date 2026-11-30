@@ -6,14 +6,19 @@ const { profile, links } = record;
 const holdfast = projects.find((p) => p.name === "Holdfast");
 const tokenKeeper = projects.find((p) => p.name === "Token Keeper");
 const fhir = projects.find((p) => p.name === "FHIR over MCP");
-const proofs = [holdfast, tokenKeeper, fhir].filter((p) => p !== undefined).map((p) => ({
-  name: p.name,
-  line: p.one_liner,
-  status: STATUS_LABEL[statusOf(p)],
-  href: p.url || `/work/${projectSlug(p.name)}/`,
-  label: p.url ? "Live demo" : "Deep dive",
-  repo: p.repo,
-}));
+const proofs = [holdfast, tokenKeeper, fhir].filter((p) => p !== undefined).map((p) => {
+  // FHIR over MCP's proof is its eval results (spec §5), in the case study once it has shipped.
+  const evals = p === fhir && statusOf(p) === "live" && p.case_study;
+  const deepDive = `/work/${projectSlug(p.name)}/`;
+  return {
+    name: p.name,
+    line: p.one_liner,
+    status: STATUS_LABEL[statusOf(p)],
+    href: evals ? `${deepDive}#the-evidence` : p.url || deepDive,
+    label: evals ? "Eval results" : p.url ? "Live demo" : "Deep dive",
+    repo: p.repo,
+  };
+});
 ---
 <Base title={`Recruiters: ${displayName}, ${profile.target_role}`} description={`Key facts for recruiters: ${profile.target_role}, ${profile.location}, ${profile.availability ?? "remote"}.`}>
   <h1 class="text-3xl font-semibold tracking-tight">Recruiter fast lane</h1>
