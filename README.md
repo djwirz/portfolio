@@ -5,7 +5,7 @@ Dan Wirz's career record and the site built from it. The record (`portfolio.json
 **Status:** slice 4 of 5: live at https://djwirz.withered-smoke-b9b4.workers.dev, not shared until the go-live check (spec §14). Design: [docs/spec.md](docs/spec.md), [docs/artifact-spec.md](docs/artifact-spec.md) and [docs/adr/](docs/adr/).
 
 ## How it fits together
-- **The record:** the [ai-era-job-kit](https://github.com/Vets-Who-Code/ai-era-job-kit)'s portfolio format, with two extra fields (`status`, `backs`) and an `in_flight` list for projects that haven't shipped ([ADR 0006](docs/adr/0006-status-and-backs-fields-and-in-flight-projects.md)).
+- **The record:** the [ai-era-job-kit](https://github.com/Vets-Who-Code/ai-era-job-kit)'s portfolio format, with two extra fields (`status`, `backs`), an `in_flight` list for projects that haven't shipped ([ADR 0006](docs/adr/0006-status-and-backs-fields-and-in-flight-projects.md)) and a `side_projects` list for the ones made for their own sake ([ADR 0009](docs/adr/0009-side-projects-in-their-own-list.md)).
 - **The site:** every page pre-rendered to static HTML with Astro ([ADR 0003](docs/adr/0003-pre-render-every-page-with-astro.md)), hosted on Cloudflare Pages ([ADR 0004](docs/adr/0004-host-on-cloudflare-pages.md)).
 - **The projects:** [Holdfast](https://github.com/djwirz/holdfast), [Token Keeper](https://github.com/djwirz/token-keeper), [FHIR over MCP](https://github.com/djwirz/fhir-over-mcp), [Coverage Check](https://github.com/djwirz/coverage-check) and [holdfast-ex](https://github.com/djwirz/holdfast-ex), each its own repo, plus [synthetic-cohort](https://github.com/djwirz/synthetic-cohort), the synthetic patient data that FHIR over MCP and Coverage Check share.
 
@@ -45,7 +45,7 @@ Node comes from `.nvmrc`, and pnpm from `packageManager`. Response headers are i
 ## Layout
 | Path | What |
 |---|---|
-| `portfolio.json` | The master record (mirrored): profile, links, experience, artifacts, in-flight projects, education |
+| `portfolio.json` | The master record (mirrored): profile, links, experience, artifacts, in-flight projects, side projects, education |
 | `brag/entries/` | Curated, public-safe accomplishments (mirrored) |
 | `brag/inbox/` | Raw pulls; git-ignored, never committed |
 | `case-studies/` | Employer stories, and later one deep dive per project (mirrored) |

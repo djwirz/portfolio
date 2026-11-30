@@ -215,29 +215,6 @@
       "case_study": "case-studies/coverage-check.md"
     },
     {
-      "name": "Crapless",
-      "one_liner": "A crapless craps table for friends: join by link on a phone, take a seat, pass the dice; play money only",
-      "status": "live",
-      "backs": [],
-      "url": "https://crapless.onrender.com",
-      "repo": "https://github.com/djwirz/crapless",
-      "depth": 3,
-      "skills": [
-        "Python",
-        "FastAPI",
-        "TypeScript",
-        "React",
-        "WebSockets",
-        "CI/CD"
-      ],
-      "evidence": [
-        "House edge of every bet checked against textbook values",
-        "Server and two-phone browser tests in CI",
-        "ADRs 0001 to 0009 and a runbook"
-      ],
-      "case_study": "case-studies/crapless.md"
-    },
-    {
       "name": "bid-storm",
       "one_liner": "A Go load generator that records every stage of a storm of auction bids against a local Holdfast, then checks the recording; a live page shows a recorded storm and sweeps",
       "status": "live",
@@ -354,7 +331,32 @@
       "evidence": []
     }
   ],
-  "_artifacts_note": "Live public projects (deployed, depth 2 or more) go in artifacts. Projects still being built or planned go in in_flight, which the kit's scripts ignore, so planned work never counts as proof (portfolio repo ADR 0006). Employer stories live in case-studies/ and are not artifacts.",
+  "side_projects": [
+    {
+      "name": "Crapless",
+      "one_liner": "A crapless craps table for friends: join by link on a phone, take a seat, pass the dice; play money only",
+      "status": "live",
+      "backs": [],
+      "url": "https://crapless.onrender.com",
+      "repo": "https://github.com/djwirz/crapless",
+      "depth": 3,
+      "skills": [
+        "Python",
+        "FastAPI",
+        "TypeScript",
+        "React",
+        "WebSockets",
+        "CI/CD"
+      ],
+      "evidence": [
+        "House edge of every bet checked against textbook values",
+        "Server and two-phone browser tests in CI",
+        "ADRs 0001 to 0009 and a runbook"
+      ],
+      "case_study": "case-studies/crapless.md"
+    }
+  ],
+  "_artifacts_note": "Live public projects (deployed, depth 2 or more) go in artifacts. Projects still being built or planned go in in_flight, which the kit's scripts ignore, so planned work never counts as proof (portfolio repo ADR 0006). Employer stories live in case-studies/ and are not artifacts. Side projects (made for their own sake, not backing the career story) go in side_projects, which the kit's scripts also ignore (portfolio repo ADR 0009).",
   "education_line": "Hack Reactor, 2016. Chemistry and Biology coursework, University of Wisconsin–Madison, 2008–2012. About three years of research in the Biophysics Instrumentation Facility; co-author with Darrell R. McCaslin of the poster \"Exploitation of Variable Pathlength Spectroscopy for the Spectroscopic Characterization and Quantitation of Proteins and Peptides\".",
   "education": {
     "institution": "University of Wisconsin–Madison",

@@ -25,6 +25,7 @@ export const GET: APIRoute = ({ site }) => {
     ...projects.map((p) => `- [${p.name}](${url(`/work/${projectSlug(p.name)}/`)}) (${STATUS_LABEL[statusOf(p)]}): ${p.one_liner}.${p.repo ? ` Code: ${p.repo}` : ""}`),
     "",
     "## Pages",
+    `- [Workbench](${url("/workbench/")}): side projects, separate from the work above`,
     `- [Recruiter fast lane](${url("/recruiters/")}): key facts and contact`,
     `- [Résumé](${url("/resume/")})`,
     `- [About](${url("/about/")})`,

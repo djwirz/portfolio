@@ -32,6 +32,7 @@ All five slices are done (spec §13): live at https://djwirz.withered-smoke-b9b4
 - `brag/inbox/` is git-ignored and never committed. Only curated entries (`status: curated`) feed the site.
 - No phone number anywhere in the repo or on the site. The email comes only from `profile.email` (ADR 0005).
 - Projects that aren't deployed go in `in_flight[]`, never in `artifacts[]` (ADR 0006). A project moves to `artifacts[]` in the PR that makes it depth 2, live, with a case study.
+- Side projects (made for their own sake, backing no story) go in `side_projects[]` and show only on /workbench/, never on the résumé (ADR 0009). One is listed once it has a repo.
 - Every `highlights` ref in `portfolio.json` must match a `### heading` in `brag/entries` (file#slug), and every `backs[].story` a file in `case-studies/`.
 
 - **Keep the tooling small** (ADR 0007): lean on Astro's schemas, the kit's scorer and Cloudflare's Git integration before writing a script or a CI job.

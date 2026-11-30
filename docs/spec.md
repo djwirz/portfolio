@@ -47,6 +47,7 @@ Fields the site needs that the record doesn't have yet (`status`, `backs`, `in_f
 
 ### Additions to the kit's format (ADR 0006)
 - **`status`** and **`backs`** on every project entry.
+- **`side_projects[]`**: projects made for their own sake, shown only on /workbench/ and ignored by the kit like `in_flight[]` ([ADR 0009](adr/0009-side-projects-in-their-own-list.md)).
 - **`in_flight[]`**: Building, Planned and Next projects, with the same entry shape as `artifacts[]`. The kit's scripts ignore it, so planned work never reaches a résumé, LinkedIn score or screen grade as proof. A project moves to `artifacts[]` when it's deployed.
 
 An entry, for example:
@@ -71,6 +72,7 @@ Skill names on cards use the same names as the résumé (the kit's lexicon), so 
 |---|---|---|
 | **Home** `/` | One H1 with the role ("Senior Software Engineer"), "Eau Claire, WI · remote", a two-line summary, buttons for "See the work" (/work/) and "Recruiter fast lane" (/recruiters/), the project cards in lineup order | `profile`, `artifacts`, `in_flight` |
 | **/work/** | Every project as a card, live ones first, then Building, Planned, Next | `artifacts`, `in_flight` |
+| **/workbench/** | Side projects as cards, kept apart from the work (ADR 0009). Linked in the header after Work | `side_projects` |
 | **/work/&lt;slug&gt;/** | The project's deep dive: its case study (kit `templates/case-study.md`: outcome-first title; live, code and skills line; context, role and constraints, key decisions with ADR links, what went wrong, result; evidence). In-flight projects get a short page: the one-liner, the status, what it backs, the repo and its spec | `case-studies/<slug>.md`, the entry |
 | **/experience/&lt;slug&gt;/** | An employer story (the nine case studies in the record), with a "Proved in public by" line linking back to the projects that back it | `case-studies/<story>.md`, reverse of `backs` |
 | **/resume/** | HTML résumé, generated from the record, that prints to PDF. Email, no phone. Projects from `artifacts[]` only. It's the **generic** résumé someone finds on the site: every default highlight, no length target. Tailored résumés for a posting are made with the kit, outside this repo | `profile`, `experience` with `highlights` → `brag/entries`, `artifacts`, `education` |
@@ -81,7 +83,7 @@ Skill names on cards use the same names as the résumé (the kit's lexicon), so 
 | **/reading/** | Recent reads, technical or just thought-provoking, each with a few thoughts. Linked from /about/ and the footer | `reading/*.md` (site content written in this repo, not part of the mirrored record) |
 | *Later:* /shipped/, /decisions/, /writing/ | A Shipped log of curated wins with a public proof link, once Friday Setup is in use (ADR 0007); an index of every ADR across the project repos; case-study posts (phase 8) | `brag/entries`, each repo's `docs/adr/` |
 
-Every page has the same header (Work, Résumé, Recruiters, About, Contact) and a footer linking to GitHub, LinkedIn and /contact/, so every page has a contact path and a résumé link.
+Every page has the same header (Work, Workbench, Résumé, Recruiters, About, Contact) and a footer linking to GitHub, LinkedIn and /contact/, so every page has a contact path and a résumé link.
 
 ### A project card
 | Shows | From |
