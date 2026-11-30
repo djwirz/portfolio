@@ -181,6 +181,40 @@
       "case_study": "case-studies/token-keeper.md"
     },
     {
+      "name": "FHIR over MCP",
+      "one_liner": "A read-only, patient-scoped MCP server over synthetic FHIR data, with an eval suite that checks every claim in an agent's structured answer",
+      "status": "live",
+      "backs": [
+        {
+          "story": "walgreens-fhir-integration",
+          "org": "Propeller Health",
+          "label": "Walgreens FHIR integration"
+        }
+      ],
+      "url": "",
+      "repo": "https://github.com/djwirz/fhir-over-mcp",
+      "depth": 3,
+      "skills": [
+        "Python",
+        "MCP",
+        "FHIR",
+        "Evals",
+        "LLM APIs",
+        "AWS Lambda",
+        "OpenTelemetry",
+        "CI/CD",
+        "Observability"
+      ],
+      "evidence": [
+        "Two Claude models on 55 questions, three attempts each, scored against answers computed from the data",
+        "CI checks the eval itself with an agent that knows the answers and one that always says not recorded",
+        "Deployed to AWS Lambda behind a token, from main, with a smoke test",
+        "One question traced end to end; Grafana alerts fired on purpose",
+        "ADRs 0001 to 0015 and a runbook"
+      ],
+      "case_study": "case-studies/fhir-over-mcp.md"
+    },
+    {
       "name": "Coverage Check",
       "one_liner": "Bulk insurance eligibility checks against a rate-limited, unreliable mock payer, with FHIR results, on Kubernetes",
       "status": "live",
@@ -241,29 +275,6 @@
   ],
   "in_flight": [
     {
-      "name": "FHIR over MCP",
-      "one_liner": "A read-only, patient-scoped MCP server over synthetic FHIR data, with an eval suite that checks every claim; its patients come from the shared synthetic-cohort package",
-      "status": "building",
-      "backs": [
-        {
-          "story": "walgreens-fhir-integration",
-          "org": "Propeller Health",
-          "label": "Walgreens FHIR integration"
-        }
-      ],
-      "url": "",
-      "repo": "https://github.com/djwirz/fhir-over-mcp",
-      "depth": 1,
-      "skills": [
-        "Python",
-        "MCP",
-        "FHIR",
-        "Evals",
-        "LLM APIs"
-      ],
-      "evidence": []
-    },
-    {
       "name": "synthetic-cohort",
       "one_liner": "One byte-reproducible set of synthetic Synthea patients and made-up insurance coverage, for FHIR over MCP and Coverage Check to share",
       "status": "building",
@@ -276,7 +287,11 @@
         "Synthea",
         "FHIR"
       ],
-      "evidence": []
+      "evidence": [
+        "Released as v0.2.0; FHIR over MCP and Coverage Check install it from a pinned tag",
+        "A test checks each generated file against its recorded hash",
+        "ADRs 0001 to 0004, with CI"
+      ]
     },
     {
       "name": "holdfast-ex",
