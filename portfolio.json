@@ -354,6 +354,20 @@
         "ADRs 0001 to 0009 and a runbook"
       ],
       "case_study": "case-studies/crapless.md"
+    },
+    {
+      "name": "moonclock",
+      "one_liner": "A glowing moon and sun-time wall clock, simulated in the browser first",
+      "status": "planned",
+      "backs": [],
+      "url": "",
+      "repo": "https://github.com/djwirz/moonclock",
+      "depth": 0,
+      "skills": [
+        "Python",
+        "MicroPython"
+      ],
+      "evidence": []
     }
   ],
   "_artifacts_note": "Live public projects (deployed, depth 2 or more) go in artifacts. Projects still being built or planned go in in_flight, which the kit's scripts ignore, so planned work never counts as proof (portfolio repo ADR 0006). Employer stories live in case-studies/ and are not artifacts. Side projects (made for their own sake, not backing the career story) go in side_projects, which the kit's scripts also ignore (portfolio repo ADR 0009).",
