@@ -1,0 +1,17 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { displayName, sideProjects } from "../../lib/record";
+---
+<Base
+  title={`Workbench: side projects by ${displayName}`}
+  description="Side projects made for their own sake, kept separate from the work that backs the career story."
+>
+  <h1 class="text-3xl font-semibold tracking-tight">Workbench</h1>
+  <p class="mt-3 max-w-2xl text-muted-foreground">
+    Things I'm noodling on for their own sake. They don't retell employer work, so they're kept apart from <a href="/work/" class="underline underline-offset-2">the work</a> and left off my résumé.
+  </p>
+  <div class="mt-8 grid gap-4 sm:grid-cols-2">
+    {sideProjects.map((project) => <ProjectCard project={project} level={2} />)}
+  </div>
+</Base>

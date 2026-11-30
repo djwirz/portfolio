@@ -46,6 +46,7 @@ const Record = z.looseObject({
   ),
   artifacts: z.array(Project).default([]),
   in_flight: z.array(Project).default([]),
+  side_projects: z.array(Project).default([]),
   education_line: z.string().optional(),
 });
 
@@ -110,15 +111,22 @@ function load() {
   for (const p of record.in_flight) {
     if (!p.status || p.status === "live" || p.depth > 1) problems.push(`in_flight: ${p.name} must be building, planned or next, at depth 0 or 1 (ADR 0006)`);
   }
+  // Side projects (ADR 0009) are for their own sake: they back no story, and "live" means deployed.
+  for (const p of record.side_projects) {
+    if (!p.status || (p.status === "live" ? p.depth < 2 : p.depth > 1)) {
+      problems.push(`side_projects: ${p.name} needs a status: "live" at depth 2 or more, otherwise depth 0 or 1 (ADR 0009)`);
+    }
+    if (p.backs.length) problems.push(`side_projects: ${p.name} backs a story, so it belongs in artifacts or in_flight (ADR 0009)`);
+  }
   for (const p of [...record.artifacts, ...record.in_flight]) {
     for (const b of p.backs) {
       if (!stories.has(b.story)) problems.push(`${p.name}: backs "${b.story}", but there's no case-studies/${b.story}.md`);
     }
   }
 
-  for (const a of record.artifacts) {
+  for (const a of [...record.artifacts, ...record.side_projects]) {
     const file = a.case_study ? base(a.case_study).replace(/\.md$/, "") : "";
-    if (file && !stories.has(file)) problems.push(`artifacts: ${a.name}'s case_study "${a.case_study}" doesn't exist`);
+    if (file && !stories.has(file)) problems.push(`${a.name}'s case_study "${a.case_study}" doesn't exist`);
   }
 
   if (problems.length) throw new Error(`The record has problems:\n- ${problems.join("\n- ")}`);
@@ -142,14 +150,24 @@ export const projectSlug = (name: string) => slug(name);
 export const statusOf = (p: Project): Status => p.status ?? "planned";
 
 /** Live projects first, then building, planned, next; lineup order within each. */
-export const projects: Project[] = [...record.artifacts, ...record.in_flight]
-  .map((p, i) => ({ p, i }))
-  .sort((a, b) => STATUS_ORDER[statusOf(a.p)] - STATUS_ORDER[statusOf(b.p)] || a.i - b.i)
-  .map(({ p }) => p);
+const byStatus = (list: Project[]): Project[] =>
+  list
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => STATUS_ORDER[statusOf(a.p)] - STATUS_ORDER[statusOf(b.p)] || a.i - b.i)
+    .map(({ p }) => p);
+
+/** The work: the projects behind the career story. Home, /work/, /recruiters/ and llms.txt show these. */
+export const projects = byStatus([...record.artifacts, ...record.in_flight]);
+
+/** Side projects, shown only on /workbench/ (ADR 0009). */
+export const sideProjects = byStatus(record.side_projects);
+
+/** Every project with its own /work/<slug>/ page. */
+export const allProjects = [...projects, ...sideProjects];
 
 /** Case-study file names (without .md) that are project deep dives, not employer stories. */
 export const projectStories = new Set(
-  projects.flatMap((p) => (p.case_study ? [base(p.case_study).replace(/\.md$/, "")] : [])),
+  allProjects.flatMap((p) => (p.case_study ? [base(p.case_study).replace(/\.md$/, "")] : [])),
 );
 
 /** Projects whose "backs" names this employer story. */
