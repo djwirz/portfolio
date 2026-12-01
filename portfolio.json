@@ -271,6 +271,37 @@
         "ADRs 0001 to 0009"
       ],
       "case_study": "case-studies/bid-storm.md"
+    },
+    {
+      "name": "holdfast-ex",
+      "one_liner": "Holdfast's problem solved again in Elixir/OTP: one process per auction, an append-only event log, holds derived from state, live on Railway",
+      "status": "live",
+      "backs": [
+        {
+          "story": "real-time-bidding-stripe-holds",
+          "org": "HYP",
+          "label": "Stripe holds and real-time bidding, told a second way"
+        }
+      ],
+      "url": "https://holdfast-ex-production.up.railway.app",
+      "repo": "https://github.com/djwirz/holdfast-ex",
+      "depth": 3,
+      "skills": [
+        "Elixir",
+        "OTP",
+        "Event sourcing",
+        "PostgreSQL",
+        "Stripe",
+        "OpenTelemetry",
+        "CI/CD"
+      ],
+      "evidence": [
+        "Property tests of the pure core, shown to catch a deliberately broken rule",
+        "Holdfast's page and storm run against two clustered nodes, with the invariants checked from the log",
+        "One bid's trace across two nodes; four alerts each fired on purpose, with a runbook",
+        "ADRs 0001 to 0022"
+      ],
+      "case_study": "case-studies/holdfast-ex.md"
     }
   ],
   "in_flight": [
@@ -291,32 +322,6 @@
         "Released as v0.2.0; FHIR over MCP and Coverage Check install it from a pinned tag",
         "A test checks each generated file against its recorded hash",
         "ADRs 0001 to 0004, with CI"
-      ]
-    },
-    {
-      "name": "holdfast-ex",
-      "one_liner": "Holdfast's problem solved again in Elixir/OTP: one process per auction, an append-only event log, holds derived from state",
-      "status": "building",
-      "backs": [
-        {
-          "story": "real-time-bidding-stripe-holds",
-          "org": "HYP",
-          "label": "Stripe holds and real-time bidding, told a second way"
-        }
-      ],
-      "url": "",
-      "repo": "https://github.com/djwirz/holdfast-ex",
-      "depth": 1,
-      "skills": [
-        "Elixir",
-        "OTP",
-        "Event sourcing",
-        "PostgreSQL",
-        "Stripe"
-      ],
-      "evidence": [
-        "Property tests of the pure core",
-        "Holdfast's page and storm run against it, with payments still a stand-in"
       ]
     },
     {
