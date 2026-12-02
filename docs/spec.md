@@ -48,7 +48,7 @@ Fields the site needs that the record doesn't have yet (`status`, `backs`, `in_f
 ### Additions to the kit's format (ADR 0006)
 - **`status`** and **`backs`** on every project entry.
 - **`side_projects[]`**: projects made for their own sake, shown only on /workbench/ and ignored by the kit like `in_flight[]` ([ADR 0009](adr/0009-side-projects-in-their-own-list.md)).
-- **`in_flight[]`**: Building, Planned and Next projects, with the same entry shape as `artifacts[]`. The kit's scripts ignore it, so planned work never reaches a résumé, LinkedIn score or screen grade as proof. A project moves to `artifacts[]` when it's deployed.
+- **`in_flight[]`**: Released (tagged and used, not deployed; [ADR 0010](adr/0010-released-status-for-tagged-projects.md)), Building, Planned and Next projects, with the same entry shape as `artifacts[]`. The kit's scripts ignore it, so planned work never reaches a résumé, LinkedIn score or screen grade as proof. A project moves to `artifacts[]` when it's deployed.
 
 An entry, for example:
 ```json
@@ -71,7 +71,7 @@ Skill names on cards use the same names as the résumé (the kit's lexicon), so 
 | Page | What's on it | Comes from |
 |---|---|---|
 | **Home** `/` | One H1 with the role ("Senior Software Engineer"), "Eau Claire, WI · remote", a two-line summary, buttons for "See the work" (/work/) and "Recruiter fast lane" (/recruiters/), the project cards in lineup order | `profile`, `artifacts`, `in_flight` |
-| **/work/** | Every project as a card, live ones first, then Building, Planned, Next | `artifacts`, `in_flight` |
+| **/work/** | Every project as a card, live ones first, then Released, Building, Planned, Next | `artifacts`, `in_flight` |
 | **/workbench/** | Side projects as cards, kept apart from the work (ADR 0009). Linked in the header after Work | `side_projects` |
 | **/work/&lt;slug&gt;/** | The project's deep dive: its case study (kit `templates/case-study.md`: outcome-first title; live, code and skills line; context, role and constraints, key decisions with ADR links, what went wrong, result; evidence). In-flight projects get a short page: the one-liner, the status, what it backs, the repo and its spec | `case-studies/<slug>.md`, the entry |
 | **/experience/&lt;slug&gt;/** | An employer story (the nine case studies in the record), with a "Proved in public by" line linking back to the projects that back it | `case-studies/<story>.md`, reverse of `backs` |
@@ -89,7 +89,7 @@ Every page has the same header (Work, Workbench, Résumé, Recruiters, About, Co
 | Shows | From |
 |---|---|
 | Name and one line | `name`, `one_liner` |
-| Status badge: Live · Building · Planned · Next | `status` |
+| Status badge: Live · Released · Building · Planned · Next | `status` |
 | "Backs: Stripe holds and real-time bidding at HYP" → /experience/&lt;story&gt;/ | `backs` |
 | Stack tags | `skills` |
 | Up to three proof bullets | `evidence` |

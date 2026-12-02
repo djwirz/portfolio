@@ -47,12 +47,13 @@ const spec = project.repo ? `${project.repo}/blob/main/docs/spec.md` : "";
       <p>{project.one_liner}.</p>
       <p>
         Status: <strong>{STATUS_LABEL[status]}</strong>.
+        {status === "released" && " It's tagged and released, and other projects here install it from a pinned tag. It isn't deployed anywhere: it's data, not a service."}
         {status === "building" && " It's being built in thin slices, one pull request each, starting from a written spec and decision records."}
         {status === "planned" && " The spec and decision records are written; the build hasn't started."}
         {status === "next" && " It's next in line and not planned yet."}
-        {" "}The full deep dive comes when it ships.
+        {status !== "released" && " The full deep dive comes when it ships."}
       </p>
-      {project.skills.length > 0 && <p>Planned stack: {project.skills.join(", ")}.</p>}
+      {project.skills.length > 0 && <p>{status === "released" ? "Stack" : "Planned stack"}: {project.skills.join(", ")}.</p>}
     </div>
   )}
 </Base>

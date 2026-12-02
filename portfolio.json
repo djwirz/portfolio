@@ -308,7 +308,7 @@
     {
       "name": "synthetic-cohort",
       "one_liner": "One byte-reproducible set of synthetic Synthea patients and made-up insurance coverage, for FHIR over MCP and Coverage Check to share",
-      "status": "building",
+      "status": "released",
       "backs": [],
       "url": "",
       "repo": "https://github.com/djwirz/synthetic-cohort",
@@ -320,6 +320,7 @@
       ],
       "evidence": [
         "Released as v0.2.0; FHIR over MCP and Coverage Check install it from a pinned tag",
+        "Tagged v0.1.0 and v0.2.0; v0.2.0 adds one hand-written instruction-like text for a prompt-injection eval",
         "A test checks each generated file against its recorded hash",
         "ADRs 0001 to 0004, with CI"
       ]
