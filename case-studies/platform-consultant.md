@@ -22,7 +22,7 @@
 
 **What went wrong.** The gap between what partners' leaders wanted and what their teams could use produced a steady stream of one-off reports, a "wild west" of formats. The Bluetooth SDK ran into a mobile Bluetooth ecosystem that wasn't ready for devices like ours.
 
-**Result.** I supported a few dozen programs and partners, built the Walgreens FHIR integration, and moved several partners from files to the API. After ResMed's acquisition the partnership work changed shape, and the role was folded back into full-stack engineering. Back on the provider side, I worked on making Propeller's provider portal run inside Epic, whose desktop client showed embedded apps through old Internet Explorer: Babel for old IE while the portal moved from AngularJS to React, with Redux keeping the state for a provider's whole patient list.
+**Result.** I supported a few dozen programs and partners, built the Walgreens FHIR integration, and moved several partners from files to the API. After ResMed's acquisition the partnership work changed shape, and the role was folded back into full-stack engineering. Back on the provider side, I was one of the team working on the provider portal's move from AngularJS to React.
 
 ## The evidence
 - Partner map: sales or program-management intake → scoping → standalone stack, report, or API/webhook onboarding

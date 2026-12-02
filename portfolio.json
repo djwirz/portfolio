@@ -6,7 +6,7 @@
     "headline": "Senior software engineer who makes other people's systems work with yours: healthcare integrations, payments and legacy modernization",
     "target_role": "Senior Software Engineer",
     "onet_code": "15-1252.00",
-    "summary": "I make other people's systems work with yours, in places where mistakes cost money or care. At Propeller Health I connected a Class II medical-device platform to Walgreens and Express Scripts and helped make its provider portal work inside Epic; at HYP I was one of two founding engineers on a real-time auction platform where no bid counted until a Stripe hold guaranteed it; at Kyros I automated monthly insurance eligibility checks for 1,000–2,000 patients. I work across backend, frontend, data and AWS, and I'm usually the engineer translating between partners, founders or operations staff and the code.",
+    "summary": "I make other people's systems work with yours, in places where mistakes cost money or care. At Propeller Health I connected a Class II medical-device platform to Walgreens and Express Scripts; at HYP I was one of two founding engineers on a real-time auction platform where no bid counted until a Stripe hold guaranteed it; at Kyros I automated monthly insurance eligibility checks for 1,000–2,000 patients. I work across backend, frontend, data and AWS, and I'm usually the engineer translating between partners, founders or operations staff and the code.",
     "location": "Eau Claire, WI",
     "availability": "Full time, open to contract. Can start any time. Ideally remote, willing to discuss.",
     "email": "djwirz@gmail.com"
@@ -65,8 +65,8 @@
       "start": "2019-09",
       "end": "2021-10",
       "highlights": [
-        "brag/entries/2021-10-31.md#made-the-provider-portal-work-inside-epic-s-legacy-internet-explorer-environment",
-        "brag/entries/2021-10-31.md#supported-a-few-dozen-research-and-clinical-programs-usually-15-20-at-a-time"
+        "brag/entries/2021-10-31.md#supported-a-few-dozen-research-and-clinical-programs-usually-15-20-at-a-time",
+        "brag/entries/2021-10-31.md#helped-make-the-provider-portal-work-inside-epic-s-legacy-internet-explorer-environment"
       ]
     },
     {
@@ -329,11 +329,6 @@
       "one_liner": "A SMART on FHIR app showing asthma and COPD patients' controller and rescue medication use, with an AI summary measured by evals",
       "status": "next",
       "backs": [
-        {
-          "story": "platform-consultant",
-          "org": "Propeller Health",
-          "label": "Provider portal and Epic"
-        },
         {
           "story": "walgreens-fhir-integration",
           "org": "Propeller Health",

@@ -136,7 +136,7 @@ The judgment pass (the VWC Portfolio Checklist, read live when the scorer runs) 
 | **FHIR over MCP** | Building (slice 1 when this was planned) | `in_flight` | 1 | Propeller: Walgreens FHIR → `walgreens-fhir-integration` |
 | **Coverage Check** | Planned (PR #1 open when this was planned) | `in_flight` | 0 | Kyros: eligibility checks → `insurance-eligibility-automation` |
 | **holdfast-ex** | Planned (PR #1 open when this was planned) | `in_flight` | 0 | HYP, told a second way → `real-time-bidding-stripe-holds` |
-| **Respiratory view** | Next (not planned yet) | `in_flight` | 0 | Propeller: the provider portal and Epic → `platform-consultant`; inhaler data → `walgreens-fhir-integration` |
+| **Respiratory view** | Next (not planned yet) | `in_flight` | 0 | Propeller: inhaler data → `walgreens-fhir-integration` |
 
 As Dan put it: most of the FHIR work is Propeller's, and the billing and eligibility projects are Kyros's.
 
@@ -198,7 +198,7 @@ The site is being built to get the structure in place; **it isn't being shared w
 1. **The read-through** of the mirrored record isn't a gate on any slice. It's a blocking item in the go-live check.
 2. **One source of truth:** `documents/portfolio/` stays the one place the record is edited, and this repo mirrors it with one copy command (ADR 0002, ADR 0007). No second copy to keep up by hand.
 3. **URLs:** a missing URL (Token Keeper's live demo, for one) doesn't block a slice. The card shows only the links that exist, and filling them is a go-live item.
-4. **Respiratory view backs Propeller** (`platform-consultant` for the provider portal and Epic, `walgreens-fhir-integration` for the inhaler data). Most of the FHIR work is Propeller's; the billing and eligibility projects are Kyros's.
+4. **Respiratory view backs Propeller** (`walgreens-fhir-integration`, for the inhaler data). Most of the FHIR work is Propeller's; the billing and eligibility projects are Kyros's.
 5. **Availability**, for /recruiters/ and `profile.availability`: full time, open to contract, can start any time, ideally remote but willing to discuss.
 6. **The Shipped log** was planned as structure now. ADR 0007 moved it to Later, since there's nothing to show until Friday Setup is in use.
 7. **Domain:** free tiers only. The site stays on its `workers.dev` address (ADR 0008 moved it from Pages).
