@@ -175,7 +175,7 @@
       "evidence": [
         "Concurrency test of the refresh lease",
         "Alarm drills fired live against the deployed stack",
-        "ADRs 0001 to 0019",
+        "ADRs 0001 to 0020",
         "CI with OIDC deploys"
       ],
       "case_study": "case-studies/token-keeper.md"
@@ -268,7 +268,7 @@
       "evidence": [
         "Checks over a published recording, each with what it can't show",
         "CI storms a pinned Holdfast and requires a broken copy to fail",
-        "ADRs 0001 to 0009"
+        "ADRs 0001 to 0015"
       ],
       "case_study": "case-studies/bid-storm.md"
     },
@@ -367,7 +367,7 @@
       "evidence": [
         "House edge of every bet checked against textbook values",
         "Server and two-phone browser tests in CI",
-        "ADRs 0001 to 0009 and a runbook"
+        "ADRs 0001 to 0010 and a runbook"
       ],
       "case_study": "case-studies/crapless.md"
     },
