@@ -9,7 +9,7 @@ const Backs = z.object({ story: z.string(), org: z.string(), label: z.string() }
 const Project = z.looseObject({
   name: z.string(),
   one_liner: z.string(),
-  status: z.enum(["live", "building", "planned", "next"]).optional(),
+  status: z.enum(["live", "released", "building", "planned", "next"]).optional(),
   backs: z.array(Backs).default([]),
   url: z.string().default(""),
   repo: z.string().default(""),
@@ -109,7 +109,7 @@ function load() {
     if (a.status !== "live" || a.depth < 2) problems.push(`artifacts: ${a.name} must be status "live" at depth 2 or more (ADR 0006)`);
   }
   for (const p of record.in_flight) {
-    if (!p.status || p.status === "live" || p.depth > 1) problems.push(`in_flight: ${p.name} must be building, planned or next, at depth 0 or 1 (ADR 0006)`);
+    if (!p.status || p.status === "live" || p.depth > 1) problems.push(`in_flight: ${p.name} must be released, building, planned or next, at depth 0 or 1 (ADR 0006, ADR 0010)`);
   }
   // Side projects (ADR 0009) are for their own sake: they back no story, and "live" means deployed.
   for (const p of record.side_projects) {
@@ -142,14 +142,14 @@ export const displayName = record.profile.preferred_name
 
 // --- Projects and stories, for the pages (spec §5) ---
 
-const STATUS_ORDER = { live: 0, building: 1, planned: 2, next: 3 } as const;
-export const STATUS_LABEL = { live: "Live", building: "Building", planned: "Planned", next: "Next" } as const;
+const STATUS_ORDER = { live: 0, released: 1, building: 2, planned: 3, next: 4 } as const;
+export const STATUS_LABEL = { live: "Live", released: "Released", building: "Building", planned: "Planned", next: "Next" } as const;
 export type Status = keyof typeof STATUS_LABEL;
 
 export const projectSlug = (name: string) => slug(name);
 export const statusOf = (p: Project): Status => p.status ?? "planned";
 
-/** Live projects first, then building, planned, next; lineup order within each. */
+/** Live projects first, then released, building, planned, next; lineup order within each. */
 const byStatus = (list: Project[]): Project[] =>
   list
     .map((p, i) => ({ p, i }))
