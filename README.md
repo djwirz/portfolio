@@ -60,3 +60,6 @@ Node comes from `.nvmrc`, and pnpm from `packageManager`. Response headers are i
 
 ## Checks
 CI runs gitleaks and `pnpm build` on every PR. The kit's portfolio scorer checks the live site from slice 4 (ADR 0007).
+
+## License
+The code is MIT licensed ([LICENSE](LICENSE)). The career record, the case studies, the resume PDF and the writing on the site are copyright djwirz, all rights reserved: you can read and link to them, but not republish them (ADR 0014).
