@@ -21,7 +21,7 @@ pnpm build      # astro check, then the static site in dist/
 `pnpm build` also checks the record (`src/lib/record.ts`): it fails on a schema error, a phone number, a brag file that isn't curated, a highlight ref with no matching brag heading, a `backs` story with no case study, or a project in the wrong list (ADR 0006).
 
 ## The record
-The record (`portfolio.json`, `brag/entries/`, `case-studies/`, `decisions/`) lives in this repo and nowhere else (ADR 0013). `~/projects/documents/portfolio` is a symlink to `~/projects/portfolio-record`, a checkout of this repo that stays on `main`, so the old path keeps working: edit there, or on any branch of this repo. Until the symlink is in place, see [docs/record-migration.md](docs/record-migration.md).
+The record (`portfolio.json`, `brag/entries/`, `case-studies/`, `decisions/`) lives in this repo and nowhere else (ADR 0013). `~/projects/documents/portfolio` is a symlink to `~/projects/portfolio-record`, a checkout of this repo that stays on `main`, so the old path keeps working: edit there, or on any branch of this repo.
 
 ```bash
 pnpm record:status    # in sync, or the record files that differ from origin/main, plus warnings about the record checkout

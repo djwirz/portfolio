@@ -17,9 +17,9 @@ RECORD_PATHS="portfolio.json brag/entries case-studies decisions"
 
 die() { printf '%s\n' "$*" >&2; exit 2; }
 
-[ -f "$SRC/portfolio.json" ] || die "Record not found: $SRC (no portfolio.json). Set RECORD_SRC to the record checkout. If ~/projects/documents/portfolio is still a plain folder, see docs/record-migration.md."
+[ -f "$SRC/portfolio.json" ] || die "Record not found: $SRC (no portfolio.json). Set RECORD_SRC to the record checkout."
 SRC=$(cd -P "$SRC" && pwd)
-[ "$(git -C "$SRC" rev-parse --show-toplevel 2>/dev/null)" = "$SRC" ] || die "$SRC is not the root of a git checkout of this repo. See docs/record-migration.md."
+[ "$(git -C "$SRC" rev-parse --show-toplevel 2>/dev/null)" = "$SRC" ] || die "$SRC is not the root of a git checkout of this repo."
 ROOT=$SRC
 cd "$ROOT"
 
