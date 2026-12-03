@@ -1,6 +1,6 @@
 # Thousands of insurance checks against a payer that fails: one shared limit, exactly one result each
 
-**Live:** built and measured; nothing is left running, since it was brought up on AWS for a demo window, then destroyed · **Code:** https://github.com/djwirz/coverage-check · **Skills proven:** Python, FastAPI, PostgreSQL, FHIR, Kubernetes, Docker, Amazon EKS, AWS CDK, CI/CD, Observability
+**Status:** Built and measured; nothing is left running, since it was brought up on AWS for a demo window, then destroyed · **Code:** https://github.com/djwirz/coverage-check · **Skills proven:** Python, FastAPI, PostgreSQL, FHIR, Kubernetes, Docker, Amazon EKS, AWS CDK, CI/CD, Observability
 
 ![Dashboard during a chaos run: the payer's requests a second stay under its limit while checks move from queued to done or exception](https://raw.githubusercontent.com/djwirz/coverage-check/main/docs/images/dashboard.gif)
 
