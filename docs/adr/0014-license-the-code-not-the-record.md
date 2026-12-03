@@ -1,7 +1,7 @@
 # 14. MIT for the code, all rights reserved for the record and writing
 
 Date: 2026-12-03
-Status: Accepted
+Status: Accepted. Superseded by ADR 0015 (the file layout, not the intent).
 
 ## Context
 This repo holds both the site's code and Dan's career record, case studies and résumé. The other project repos are MIT. The portfolio repo is pinned on the GitHub profile, and a public repo with no licence reads as unfinished (the kit's GitHub scorer flags it). But the record and the writing are Dan's own account of their work, not something to hand out for reuse, and a licence once published is hard to take back.
