@@ -1,9 +1,13 @@
 ---
 import Base from "../layouts/Base.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import { record, displayName, projects } from "../lib/record";
+import { record, displayName, projects, projectSlug, statusOf } from "../lib/record";
 
 const { profile, links } = record;
+// Planned and next projects have a spec and no code yet: listed under "Next", not as work.
+const isNext = (p: (typeof projects)[number]) => ["planned", "next"].includes(statusOf(p));
+const work = projects.filter((p) => !isNext(p));
+const next = projects.filter(isNext);
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -32,7 +36,17 @@ const person = {
       Each public project rebuilds a problem from my employer work that can't be shown, with a spec, decisions written down, tests and CI. The live ones are deployed. The exception is synthetic-cohort, the synthetic patient data that projects here share.
     </p>
     <div class="mt-6 grid gap-4 sm:grid-cols-2">
-      {projects.map((project) => <ProjectCard project={project} />)}
+      {work.map((project) => <ProjectCard project={project} />)}
     </div>
   </section>
+
+  {next.length > 0 && (
+    <section class="mt-12" aria-labelledby="next-heading">
+      <h2 id="next-heading" class="text-lg font-semibold tracking-tight">Next</h2>
+      <p class="mt-1 text-sm text-muted-foreground">Specified, not built yet. More on <a href="/work/" class="inline-block py-1 underline underline-offset-2">the work page</a>.</p>
+      <ul class="mt-2 list-disc pl-5 text-sm">
+        {next.map((p) => <li><a href={`/work/${projectSlug(p.name)}/`} class="inline-block py-1 underline underline-offset-2">{p.name}</a>: {p.one_liner}</li>)}
+      </ul>
+    </section>
+  )}
 </Base>

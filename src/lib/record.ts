@@ -142,6 +142,8 @@ export const displayName = record.profile.preferred_name
 
 // --- Projects and stories, for the pages (spec §5) ---
 
+// To add a status: the zod enum near the top of this file, here, STATUS_LABEL below, the
+// badge class in src/components/ProjectCard.astro and the blurb in src/pages/work/[slug].astro.
 const STATUS_ORDER = { live: 0, released: 1, building: 2, planned: 3, next: 4 } as const;
 export const STATUS_LABEL = { live: "Live", released: "Released", building: "Building", planned: "Planned", next: "Next" } as const;
 export type Status = keyof typeof STATUS_LABEL;
