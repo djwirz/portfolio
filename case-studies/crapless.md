@@ -6,10 +6,12 @@
 
 The recording is a script playing both phones against the real server, with fixed dice. In play the server rolls them.
 
+The first visit after a quiet spell can take about a minute while the server wakes.
+
 ## The story
 **Context.** Crapless craps has few places to play it, and fewer to play it with particular people. This is a table for a handful of friends, with play money: no accounts, nothing to install, nothing sold and nothing to win. A for-fun project, built properly.
 
-**Constraints.** Free hosting, play money only, nothing saved between restarts.
+**My role and constraints.** Solo project, AI-assisted (Claude Code). Free hosting, play money only, nothing saved between restarts.
 
 **Key decisions.**
 1. **The server owns the table.** Phones send what they want to do; the server rolls, checks and settles. ([ADR 0002](https://github.com/djwirz/crapless/blob/main/docs/adr/0002-server-authoritative-tables.md))

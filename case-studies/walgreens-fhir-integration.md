@@ -1,6 +1,6 @@
 # Getting consented inhaler data into a pharmacy's brand-new FHIR server
 
-**Live:** none (employer work) · **Code:** none public · **Skills proven:** Node.js, OAuth, FHIR, Webhooks, AWS Lambda, Amazon SQS, DynamoDB
+**Employer work: no public code or demo** · **Skills proven:** Node.js, OAuth, FHIR, Webhooks, AWS Lambda, Amazon SQS, DynamoDB
 
 ## The story
 **Context.** Propeller Health made sensors that clip onto prescription inhalers and track every use for people with asthma and COPD. Walgreens wanted those patients inside its own experience: when a customer bought a sponsored medication on Walgreens' site, they were offered a free Propeller sensor and could enroll right there, in a Walgreens-branded version of Propeller's onboarding, before checkout. Patients who agreed to share their data with Walgreens needed that data to land in Walgreens' FHIR server.
@@ -20,8 +20,7 @@
 
 **What went wrong.** Being first on a new server with no test environment meant the documentation described what the server would do, not what it did. The server was written in Java and leaked internal errors in its responses, so I debugged from those. Its encryption only accepted an even number of bytes, padded with a trailing space. At go-live, every inhaler event failed: a field the FHIR documentation described hadn't been added on the server side. Each fix meant working out the real contract from the server's behavior, through some long weekends and late nights.
 
-**Result.** The integration reached go-live, and the Walgreens enrollment funnel stayed in service for a long time. I came out of it fluent in OAuth and FHIR: I reused the token pattern for Instagram at HYP and FHIR's shapes for insurance data at Kyros.
+**Result.** The data integration reached go-live. The embedded Walgreens enrollment, a separate piece of the work built by the wider team, stayed in service for a long time. I came out of it fluent in OAuth and FHIR: I reused the token pattern for Instagram at HYP and FHIR's shapes for insurance data at Kyros.
 
 ## The evidence
-- Architecture diagram: Propeller webhooks → Lambda → SQS → token store (DynamoDB) → FHIR post
 - What I'd do next: take a stronger hand from the start. I knew the FHIR standard well enough to hand the partner detailed schemas and guidance on setting up their side, instead of trusting their readiness. And I'd keep a written record of every expectation and change, so gaps showed up as decisions, not surprises at go-live.
