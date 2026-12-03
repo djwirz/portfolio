@@ -41,9 +41,9 @@ docs/                   this spec, the artifact spec, ADRs
 ```
 
 ### Where it comes from
-`~/projects/documents/portfolio/` is the one place the record is edited (ADR 0002). This repo holds a mirror of `portfolio.json`, `brag/entries/`, `case-studies/` and `decisions/`, refreshed by one copy command in the README that Claude runs in a PR (ADR 0007). The mirror is never edited by hand; a record change is made in `documents/`, then copied here. The command only reads `documents/`, and never edits, moves or deletes anything there. `brag/inbox/` isn't mirrored, and `.gitignore` ignores it whatever lands there. **`documents/archive/` is never copied, quoted or summarized here.** It's read only to keep the site honest (§10).
+The record (`portfolio.json`, `brag/entries/`, `case-studies/` and `decisions/`) lives in this repo and nowhere else (ADR 0013, superseding ADR 0002's mirror). `~/projects/documents/portfolio/` is a symlink to a checkout of this repo, so the kit and the documents sessions keep their path. A record change is an ordinary git change, published as a PR with `pnpm record:publish` (README). `brag/inbox/` is git-ignored and lives only in that checkout. **`documents/archive/` is never copied, quoted or summarized here.** It's read only to keep the site honest (§10).
 
-Fields the site needs that the record doesn't have yet (`status`, `backs`, `in_flight[]`, `profile.availability`) are added in `documents/` too, by Dan or a documents session. Slice 1 writes out the exact additions for that.
+Fields the site needs that the record doesn't have yet (`status`, `backs`, `in_flight[]`, `profile.availability`) are added to the record too, by Dan or a documents session. Slice 1 writes out the exact additions for that.
 
 ### Additions to the kit's format (ADR 0006)
 - **`status`** and **`backs`** on every project entry.
@@ -196,7 +196,7 @@ Statuses move fast: by the time this PR was written, FHIR over MCP had merged sl
 The site is being built to get the structure in place; **it isn't being shared with anyone yet.** So nothing below blocks building. What has to be true before it's shared goes in the go-live check.
 
 1. **The read-through** of the mirrored record isn't a gate on any slice. It's a blocking item in the go-live check.
-2. **One source of truth:** `documents/portfolio/` stays the one place the record is edited, and this repo mirrors it with one copy command (ADR 0002, ADR 0007). No second copy to keep up by hand.
+2. **One source of truth:** the record lives only in this repo, reached through the `documents/portfolio` symlink (ADR 0013). No second copy to keep up by hand.
 3. **URLs:** a missing URL (Token Keeper's live demo, for one) doesn't block a slice. The card shows only the links that exist, and filling them is a go-live item.
 4. **Respiratory view backs Propeller** (`walgreens-fhir-integration`, for the inhaler data). Most of the FHIR work is Propeller's; the billing and eligibility projects are Kyros's.
 5. **Availability**, for /recruiters/ and `profile.availability`: full time, open to contract, can start any time, ideally remote but willing to discuss.

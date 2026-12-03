@@ -21,14 +21,17 @@ pnpm build      # astro check, then the static site in dist/
 `pnpm build` also checks the record (`src/lib/record.ts`): it fails on a schema error, a phone number, a brag file that isn't curated, a highlight ref with no matching brag heading, a `backs` story with no case study, or a project in the wrong list (ADR 0006).
 
 ## The record
-The record is edited in `~/projects/documents/portfolio/` and mirrored here (ADR 0002). Never edit the mirrored files by hand. After a change there:
+The record (`portfolio.json`, `brag/entries/`, `case-studies/`, `decisions/`) lives in this repo and nowhere else (ADR 0013). `~/projects/documents/portfolio` is a symlink to `~/projects/portfolio-record`, a checkout of this repo that stays on `main`, so the old path keeps working: edit there, or on any branch of this repo. Until the symlink is in place, see [docs/record-migration.md](docs/record-migration.md).
 
 ```bash
-pnpm record:copy   # copies portfolio.json, brag/entries, case-studies and decisions; set RECORD_SRC to copy from elsewhere
-pnpm build
+pnpm record:status    # in sync, or the record files that differ from origin/main, plus warnings about the record checkout
+pnpm record:publish   # put those changes on a branch cut from origin/main, build, push and open a PR; never merges
+pnpm record:update    # after the PR is merged: bring the record checkout up to origin/main
 ```
 
-Then open a PR. `brag/inbox/` is never copied and is git-ignored. Fields the site needs that the record doesn't have yet are in [docs/record-additions.md](docs/record-additions.md).
+`record:publish` copies the record's files from the record checkout into a temporary worktree cut from `origin/main`, so no branch or uncommitted work is touched. It stops with "nothing to publish" if there is no change, refuses if the record checkout is not on an up-to-date `main`, and pushes nothing if `pnpm build` fails. `--dry-run` stops before the push and the PR. In Claude Code, `/publish-record` does the same with a check first. `RECORD_SRC` names a different record checkout.
+
+`brag/inbox/` (raw Friday Setup pulls) is git-ignored and lives only in the record checkout; the kit reaches it through the symlink. Fields the site needs that the record doesn't have yet are in [docs/record-additions.md](docs/record-additions.md).
 
 ## Deploy
 Cloudflare Workers with static assets, built by Workers Builds from this repo (ADR 0008). Merges to `main` deploy to production at https://djwirz.withered-smoke-b9b4.workers.dev; other branches get preview builds on `*.workers.dev`. `wrangler.jsonc` serves `dist/`, with `src/pages/404.astro` as the not-found page. Settings in the Worker's Build settings:
@@ -45,11 +48,11 @@ Node comes from `.nvmrc`, and pnpm from `packageManager`. Response headers are i
 ## Layout
 | Path | What |
 |---|---|
-| `portfolio.json` | The master record (mirrored): profile, links, experience, artifacts, in-flight projects, side projects, education |
-| `brag/entries/` | Curated, public-safe accomplishments (mirrored) |
+| `portfolio.json` | The master record: profile, links, experience, artifacts, in-flight projects, side projects, education |
+| `brag/entries/` | Curated, public-safe accomplishments |
 | `brag/inbox/` | Raw pulls; git-ignored, never committed |
-| `case-studies/` | Employer stories, and later one deep dive per project (mirrored) |
-| `decisions/` | Decision notes about employer work (mirrored) |
+| `case-studies/` | Employer stories, and later one deep dive per project |
+| `decisions/` | Decision notes about employer work |
 | `reading/` | /reading/ entries: one Markdown file per read, written here (copy `_example.md`) |
 | `src/lib/` | Record loading and checks (`record.ts`), brag parser, routes for the sitemap |
 | `src/layouts/`, `src/pages/` | The site |
