@@ -29,6 +29,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      # Snapshot of /resume/ and /recruiters/ text from the record (tests/).
+      - run: pnpm test
       # The committed résumé PDF must match /resume/ (ADR 0011). Here, not in the Cloudflare build.
       - run: pnpm resume:pdf --check --no-build
 

@@ -13,7 +13,8 @@
     "resume:pdf": "node scripts/resume-pdf.mjs",
     "record:status": "sh scripts/record.sh status",
     "record:publish": "sh scripts/record.sh publish",
-    "record:update": "sh scripts/record.sh update"
+    "record:update": "sh scripts/record.sh update",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
