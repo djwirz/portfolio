@@ -1,34 +1,48 @@
 #!/bin/sh
-# The record mirror (ADR 0002, ADR 0012): copy it in, compare it with main, publish it as a PR.
+# The record lives in this repo (ADR 0013). ~/projects/documents/portfolio is a symlink to the checkout that
+# holds it, so edits made through that path are edits to this repo's working tree. These commands turn those
+# edits into a PR without touching any branch or uncommitted work.
 #
-#   sh scripts/record.sh copy [DIR]           mirror the record into DIR (default: this checkout)
-#   sh scripts/record.sh status [--check]     compare the source with origin/main; --check exits 1 on drift
-#   sh scripts/record.sh publish [--dry-run]  copy into a temporary worktree cut from origin/main,
-#                                             build, commit, push a branch and open a PR. Never merges.
+#   sh scripts/record.sh status [--check]     what differs from origin/main (and warnings); --check exits 1 on drift
+#   sh scripts/record.sh publish [--dry-run]  copy the working-tree record into a temporary worktree cut from
+#                                             origin/main, build, commit, push a branch, open a PR. Never merges.
+#   sh scripts/record.sh update               after the PR is merged: bring the record checkout up to origin/main
 #
-# The source is RECORD_SRC, default ~/projects/documents/portfolio. It is only read.
-# status and publish never touch the current checkout's files, branch or index.
+# The record checkout is RECORD_SRC, default ~/projects/documents/portfolio (resolved through the symlink).
+# Its record files (portfolio.json, brag/entries, case-studies, decisions) are only read, except by update.
 set -eu
 
 SRC="${RECORD_SRC:-$HOME/projects/documents/portfolio}"
 RECORD_PATHS="portfolio.json brag/entries case-studies decisions"
-ROOT=$(git rev-parse --show-toplevel)
-cd "$ROOT"
 
 die() { printf '%s\n' "$*" >&2; exit 2; }
 
-need_src() {
-  [ -f "$SRC/portfolio.json" ] || die "Record source not found: $SRC (no portfolio.json). Set RECORD_SRC to the record's folder."
-}
+[ -f "$SRC/portfolio.json" ] || die "Record not found: $SRC (no portfolio.json). Set RECORD_SRC to the record checkout. If ~/projects/documents/portfolio is still a plain folder, see docs/record-migration.md."
+SRC=$(cd -P "$SRC" && pwd)
+[ "$(git -C "$SRC" rev-parse --show-toplevel 2>/dev/null)" = "$SRC" ] || die "$SRC is not the root of a git checkout of this repo. See docs/record-migration.md."
+ROOT=$SRC
+cd "$ROOT"
 
-# The one copy command. Mirrors the record into $1; never edits the source.
+# Copies the record's files out of the checkout into $1. Only these paths; brag/inbox is never copied.
 copy_to() {
-  need_src
   rsync -a "$SRC/portfolio.json" "$1/"
   mkdir -p "$1/brag"
   rsync -a --delete "$SRC/brag/entries/" "$1/brag/entries/"
   rsync -a --delete "$SRC/case-studies/" "$1/case-studies/"
   rsync -a --delete "$SRC/decisions/" "$1/decisions/"
+}
+
+# Warnings about the record checkout. Prints nothing when it is on main and up to date.
+checkout_warnings() {
+  br=$(git branch --show-current)
+  [ "$br" = "main" ] || echo "WARNING: the record checkout ($SRC) is on '${br:-a detached HEAD}', not main. Edits made through ~/projects/documents/portfolio land on that branch. Run: git -C $SRC switch main"
+  if ! git merge-base --is-ancestor origin/main HEAD 2>/dev/null; then
+    echo "WARNING: the record checkout is behind origin/main, so its record files may be older than the site's. Run: git -C $SRC switch main && git -C $SRC pull --ff-only"
+  fi
+  link="$HOME/projects/documents/portfolio"
+  if [ -L "$link" ] && [ "$(cd -P "$link" && pwd)" != "$SRC" ]; then
+    echo "WARNING: $link points to $(cd -P "$link" && pwd), not $SRC."
+  fi
 }
 
 fetch_main() { git fetch -q origin main || die "Could not fetch origin/main."; }
@@ -54,11 +68,13 @@ drift() {
 
 cmd_status() {
   check=0; [ "${1:-}" = "--check" ] && check=1
-  need_src
   fetch_main
+  w=$(checkout_warnings)
   d=$(drift)
+  [ -n "$w" ] && printf '%s\n' "$w"
   if [ -z "$d" ]; then
     echo "in sync: origin/main matches the record at $SRC"
+    [ -n "$w" ] && [ "$check" = 1 ] && exit 1
     exit 0
   fi
   echo "The site is behind the record. $(printf '%s\n' "$d" | wc -l | tr -d ' ') file(s) differ from origin/main (A added, M changed, D removed):"
@@ -70,8 +86,9 @@ cmd_status() {
 
 cmd_publish() {
   dry=0; [ "${1:-}" = "--dry-run" ] && dry=1
-  need_src
   fetch_main
+  git merge-base --is-ancestor origin/main HEAD || die "Refusing to publish: the record checkout is behind origin/main, so publishing would undo newer changes. Run: git -C $SRC switch main && git -C $SRC pull --ff-only"
+  [ "$(git branch --show-current)" = "main" ] || die "Refusing to publish: the record checkout is not on main. Run: git -C $SRC switch main"
   T=$(mktemp -d)
   WT="$T/wt"
   branch=""; pushed=0
@@ -99,7 +116,7 @@ cmd_publish() {
   [ "$total" -gt 3 ] && short="$short, +$((total - 3)) more"
   msg="Record sync: $short"
 
-  echo "Installing and building in a temporary worktree (this checkout is not touched)..."
+  echo "Installing and building in a temporary worktree (the record checkout is not touched)..."
   log="$T/build.log"
   if ! { pnpm install --frozen-lockfile && pnpm build; } >"$log" 2>&1; then
     tail -40 "$log" >&2
@@ -148,10 +165,25 @@ cmd_publish() {
   gh pr create --base main --head "$branch" --title "$msg" --body-file "$body"
 }
 
+# After the PR is merged: the working-tree record now equals origin/main, so reset those paths and fast-forward.
+cmd_update() {
+  fetch_main
+  d=$(drift)
+  if [ -n "$d" ]; then
+    printf '%s\n' "$d" | sed 's/^/  /'
+    die "Not updating: the record still differs from origin/main (the PR may not be merged yet, or there are newer edits). Nothing was changed."
+  fi
+  [ "$(git branch --show-current)" = "main" ] || die "Not updating: the record checkout is not on main. Run: git -C $SRC switch main"
+  # shellcheck disable=SC2086
+  git restore --source=HEAD --staged --worktree -- $RECORD_PATHS
+  git clean -fdq -- $RECORD_PATHS
+  git merge --ff-only origin/main
+}
+
 sub="${1:-}"; [ $# -gt 0 ] && shift
 case "$sub" in
-  copy) need_src; copy_to "${1:-$ROOT}" ;;
+  update) cmd_update ;;
   status) cmd_status "$@" ;;
   publish) cmd_publish "$@" ;;
-  *) die "usage: record.sh copy [DIR] | status [--check] | publish [--dry-run]" ;;
+  *) die "usage: record.sh status [--check] | publish [--dry-run] | update" ;;
 esac

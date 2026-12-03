@@ -11,9 +11,9 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "resume:pdf": "node scripts/resume-pdf.mjs",
-    "record:copy": "sh scripts/record.sh copy",
     "record:status": "sh scripts/record.sh status",
-    "record:publish": "sh scripts/record.sh publish"
+    "record:publish": "sh scripts/record.sh publish",
+    "record:update": "sh scripts/record.sh update"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",

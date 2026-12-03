@@ -1,6 +1,6 @@
 # Record additions for `documents/portfolio/portfolio.json`
 
-The record is edited in `~/projects/documents/portfolio/` and mirrored here (ADR 0002). These are the fields the site needs that the record doesn't have yet (ADR 0006, spec §8 and §14). Apply them there, by hand or in a documents session, then run `pnpm record:publish` here, which opens the PR.
+The record is edited in `~/projects/documents/portfolio/` and lives in this repo (ADR 0013). These are the fields the site needs that the record doesn't have yet (ADR 0006, spec §8 and §14). Apply them there, by hand or in a documents session, then run `pnpm record:publish` here, which opens the PR.
 
 Statuses were read from each project's repo on 2026-11-23. Skill names follow the kit's lexicon where it has one.
 
