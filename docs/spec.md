@@ -48,7 +48,7 @@ Fields the site needs that the record doesn't have yet (`status`, `backs`, `in_f
 ### Additions to the kit's format (ADR 0006)
 - **`status`** and **`backs`** on every project entry.
 - **`side_projects[]`**: projects made for their own sake, shown only on /workbench/ and ignored by the kit like `in_flight[]` ([ADR 0009](adr/0009-side-projects-in-their-own-list.md)).
-- **`in_flight[]`**: Released (tagged and used, not deployed; [ADR 0010](adr/0010-released-status-for-tagged-projects.md)), Building, Planned and Next projects, with the same entry shape as `artifacts[]`. The kit's scripts ignore it, so planned work never reaches a résumé, LinkedIn score or screen grade as proof. A project moves to `artifacts[]` when it's deployed.
+- **`in_flight[]`**: Released (tagged and used, not deployed; [ADR 0010](adr/0010-released-status-for-tagged-projects.md)), Building, Planned and Next projects, with the same entry shape as `artifacts[]`. The kit's scripts ignore it, so planned work never reaches a résumé, LinkedIn score or screen grade as proof. A project moves to `artifacts[]` when it's deployed. `artifacts[]` statuses: Live (public demo), Deployed (running, no public demo) and Built and measured (run in a demo window, then taken down) ([ADR 0012](adr/0012-deployed-and-measured-statuses.md)).
 
 An entry, for example:
 ```json
