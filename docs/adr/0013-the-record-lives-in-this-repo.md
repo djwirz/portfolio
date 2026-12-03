@@ -1,13 +1,13 @@
 # 13. The record lives in this repo; documents/portfolio is a symlink to it
 
 Date: 2026-12-03
-Status: Accepted. Supersedes ADR 0002's mirror (the one-repo decision itself stands) and ADR 0012's copy step. ADR 0007's "no sync script, no mirror check" is moot: there is nothing to sync.
+Status: Accepted. Supersedes ADR 0002's mirror (the one-repo decision itself stands). (An earlier draft of this workflow, a copy-and-publish command, was never merged.) ADR 0007's "no sync script, no mirror check" is moot: there is nothing to sync.
 
 ## Context
-ADR 0002 kept `~/projects/documents/portfolio/` as the one place the record is edited and mirrored it into this repo. That made two homes, and drift between them (a record edit not yet on the site, or the other way). ADR 0012 reduced the cost of the sync to one command but not the drift. Dan wants edits to keep working from documents and profile sessions, and the ai-era-job-kit's scorers read `~/projects/documents/portfolio`, which must keep working. The kit is not changed.
+ADR 0002 kept `~/projects/documents/portfolio/` as the one place the record is edited and mirrored it into this repo. That made two homes, and drift between them (a record edit not yet on the site, or the other way). A one-command sync would reduce the cost but not the drift. Dan wants edits to keep working from documents and profile sessions, and the ai-era-job-kit's scorers read `~/projects/documents/portfolio`, which must keep working. The kit is not changed.
 
 ## Options considered
-1. **Keep the mirror and ADR 0012's commands.** Two homes, drift possible, a copy step.
+1. **Keep the mirror and add a publish command.** Two homes, drift possible, a copy step.
 2. **Symlink `documents/portfolio` to the main checkout (`~/projects/portfolio`).** No second copy, but that checkout is often on an old feature branch, so edits through the old path would land on the wrong branch, and publishing from it would undo newer record changes.
 3. **Symlink to a dedicated checkout, `~/projects/portfolio-record`, a git worktree of this repo kept on `main`.** No second copy; the checkout is only used for the record, so it stays on `main`.
 
