@@ -10,12 +10,15 @@ interface Props {
 const { project, level = 3 } = Astro.props;
 const Heading = level === 2 ? "h2" : "h3";
 const status = statusOf(project);
+// Badge look per status. A new status (see STATUS_LABEL in src/lib/record.ts) gets its
+// label there and, if it should look different from "not live", a class here.
+const badge = status === "live" ? "bg-primary text-primary-foreground" : "border border-border text-muted-foreground";
 const deepDive = `/work/${projectSlug(project.name)}/`;
 ---
 <article class="flex flex-col rounded-lg border border-border p-5">
   <div class="flex flex-wrap items-center justify-between gap-2">
     <Heading class="text-lg font-semibold"><a href={deepDive} class="hover:underline">{project.name}</a></Heading>
-    <span class:list={["rounded-full px-2 py-0.5 text-xs font-medium", status === "live" ? "bg-primary text-primary-foreground" : "border border-border text-muted-foreground"]}>
+    <span class:list={["rounded-full px-2 py-0.5 text-xs font-medium", badge]}>
       {STATUS_LABEL[status]}
     </span>
   </div>
@@ -38,9 +41,9 @@ const deepDive = `/work/${projectSlug(project.name)}/`;
       {project.evidence.slice(0, 3).map((e) => <li>{e}</li>)}
     </ul>
   )}
-  <p class="mt-auto flex flex-wrap gap-4 pt-4 text-sm font-medium">
-    {project.url && <a href={project.url} class="underline underline-offset-2">Live demo</a>}
-    {project.repo && <a href={project.repo} class="underline underline-offset-2">Code</a>}
-    <a href={deepDive} class="underline underline-offset-2">Deep dive</a>
+  <p class="mt-auto flex flex-wrap gap-x-4 pt-3 text-sm font-medium">
+    {project.url && <a href={project.url} class="inline-block py-1 underline underline-offset-2">Live demo</a>}
+    {project.repo && <a href={project.repo} class="inline-block py-1 underline underline-offset-2">Code</a>}
+    <a href={deepDive} class="inline-block py-1 underline underline-offset-2">Deep dive</a>
   </p>
 </article>

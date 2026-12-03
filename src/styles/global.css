@@ -62,6 +62,8 @@ body {
 .resume li + li { margin-top: 0.25rem; }
 .resume a { text-decoration: underline; text-underline-offset: 2px; }
 
+@page { margin: 0.6in; }
+
 @media print {
   :root { --background: #fff; --foreground: #000; --muted-foreground: #333; --border: #999; }
   body { font-size: 10.5pt; }
@@ -69,3 +71,15 @@ body {
   .resume .job { break-inside: avoid; }
   .resume a { text-decoration: none; }
 }
+
+/* Mermaid diagrams rendered at build time (src/lib/case-study-plugin.ts). */
+.prose figure.diagram { overflow-x: auto; }
+.prose figure.diagram svg { max-width: none; height: auto; }
+.prose figure.diagram details { margin-top: 0.5rem; font-size: 0.875rem; color: var(--muted-foreground); }
+.prose figure.diagram summary { cursor: pointer; padding: 0.25rem 0; }
+.prose figure.diagram pre { overflow-x: auto; padding: 0.75rem; background: var(--muted); border-radius: 0.5rem; }
+.prose img { max-width: 100%; height: auto; border-radius: 0.5rem; }
+
+/* Skip link: off-screen until focused. */
+.skip-link { position: absolute; left: 0.5rem; top: -4rem; z-index: 10; padding: 0.5rem 1rem; border-radius: 0.5rem; background: var(--primary); color: var(--primary-foreground); }
+.skip-link:focus { top: 0.5rem; }

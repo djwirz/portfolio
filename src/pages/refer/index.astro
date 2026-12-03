@@ -12,25 +12,28 @@ const intro = [
   `I'd like to introduce ${displayName}, a ${headline}.`,
   `${profile.availability ? `Availability: ${profile.availability} ` : ""}Portfolio: ${site}`,
 ];
-const three = [
+const linkList = [
   { label: "Portfolio", href: site || "/" },
   { label: "Résumé", href: site ? `${site}/resume/` : "/resume/" },
   { label: "LinkedIn", href: links.linkedin },
+  { label: "GitHub", href: links.github },
+  // The email comes only from profile.email (ADR 0005).
+  { label: "Email", href: profile.email ? `mailto:${profile.email}` : "", text: profile.email },
 ].filter((l) => l.href);
 ---
-<Base title={`Refer ${displayName}`} description={`A two-line intro and three links for passing ${displayName} along to a hiring manager or recruiter.`}>
+<Base title={`Refer ${displayName}`} description={`A two-line intro and the links for passing ${displayName} along to a hiring manager or recruiter.`}>
   <h1 class="text-3xl font-semibold tracking-tight">Refer me</h1>
-  <p class="mt-4 max-w-prose">Thanks for passing me along. Here's a two-line intro you can paste as it is, and the three links that matter.</p>
+  <p class="mt-4 max-w-prose">Thanks for passing me along. Here's a two-line intro you can paste as it is, and the links that matter.</p>
 
   <h2 class="mt-10 text-xl font-semibold">The intro</h2>
   <blockquote class="mt-4 max-w-prose rounded-lg border border-border bg-muted px-4 py-3">
     {intro.map((line) => <p class="mt-1 first:mt-0">{line}</p>)}
   </blockquote>
 
-  <h2 class="mt-10 text-xl font-semibold">Three links</h2>
+  <h2 class="mt-10 text-xl font-semibold">Links</h2>
   <ul class="mt-4 space-y-2">
-    {three.map((l) => (
-      <li><span class="font-medium">{l.label}:</span> <a href={l.href} class="break-all underline underline-offset-2">{l.href}</a></li>
+    {linkList.map((l) => (
+      <li><span class="font-medium">{l.label}:</span> <a href={l.href} class="break-all underline underline-offset-2">{l.text ?? l.href}</a></li>
     ))}
   </ul>
 

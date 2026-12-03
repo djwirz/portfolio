@@ -30,6 +30,13 @@ Profile.pdf
 !src/**/*resume*
 !tests/**/*resume*
 
+# The generated PDF of the public /resume/ page, its script and its hash (ADR 0011).
+# Tailored résumés still never belong here.
+!public/dan-wirz-resume.pdf
+!scripts/*resume*
+!.github/workflows/*resume*
+!docs/**/*resume*
+
 # --- Site build ---
 node_modules/
 dist/

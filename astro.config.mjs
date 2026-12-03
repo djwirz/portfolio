@@ -3,6 +3,8 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 
 import { readFileSync } from "node:fs";
+import { satteri } from "@astrojs/markdown-satteri";
+import { caseStudyPlugin } from "./src/lib/case-study-plugin.ts";
 
 // The site's URL comes from the record (links.site, ADR 0008), so canonical URLs,
 // robots.txt, the sitemap and og:image are right without a build variable. SITE_URL
@@ -14,5 +16,6 @@ export default defineConfig({
   site,
   output: "static",
   trailingSlash: "always",
+  markdown: { processor: satteri({ mdastPlugins: [caseStudyPlugin] }) },
   vite: { plugins: [tailwindcss()] },
 });

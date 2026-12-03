@@ -18,13 +18,13 @@
   },
   "experience": [
     {
-      "title": "Operations & Technology",
+      "title": "Operations",
       "org": "Wally's Vending",
       "location": "Eau Claire, WI",
       "start": "2025-05",
       "end": "present",
       "highlights": [
-        "brag/entries/2026-11-13.md#pitched-in-at-a-family-vending-business-through-a-transition"
+        "brag/entries/2026-11-13.md#helped-run-routes-inventory-equipment-and-accounts-at-a-family-vending-business-through-a-transition"
       ]
     },
     {
@@ -65,7 +65,6 @@
       "start": "2019-09",
       "end": "2021-10",
       "highlights": [
-        "brag/entries/2021-10-31.md#supported-a-few-dozen-research-and-clinical-programs-usually-15-20-at-a-time",
         "brag/entries/2021-10-31.md#helped-make-the-provider-portal-work-inside-epic-s-legacy-internet-explorer-environment"
       ]
     },
@@ -80,7 +79,8 @@
         "brag/entries/2021-10-31.md#owned-the-code-redemption-service-behind-an-express-scripts-mail-campaign",
         "brag/entries/2021-10-31.md#set-up-and-deployed-separate-aws-stacks-for-partner-services-later-with-the-serverless-framework",
         "brag/entries/2021-10-31.md#built-partner-and-research-data-reports-in-python-and-pandas-in-dozens-of-file-formats",
-        "brag/entries/2021-10-31.md#served-as-the-platform-s-technical-voice-in-partner-conversations"
+        "brag/entries/2021-10-31.md#served-as-the-platform-s-technical-voice-in-partner-conversations",
+        "brag/entries/2021-10-31.md#supported-a-few-dozen-research-and-clinical-programs-usually-15-20-at-a-time"
       ]
     },
     {
@@ -102,7 +102,7 @@
       "end": "2017-04",
       "highlights": [
         "brag/entries/2017-04-30.md#taught-the-second-cohort-of-a-four-month-software-engineering-immersive-for-refugees-and-jordanians-in-amman",
-        "brag/entries/2017-04-30.md#helped-pitch-rebootkamp-for-malala-fund-support-at-the-2017-no-lost-generation-ed-tech-summit-in-amman",
+        "brag/entries/2017-04-30.md#co-presented-a-pitch-for-reboot-kamp-at-the-2017-no-lost-generation-ed-tech-summit-in-amman",
         "brag/entries/2017-04-30.md#coached-students-through-their-final-projects-including-deploying-them-to-aws"
       ]
     }
@@ -144,7 +144,7 @@
     {
       "name": "Token Keeper",
       "one_liner": "Keeps third-party account connections alive: OAuth tokens refreshed and re-verified on a schedule, state reported through one signed webhook",
-      "status": "live",
+      "status": "deployed",
       "backs": [
         {
           "story": "walgreens-fhir-integration",
@@ -183,7 +183,7 @@
     {
       "name": "FHIR over MCP",
       "one_liner": "A read-only, patient-scoped MCP server over synthetic FHIR data, with an eval suite that checks every claim in an agent's structured answer",
-      "status": "live",
+      "status": "deployed",
       "backs": [
         {
           "story": "walgreens-fhir-integration",
@@ -217,7 +217,7 @@
     {
       "name": "Coverage Check",
       "one_liner": "Bulk insurance eligibility checks against a rate-limited, unreliable mock payer, with FHIR results, on Kubernetes",
-      "status": "live",
+      "status": "measured",
       "backs": [
         {
           "story": "insurance-eligibility-automation",
@@ -250,7 +250,7 @@
     },
     {
       "name": "bid-storm",
-      "one_liner": "A Go load generator that records every stage of a storm of auction bids against a local Holdfast, then checks the recording; a live page shows a recorded storm and sweeps",
+      "one_liner": "A Go load generator that records every stage of a storm of auction bids against a local Holdfast, then checks the recording; a live page shows a recorded storm and sweeps, and compares Holdfast with holdfast-ex",
       "status": "live",
       "backs": [],
       "url": "https://bid-storm.pages.dev",
@@ -268,6 +268,7 @@
       "evidence": [
         "Checks over a published recording, each with what it can't show",
         "CI storms a pinned Holdfast and requires a broken copy to fail",
+        "A Holdfast and holdfast-ex comparison reported as run: seven recordings, six usable, no winner claimed",
         "ADRs 0001 to 0015"
       ],
       "case_study": "case-studies/bid-storm.md"
@@ -326,9 +327,25 @@
       ]
     },
     {
+      "name": "late-sync",
+      "one_liner": "A planned pipeline that turns synthetic inhaler sensor events, arriving late, out of order or twice, into controller and rescue adherence data that says how sure it is; a clean-slate version of the late-arriving sensor data problem met at Propeller; spec and ADRs written, no code yet",
+      "status": "planned",
+      "backs": [],
+      "url": "",
+      "repo": "https://github.com/djwirz/late-sync",
+      "depth": 0,
+      "skills": [
+        "Python",
+        "Kafka",
+        "PostgreSQL",
+        "FHIR"
+      ],
+      "evidence": []
+    },
+    {
       "name": "Respiratory view",
       "one_liner": "A SMART on FHIR app showing asthma and COPD patients' controller and rescue medication use, with an AI summary measured by evals",
-      "status": "next",
+      "status": "planned",
       "backs": [
         {
           "story": "walgreens-fhir-integration",
@@ -386,7 +403,7 @@
       "evidence": []
     }
   ],
-  "_artifacts_note": "Live public projects (deployed, depth 2 or more) go in artifacts. Projects still being built or planned go in in_flight, which the kit's scripts ignore, so planned work never counts as proof (portfolio repo ADR 0006). Employer stories live in case-studies/ and are not artifacts. Side projects (made for their own sake, not backing the career story) go in side_projects, which the kit's scripts also ignore (portfolio repo ADR 0009).",
+  "_artifacts_note": "Public projects at depth 2 or more go in artifacts, with a status of live (a demo you can open), deployed (running, not open to visitors) or measured (run and measured, then taken down). Projects still being built or planned go in in_flight, which the kit's scripts ignore, so planned work never counts as proof (portfolio repo ADR 0006). Employer stories live in case-studies/ and are not artifacts. Side projects (made for their own sake, not backing the career story) go in side_projects, which the kit's scripts also ignore (portfolio repo ADR 0009).",
   "education_line": "Hack Reactor, 2016. Chemistry and Biology coursework, University of Wisconsin–Madison, 2008–2012. About three years of research in the Biophysics Instrumentation Facility; co-author with Darrell R. McCaslin of the poster \"Exploitation of Variable Pathlength Spectroscopy for the Spectroscopic Characterization and Quantitation of Proteins and Peptides\".",
   "education": {
     "institution": "University of Wisconsin–Madison",

@@ -1,6 +1,6 @@
 # Turning a billing search tool into the place the billing team did its work
 
-**Live:** none (employer work) · **Code:** none public · **Skills proven:** React, TypeScript, PostgreSQL, SQL, Claim.MD, Medical billing
+**Employer work: no public code or demo** · **Skills proven:** React, TypeScript, PostgreSQL, SQL, Claim.MD, Medical billing
 
 ## The story
 **Context.** Kyros billed insurers for substance use disorder services for 1,000–2,000 active patients. Claims went out through Claim.MD, a clearinghouse with its own dashboard. To do their job, billing staff searched Claim.MD for what had been filed automatically and tracked payments, figures and notes outside any system.
@@ -23,5 +23,4 @@
 **Result.** Staff did real billing work inside Kyros instead of searching Claim.MD and tracking figures by hand, and the groundwork set up the eligibility automation that followed.
 
 ## The evidence
-- Before/after workflow diagram
 - What I'd do next: pull initial submission into Kyros too, so staff never had to leave the portal

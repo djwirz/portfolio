@@ -1,6 +1,6 @@
 # Turning mailed codes into enrollments, wave after wave
 
-**Live:** none (employer work) · **Code:** none public · **Skills proven:** Node.js, Express, MongoDB, SFTP, Partner integrations
+**Employer work: no public code or demo** · **Skills proven:** Node.js, Express, MongoDB, SFTP, Partner integrations
 
 ## The story
 **Context.** Express Scripts, the pharmacy benefit manager, offered Propeller's inhaler sensors to eligible members through mailed campaigns aimed at an older population. Each mailer carried a code. A member who entered it started a partner-branded Propeller enrollment with their details already filled in, so they didn't have to type everything themselves.
@@ -23,5 +23,4 @@
 **Result.** Several waves of hundreds of members enrolled through mailed codes, members moved or deactivated cleanly as eligibility changed, and the people who fell out of sponsorship helped make the case for unsponsored self-enrollment.
 
 ## The evidence
-- Flow diagram: SFTP code list → ingestion → code entry → prefilled onboarding → program group → SFTP deactivations
 - What I'd do next: validate each incoming file against the last one before loading it, so an errant send is caught before members see it

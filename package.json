@@ -10,11 +10,17 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "record:copy": "sh -c 'S=\"${RECORD_SRC:-$HOME/projects/documents/portfolio}\"; rsync -a \"$S/portfolio.json\" ./ && mkdir -p brag && rsync -a --delete \"$S/brag/entries/\" brag/entries/ && rsync -a --delete \"$S/case-studies/\" case-studies/ && rsync -a --delete \"$S/decisions/\" decisions/'"
+    "resume:pdf": "node scripts/resume-pdf.mjs",
+    "record:status": "sh scripts/record.sh status",
+    "record:publish": "sh scripts/record.sh publish",
+    "record:update": "sh scripts/record.sh update"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.4.10",
     "@tailwindcss/vite": "4.3.5",
     "astro": "7.4.13",
+    "beautiful-mermaid": "^1.1.3",
+    "satteri": "^0.11.7",
     "tailwindcss": "4.3.5",
     "zod": "4.6.7"
   },

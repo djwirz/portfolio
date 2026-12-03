@@ -1,6 +1,6 @@
 # Monthly insurance checks for 1,000–2,000 patients, down to a few dozen to review
 
-**Live:** none (employer work) · **Code:** none public · **Skills proven:** TypeScript, Node.js, PostgreSQL, pg-boss, React, Inovalon API, Idempotency, Asynchronous jobs
+**Employer work: no public code or demo** · **Skills proven:** TypeScript, Node.js, PostgreSQL, pg-boss, React, Inovalon API, Idempotency, Asynchronous jobs
 
 ## The story
 **Context.** Kyros serves substance use disorder treatment patients, and every active patient's insurance has to be re-verified monthly. For 1,000–2,000 active patients, a team of 3–5 billing staff, who sat right behind me, spent parts of the first few weeks of each month working through different insurer portals and a shared spreadsheet, on top of their other duties.

@@ -1,11 +1,11 @@
 # Third-party account connections that stay alive: OAuth tokens refreshed safely under concurrency, on AWS
 
-**Live:** demo URL to be added · **Code:** https://github.com/djwirz/token-keeper · **Skills proven:** Python, AWS Lambda, Amazon SQS, Amazon DynamoDB, Amazon EventBridge, AWS KMS, AWS CDK, OAuth, CI/CD, Observability
+**Status:** Deployed, on AWS in my own account; no public demo URL and no demo GIF, and none is planned; the project is finished · **Code:** https://github.com/djwirz/token-keeper · **Skills proven:** Python, AWS Lambda, Amazon SQS, Amazon DynamoDB, Amazon EventBridge, AWS KMS, AWS CDK, OAuth, CI/CD, Observability
 
 ## The story
 **Context.** Apps that act on a user's third-party account all need the same unglamorous machinery: run the OAuth consent, store tokens safely, refresh them before they expire, notice when the user revokes access, and tell the product what state each connection is in. Token Keeper is that machinery as a small connector service for one provider, GitHub. It's a public version of patterns I used for partner OAuth at Propeller Health and for Instagram handle verification at HYP. Instagram's long-lived token and GitHub's user tokens pose the same problem, a credential that lapses at a hard cliff unless it's renewed, and GitHub adds a twist: each refresh token works only once.
 
-**My role and constraints.** Solo project, AI-assisted (Claude Code). Built on my own AWS account with a budget alarm created before the first deploy, and against my own GitHub account. The project had to prove four things: the refresh lifecycle survives concurrency, tokens stay safe, it's deployed and operable, and a viewer can see it working. One provider, one deployed environment, no token vending.
+**My role and constraints.** Solo project, AI-assisted (Claude Code). Built on my own AWS account with a budget alarm created before the first deploy, and against my own GitHub account. The project had to prove four things: the refresh lifecycle survives concurrency, tokens stay safe, it's deployed and operable, and the story is clear to a reader. One provider, one deployed environment, no token vending.
 
 **Key decisions.**
 1. **A GitHub App with expiring user tokens and no permissions.** Public data needs none, and the 8-hour and 6-month tokens give something real to keep alive. ([ADR 0002](https://github.com/djwirz/token-keeper/blob/main/docs/adr/0002-github-app-with-expiring-user-tokens.md))
@@ -28,4 +28,4 @@
 - A concurrency test of the refresh lease, and mutation checks against the important tests.
 - Observability: structured logs with correlation ids, metrics, a dashboard, and three alarms, each with a runbook entry and a live drill.
 - Trade-offs left out on purpose and written down: the bootstrap role's broad permissions, a hot index partition far beyond demo scale, and the lost-rotation risk GitHub's docs leave open.
-- What I'd do next: the demo GIF and a public demo URL, then a second provider behind the same narrow interface.
+- What I won't do: there is no demo GIF and no public demo URL, and none is planned. A hand recording was not made, and a GIF of the status page would have shown only a card changing state; the repo's README storyboard and the live-proof sections of its ADRs 0018 to 0020 are the evidence instead ([why](https://github.com/djwirz/token-keeper/blob/main/docs/case-study.md#why-there-is-no-readme-gif)). A second provider was a v1 non-goal; the code keeps a narrow provider interface so one could be added, but nothing is planned.

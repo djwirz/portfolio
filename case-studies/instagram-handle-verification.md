@@ -1,6 +1,6 @@
 # Blue checks from Instagram handles: a small serverless service beside a startup's backend
 
-**Live:** none (employer work) · **Code:** none public · **Skills proven:** AWS Lambda, Amazon SQS, DynamoDB, Amazon API Gateway, OAuth, Instagram API, Node.js, TypeScript
+**Employer work: no public code or demo** · **Skills proven:** AWS Lambda, Amazon SQS, DynamoDB, Amazon API Gateway, OAuth, Instagram API, Node.js, TypeScript
 
 ## The story
 **Context.** HYP ran live auctions for influencer and brand collaborations, and much of an auction's value was the attention it drew on Instagram. Bidders were often people from other auctions lending their name and following by bidding and posting about it. HYP wanted to know which bidders really owned the Instagram accounts they claimed, reward them for bringing their audience, and mark them with a blue check.
@@ -26,5 +26,4 @@
 **Result.** Verified Instagram accounts, blue checks and onboarding credits ran on a service the main backend only had to hear from through one endpoint.
 
 ## The evidence
-- Flow diagram: Connect Instagram → API Gateway → token exchange Lambda → DynamoDB → main API endpoint (connected, blue check) → new-account screen with credit; weekly schedule → SQS → verify Lambda / refresh Lambda → DynamoDB → main API endpoint
 - What I'd do next: not much, on purpose. Users already had a path to reconnect and revalidate, and the same reason it was a separate service applies here: it didn't make sense to put more weight on a limited API outside our control.

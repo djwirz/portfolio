@@ -8,7 +8,7 @@ const tokenKeeper = projects.find((p) => p.name === "Token Keeper");
 const fhir = projects.find((p) => p.name === "FHIR over MCP");
 const proofs = [holdfast, tokenKeeper, fhir].filter((p) => p !== undefined).map((p) => {
   // FHIR over MCP's proof is its eval results (spec §5), in the case study once it has shipped.
-  const evals = p === fhir && statusOf(p) === "live" && p.case_study;
+  const evals = p === fhir && ["live", "deployed"].includes(statusOf(p)) && p.case_study;
   const deepDive = `/work/${projectSlug(p.name)}/`;
   return {
     name: p.name,
@@ -48,6 +48,7 @@ const proofs = [holdfast, tokenKeeper, fhir].filter((p) => p !== undefined).map(
 
   <p class="mt-12 flex flex-wrap gap-4">
     <a href="/resume/" class="rounded-lg bg-primary px-4 py-2 text-primary-foreground">Résumé</a>
+    <a href="/dan-wirz-resume.pdf" class="rounded-lg border border-border px-4 py-2">Download PDF</a>
     <a href="/work/" class="rounded-lg border border-border px-4 py-2">All the work</a>
   </p>
 </Base>

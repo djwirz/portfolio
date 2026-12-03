@@ -1,6 +1,6 @@
 # Speaking for the platform: an engineer between partners and a medical-device API
 
-**Live:** none (employer work) · **Code:** none public · **Skills proven:** Node.js, Python, Pandas, AWS Lambda, Amazon SQS, DynamoDB, Serverless Framework, Webhooks, REST APIs, OAuth
+**Employer work: no public code or demo** · **Skills proven:** Node.js, Python, Pandas, AWS Lambda, Amazon SQS, DynamoDB, Serverless Framework, Webhooks, REST APIs, OAuth
 
 ## The story
 **Context.** Propeller Health's inhaler-sensor platform grew through partners: pharmacies, payers, employers and a few dozen research programs at hospitals and clinics. New partners arrived through sales (CVS, for one) or through program managers' relationships (Express Scripts, a study with a Cleveland health system). Each brought big ideas and a technical team that had to make them real on Propeller's API.
@@ -25,5 +25,5 @@
 **Result.** I supported a few dozen programs and partners, built the Walgreens FHIR integration, and moved several partners from files to the API. After ResMed's acquisition the partnership work changed shape, and the role was folded back into full-stack engineering. Back on the provider side, I was one of the team working on the provider portal's move from AngularJS to React.
 
 ## The evidence
-- Partner map: sales or program-management intake → scoping → standalone stack, report, or API/webhook onboarding
+- How partner work ran: it came in through sales or program management, was scoped, and ended as a standalone stack, a report, or API and webhook onboarding
 - What I'd do next: token-based API auth first, since authentication was the most common reason partners fell back to files
