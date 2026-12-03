@@ -1,6 +1,6 @@
 # A dozen large refactors in a live healthcare monolith, without stopping features
 
-**Live:** none (employer work) · **Code:** none public · **Skills proven:** TypeScript, React, Node.js, Express, PostgreSQL, SQL, Database migrations, Data modeling, Code review
+**Employer work: no public code or demo** · **Skills proven:** TypeScript, React, Node.js, Express, PostgreSQL, SQL, Database migrations, Data modeling, Code review
 
 ## The story
 **Context.** Kyros ran billing, scheduling and insurance in one React, TypeScript and Express monolith on PostgreSQL. It was halfway through moving its modules to a second version and tightening practices, while features still had to ship. Shortly after I joined as the only senior engineer, other senior people left, leaving two leads, one mid-level and three junior engineers.
@@ -25,5 +25,4 @@
 **Result.** About a dozen major refactors landed in a live system, and the codebase gained types and components the juniors could build on.
 
 ## The evidence
-- One before/after ERA search query (synthetic), before and after pagination
 - What I'd do next: a written style guide and type-checking gates in CI, so standards held without me reviewing every change
