@@ -21,14 +21,18 @@ pnpm build      # astro check, then the static site in dist/
 `pnpm build` also checks the record (`src/lib/record.ts`): it fails on a schema error, a phone number, a brag file that isn't curated, a highlight ref with no matching brag heading, a `backs` story with no case study, or a project in the wrong list (ADR 0006).
 
 ## The record
-The record is edited in `~/projects/documents/portfolio/` and mirrored here (ADR 0002). Never edit the mirrored files by hand. After a change there:
+The record is edited in `~/projects/documents/portfolio/` and mirrored here (ADR 0002). Never edit the mirrored files by hand. After a change there, one command does the rest (ADR 0012):
 
 ```bash
-pnpm record:copy   # copies portfolio.json, brag/entries, case-studies and decisions; set RECORD_SRC to copy from elsewhere
-pnpm build
+pnpm record:status    # "in sync", or the files that differ from origin/main (--check exits 1 on drift)
+pnpm record:publish   # copy, build and open a PR from a temporary worktree; never merges
 ```
 
-Then open a PR. `brag/inbox/` is never copied and is git-ignored. Fields the site needs that the record doesn't have yet are in [docs/record-additions.md](docs/record-additions.md).
+`record:publish` works in a temporary worktree cut from `origin/main`, so your branch and uncommitted work are untouched. It stops with "nothing to publish" if there is no change, and pushes nothing if `pnpm build` fails. `--dry-run` stops before the push and the PR. In Claude Code, `/publish-record` does the same with a check first. Set `RECORD_SRC` to use a source other than `~/projects/documents/portfolio`.
+
+To preview a record change locally instead, `pnpm record:copy` copies `portfolio.json`, `brag/entries`, `case-studies` and `decisions` into this checkout, then `pnpm build`.
+
+`brag/inbox/` is never copied and is git-ignored. Fields the site needs that the record doesn't have yet are in [docs/record-additions.md](docs/record-additions.md).
 
 ## Deploy
 Cloudflare Workers with static assets, built by Workers Builds from this repo (ADR 0008). Merges to `main` deploy to production at https://djwirz.withered-smoke-b9b4.workers.dev; other branches get preview builds on `*.workers.dev`. `wrangler.jsonc` serves `dist/`, with `src/pages/404.astro` as the not-found page. Settings in the Worker's Build settings:

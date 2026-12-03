@@ -1,6 +1,6 @@
 # Record additions for `documents/portfolio/portfolio.json`
 
-The record is edited in `~/projects/documents/portfolio/` and mirrored here (ADR 0002). These are the fields the site needs that the record doesn't have yet (ADR 0006, spec §8 and §14). Apply them there, by hand or in a documents session, then run `pnpm record:copy` here and open a PR.
+The record is edited in `~/projects/documents/portfolio/` and mirrored here (ADR 0002). These are the fields the site needs that the record doesn't have yet (ADR 0006, spec §8 and §14). Apply them there, by hand or in a documents session, then run `pnpm record:publish` here, which opens the PR.
 
 Statuses were read from each project's repo on 2026-11-23. Skill names follow the kit's lexicon where it has one.
 
@@ -114,5 +114,5 @@ The kit's scripts ignore this list, so planned work never shows up on a résumé
 ```
 
 ## Checks after applying
-- `pnpm record:copy && pnpm build` here. The build fails if an `artifacts` entry isn't `live` at depth 2 or more, an `in_flight` entry is `live` or above depth 1, or a `backs[].story` has no file in `case-studies/`.
+- `pnpm record:publish` here (it builds first). The build fails if an `artifacts` entry isn't `live` at depth 2 or more, an `in_flight` entry is `live` or above depth 1, or a `backs[].story` has no file in `case-studies/`.
 - The kit's `sync_check.py` will start expecting Holdfast and Token Keeper on the résumé, on LinkedIn and pinned on GitHub. That's correct; those surfaces get updated in later slices and phases.

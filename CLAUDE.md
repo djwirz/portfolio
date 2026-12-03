@@ -8,7 +8,9 @@ All five slices are done (spec §13): live at https://djwirz.withered-smoke-b9b4
 ## Commands
 - Node 22.23+ (`.nvmrc` for CI), pnpm from `packageManager`.
 - `pnpm dev`, `pnpm build` (`astro check && astro build`; the build also runs the record checks in `src/lib/record.ts`), `pnpm preview`.
-- `pnpm record:copy`: mirrors the record from `~/projects/documents/portfolio/` (or `RECORD_SRC`). The only way record files change here.
+- `pnpm record:status`: compares the record source (`~/projects/documents/portfolio/`, or `RECORD_SRC`) with `origin/main` without touching this checkout; `--check` exits 1 on drift. **Run it first in any session that reads the record, and say if the site is behind.**
+- `pnpm record:publish` (or `/publish-record`): the normal way to sync. Copies in a temporary worktree cut from `origin/main`, builds, pushes `record/sync-<date>` and opens a PR; never merges (ADR 0012). `--dry-run` stops before the push.
+- `pnpm record:copy`: the copy itself, into this checkout, for a local preview. Together with `record:publish` the only way record files change here.
 - `pnpm resume:pdf`: prints /resume/ to `public/dan-wirz-resume.pdf` with an installed Chromium (ADR 0011); `--check` fails CI if the committed PDF is stale. Regenerate after any record change that touches /resume/ (the "Résumé PDF" workflow works where no browser is installed).
 - New static pages go in `src/lib/routes.ts` so they're in `sitemap.xml` (the kit's scorer fetches that exact path); pages built from the record are derived there already.
 - Deploys: Cloudflare Workers with static assets (`wrangler.jsonc`, ADR 0008); `pnpm exec wrangler deploy --dry-run` checks the bundle without deploying. `pnpm-workspace.yaml` declines install scripts pnpm 12 asks about.
@@ -27,7 +29,7 @@ All five slices are done (spec §13): live at https://djwirz.withered-smoke-b9b4
 - **Every outward-facing GitHub change is its own approval from Dan:** creating a repo, changing a repo's settings or visibility, pinning, setting the profile. Prepare the exact change and wait for a yes on each one. The same goes for creating accounts or tokens on the host.
 
 ## The record
-- **The record here is a mirror** of `~/projects/documents/portfolio/`, the one place it's edited (ADR 0002). Never edit the mirrored files by hand: a record change is made in `documents/` (by Dan or a documents session), then copied here with the README's copy command in a PR (ADR 0007). **Never edit, move or delete anything under `~/projects/documents` or `~/projects/ai-era-job-kit`.** Read the kit's templates and scripts; never change them.
+- **The record here is a mirror** of `~/projects/documents/portfolio/`, the one place it's edited (ADR 0002). Never edit the mirrored files by hand: a record change is made in `documents/` (by Dan or a documents session), then synced here with `pnpm record:publish`, which opens the PR (ADR 0012). **Never edit, move or delete anything under `~/projects/documents` or `~/projects/ai-era-job-kit`.** Read the kit's templates and scripts; never change them.
 - **The site isn't shared yet.** Build the structure; missing URLs and an unfinished read-through don't block a slice. Everything that must be true before sharing is in the go-live check (spec §14).
 - **`~/projects/documents/archive/` is private.** Read it (especially the guardrails and the never-claim list) before writing or rewording anything about employer work, and never copy, quote or summarize it here, in PR descriptions included.
 - `brag/inbox/` is git-ignored and never committed. Only curated entries (`status: curated`) feed the site.
