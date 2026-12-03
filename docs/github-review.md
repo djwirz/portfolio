@@ -35,7 +35,7 @@ Every public repo that isn't one of the five projects or this one: 28, three mor
 | padre-ginos | | | 2026-04 | Make private | Looks like a course project (verify), not Dan's own work | Made private |
 | rogers-photo-gallery | | | 2025-05 | Archive | Personal project, finished | Archived |
 | encore-workout-api | | | 2025-03 | Archive | One of five workout/Notion repos that overlap; reads as noise beside the five projects | Archived |
-| faura-take-home | | | 2025-03 | Make private | A take-home for a company; better not public | Made private |
+| faura-take-home | | | 2025-03 | Make private | Not part of the story | Made private |
 | workout-app-api-enco | | | 2025-03 | Archive | Workout set | Archived |
 | workout-app-api | | | 2025-03 | Archive | Workout set | Archived |
 | workout-app | | | 2025-03 | Archive | Workout set | Archived |
@@ -47,7 +47,7 @@ Every public repo that isn't one of the five projects or this one: 28, three mor
 | docker_postgres_with_data | yes | yes | 2022-02 | Keep archived | Fork, no changes shown; a public fork can't be made private (verify) | Kept archived |
 | code-challenge-100-plus | | yes | 2021-12 | Keep archived | Already archived | Kept archived |
 | smart-on-fhir-tutorial | yes | yes | 2019-08 | Keep archived | Fork, but SMART on FHIR is relevant to Respiratory view | Kept archived |
-| techScreen | | | 2017-03 | Make private | Interview exercise, 2017 | Made private |
+| techScreen | | | 2017-03 | Make private | Not part of the story; 2017 | Made private |
 | sniptuck | | yes | 2017-02 | Keep archived | Already archived | Kept archived |
 | DataStructures-Algorithms | yes | | 2016-11 | Archive | Fork, 2016; a public fork can't be made private (verify) | Archived |
 | hyper | yes | | 2016-10 | Archive | Fork of someone else's product; a public fork can't be made private (verify) | Archived |
