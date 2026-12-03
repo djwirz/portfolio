@@ -1,0 +1,82 @@
+Résumé: Dan Wirz, Senior Software Engineer
+Skip to contentDan WirzWork
+Workbench
+Résumé
+Recruiters
+How I build
+About
+Contact
+Download PDF · or print this page from your browser.
+Dan Wirz
+Senior Software Engineer
+Eau Claire, WI (remote) · djwirz@gmail.com · djwirz.withered-smoke-b9b4.workers.dev · www.linkedin.com/in/djwirz · github.com/djwirz
+Senior software engineer who makes other people's systems work with yours: healthcare integrations, payments and legacy modernization.
+Experience
+Operations, Wally's Vending
+Eau Claire, WI · May 2025 – Present
+Helped run routes, inventory, equipment and accounts at a family vending business through a transition: Helped run the day-to-day of a family business while it went through a transition.
+Senior Software Engineer, Kyros
+Minneapolis, MN · Apr 2023 – Oct 2024
+Automated monthly insurance eligibility checks for 1,000–2,000 active patients through the Inovalon API: Replaced a few days a month of portal and spreadsheet work for each of 3–5 billing staff; full runs took about 7–16 minutes after a three-month staged rollout.
+Kept eligibility runs under the vendor's 200-request-per-minute limit with 20 concurrent workers: Held traffic at 125–150 requests per minute and retried vendor-side failures in batches.
+Wrote an RFC recommending SQS and Lambda for background workers, then built on the team's choice of pg-boss: The 2 lead engineers chose pg-boss as easier for a team with 3 junior engineers; designed the eligibility workflows within that choice.
+Helped turn the billing dashboard from a Claim.MD search tool into a reconciliation workspace: As the senior engineer on a project the lead engineer ran, built toward a workspace where staff checked insurance payments against filings, handled ERA remittances and marked claims to refile inside the Kyros portal; designed through weekly sessions with the billing team.
+Delivered about a dozen large refactors in a live React, TypeScript and Express monolith: Moved legacy modules, including users, scheduling and billing, onto the monolith's second-version architecture with no production incidents, by extending tests to cover existing behavior before each change and running database migrations against generated production-like data.
+Mentored 3 junior engineers through code review, pairing and scoped handoffs: Shaped features so juniors could own parts of them; scoped onboarding eligibility checks for a junior engineer, who refined them with the onboarding team.
+Founding Engineer, HYP
+New York, NY (remote) · Dec 2021 – Mar 2023
+Took a greenfield real-time auction platform from founder goals to launch in about 15 months: One of 2 founding engineers reporting to the founder; restarted a dev shop's proof of concept from scratch and launched after 2 soft launches.
+Designed bid payment assurance: no bid counted until a Stripe authorization hold confirmed it: Payment failures stopped at Stripe instead of reaching the auction; 1 hold per bidder, raised as bids rose, across 1-day auctions inside Stripe's 7-day hold window; the winner's hold was captured after review and losing holds released.
+Resolved near-simultaneous bids in a PostgreSQL transaction, ordered by Stripe hold confirmation: Kept auction state from crossing when bids landed together; a bid that couldn't stand left no hold on the bidder's card.
+Pushed live bid updates to each auction page with GraphQL subscriptions over Redis: Every viewer saw the new price as soon as a bid was recorded, on a TypeGraphQL and Apollo Server API.
+Designed and built, alone, an Instagram verification service on AWS Lambda, SQS and DynamoDB that granted blue checks by matching handles: Ran Instagram login through API Gateway, exchanged short-lived tokens for 60-day tokens, and re-checked every connected account weekly through queue-driven Lambdas that refreshed tokens and confirmed each user still held their handle; linking fed HYP's verified onboarding-credit funnel, and the service reported to the main backend through one secret-protected endpoint, staying out of its deploys.
+Co-built an internal npm package that deployed Docker containers to AWS ECS: Wrote Dockerfiles for the backend; the package handled deploys to dev and production, one of 3 deployments alongside a Next.js frontend on Vercel and the Instagram verification service.
+Tested mission-critical auction workflows with Jest, reaching about 75% coverage: Focused tests on the critical paths rather than a coverage target.
+Full Stack Engineer, Propeller Health
+Madison, WI · Sep 2019 – Oct 2021
+Helped make the provider portal work inside Epic's legacy Internet Explorer environment: One of the team working to make the provider portal and enrollment funnel reachable from Epic, for clinics on old machines and slow upgrade cycles, using Babel to compile modern JavaScript for old IE while the portal moved incrementally from AngularJS to React, both running in one Webpack bundle.
+Platform Consultant, Propeller Health
+Madison, WI · May 2018 – Sep 2019
+Built a standalone OAuth service that sent consented patient data to Walgreens' new FHIR server: Ran the OAuth flow, stored and refreshed partner tokens, and forwarded about a dozen Propeller webhook event types, from sensor heartbeats to inhaler events; as the first integration on Walgreens' new server, debugged its undocumented behavior from server error responses to reach go-live.
+Owned the code-redemption service behind an Express Scripts mail campaign: Turned mailer codes into enrollments across several waves of hundreds of patients, some nearing a thousand, at one point monthly; deactivated or regrouped patients who lost eligibility but wanted to keep their sensor.
+Set up and deployed separate AWS stacks for partner services, later with the Serverless Framework: Built each partner's service as a standalone stack, using AWS services including Lambda, SQS and DynamoDB, so the partner could take it over or pay Propeller for maintenance.
+Built partner and research data reports in Python and Pandas, in dozens of file formats: Ran reports on cron or on request and delivered them by SFTP, email and other routes, often mirroring API endpoints for partners who wanted files instead of an integration.
+Served as the platform's technical voice in partner conversations: Across around a dozen partner integrations, turned partners' goals into a scope their engineers could build, explained authentication and the webhook subscription model, and steered partners from file requests toward self-service on the API.
+Supported a few dozen research and clinical programs, usually 15–20 at a time: As Platform Consultant, gave each study what it needed: personalized enrollment pages, recurring data files or an eligibility service, and helped programs' own teams build on the API.
+Full Stack Engineer, Propeller Health
+Madison, WI · May 2017 – May 2018
+Wrote a large share of the generated API tests for Class II medical-device software: One of the 3–4 engineers who did most of the work, filling in tests generated from the API docs across dozens of endpoints, building on a mentor's generator script; one of the initiatives that led to the move to Platform Consultant.
+Shipped code under medical-device audit rules: every change tied to a Jira ticket and reviewed: Worked from personal and team Jira boards on a platform where each commit had to trace to a ticket and pass review before merging.
+Volunteer Instructor, Reboot Kamp
+Amman, Jordan · Dec 2016 – Apr 2017
+Taught the second cohort of a four-month software engineering immersive for refugees and Jordanians in Amman: Ran 6-day weeks of two-day sprints, introducing each sprint with short talks and a daily morning toy problem, grading against sprint objectives and debugging one on one, with a cohort that started with more than 30 students and finished in the twenties; the only instructor trained through Hack Reactor, whose curriculum the program used.
+Co-presented a pitch for Reboot Kamp at the 2017 No Lost Generation Ed-Tech Summit in Amman: Co-presented a pitch with a fellow instructor at the 2017 No Lost Generation Ed-Tech Summit in Amman, making the case for bringing more women into the program.
+Coached students through their final projects, including deploying them to AWS: Helped students build and debug in the stacks they chose for their final projects, adapted the pace to the cohort, and mentored advanced students as they deployed to AWS.
+Projects
+Holdfast
+Live demo · github.com/djwirz/holdfast
+Real-time auctions where a bid counts only once a Stripe test-mode hold covers it. Built with TypeScript, Node.js, PostgreSQL, Stripe, Redis, Server-Sent Events.
+Token Keeper
+github.com/djwirz/token-keeper
+Keeps third-party account connections alive: OAuth tokens refreshed and re-verified on a schedule, state reported through one signed webhook. Built with Python, AWS Lambda, Amazon SQS, Amazon DynamoDB, Amazon EventBridge, AWS KMS.
+FHIR over MCP
+github.com/djwirz/fhir-over-mcp
+A read-only, patient-scoped MCP server over synthetic FHIR data, with an eval suite that checks every claim in an agent's structured answer. Built with Python, MCP, FHIR, Evals, LLM APIs, AWS Lambda.
+Coverage Check
+github.com/djwirz/coverage-check
+Bulk insurance eligibility checks against a rate-limited, unreliable mock payer, with FHIR results, on Kubernetes. Built with Python, FastAPI, PostgreSQL, FHIR, Kubernetes, Docker.
+bid-storm
+Live demo · github.com/djwirz/bid-storm
+A Go load generator that records every stage of a storm of auction bids against a local Holdfast, then checks the recording; a live page shows a recorded storm and sweeps, and compares Holdfast with holdfast-ex. Built with Go, Load testing, Server-Sent Events, Python, DuckDB, TypeScript.
+holdfast-ex
+Live demo · github.com/djwirz/holdfast-ex
+Holdfast's problem solved again in Elixir/OTP: one process per auction, an append-only event log, holds derived from state, live on Railway. Built with Elixir, OTP, Event sourcing, PostgreSQL, Stripe, OpenTelemetry.
+Skills
+TypeScript, Node.js, PostgreSQL, Stripe, Redis, Server-Sent Events, Playwright, OpenTelemetry, CI/CD, Python, AWS Lambda, Amazon SQS, Amazon DynamoDB, Amazon EventBridge, AWS KMS, AWS CDK, OAuth, Observability, MCP, FHIR, Evals, LLM APIs, FastAPI, Kubernetes, Docker, Amazon EKS, Go, Load testing, DuckDB, Elixir, OTP, Event sourcing, React, Express, pg-boss, Mentoring, JavaScript, AWS, Code review, Regulated software development
+Education
+Hack Reactor, 2016. Chemistry and Biology coursework, University of Wisconsin–Madison, 2008–2012. About three years of research in the Biophysics Instrumentation Facility; co-author with Darrell R. McCaslin of the poster "Exploitation of Variable Pathlength Spectroscopy for the Spectroscopic Characterization and Quantitation of Proteins and Peptides".
+GitHub
+LinkedIn
+Contact
+Reading
+Refer me

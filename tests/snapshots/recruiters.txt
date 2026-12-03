@@ -1,0 +1,22 @@
+Recruiters: Dan Wirz, Senior Software Engineer
+Skip to contentDan WirzWork
+Workbench
+Résumé
+Recruiters
+How I build
+About
+Contact
+Recruiter fast lane
+RoleSenior Software EngineerLocationEau Claire, WI · remoteAvailabilityFull time, open to contract. Can start any time. Ideally remote, willing to discuss.Core skillsTypeScript, Node.js, PostgreSQL, Stripe, Redis, Server-Sent Events, Playwright, OpenTelemetry, CI/CD, Python, AWS Lambda, Amazon SQS, Amazon DynamoDB, Amazon EventBridge, AWS KMS, AWS CDK, OAuth, Observability, MCP, FHIR, Evals, LLM APIs, FastAPI, Kubernetes, Docker, Amazon EKS, Go, Load testing, DuckDB, Elixir, OTP, Event sourcingContactdjwirz@gmail.com · LinkedInThree things to look at
+Holdfast · Live · Live demoReal-time auctions where a bid counts only once a Stripe test-mode hold covers it.
+Code
+Token Keeper · Deployed · Deep diveKeeps third-party account connections alive: OAuth tokens refreshed and re-verified on a schedule, state reported through one signed webhook.
+Code
+FHIR over MCP · Deployed · Eval resultsA read-only, patient-scoped MCP server over synthetic FHIR data, with an eval suite that checks every claim in an agent's structured answer.
+Code
+RésuméDownload PDFAll the work
+GitHub
+LinkedIn
+Contact
+Reading
+Refer me
