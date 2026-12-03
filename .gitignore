@@ -34,6 +34,7 @@ Profile.pdf
 # Tailored résumés still never belong here.
 !public/dan-wirz-resume.pdf
 !scripts/*resume*
+!.github/workflows/*resume*
 !docs/**/*resume*
 
 # --- Site build ---
