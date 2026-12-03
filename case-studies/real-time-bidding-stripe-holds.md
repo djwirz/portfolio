@@ -1,6 +1,6 @@
 # Real-time auctions where every bid was backed by a Stripe hold
 
-**Live:** none (employer work) · **Code:** none public · **Skills proven:** TypeScript, Node.js, GraphQL subscriptions, Apollo Server, TypeGraphQL, Stripe API, PostgreSQL, Prisma, Redis, Jest, Docker, AWS ECS
+**Employer work: no public code or demo** · **Skills proven:** TypeScript, Node.js, GraphQL subscriptions, Apollo Server, TypeGraphQL, Stripe API, PostgreSQL, Prisma, Redis, Jest, Docker, AWS ECS
 
 ## The story
 **Context.** HYP sold limited-release collaborations between brands and influencers or artists through live auctions. The idea came from the sneaker resale market: when a famous person wears an old, quietly released shoe, resale prices jump, mostly on auction sites. HYP wanted to create that hype on purpose. The auction mechanics weren't the novel part; the partners and the people were. That meant the bidding had to be boringly correct: a high bid on screen had to be money that would actually arrive.
@@ -26,7 +26,7 @@
 
 **How we built confidence.** We concentrated Jest tests on the mission-critical paths rather than chasing a coverage number, and reached about 75% overall. Then we ran dozens of small test auctions, including about ten rounds with about ten people on multiple accounts each, simulating about 25 users at a time, and two soft launches. CircleCI built Docker images and deployed them to ECS through an internal npm package the two of us wrote; GitHub Actions ran tests and linting on every change.
 
-**What I'd do differently.** Spend more time at the start understanding the founder's priorities. A lot of early effort went into the features every auction site has, and that sometimes came at the expense of iterating on the auctions themselves, which were what made HYP different. Knowing that sooner, I'd have pushed to ship simpler auctions early and iterate on them while the rest was built out.
+**What I'd do differently.** Ask earlier what mattered most. A lot of early effort went into the features every auction site has, and that sometimes came at the expense of iterating on the auctions themselves, which were what made HYP different. Knowing that sooner, I could have pushed to ship simpler auctions early and iterate on them while the rest was built out.
 
 **Result.** The product launched after about 15 months, right as my time at HYP ended. There are no post-launch numbers to report.
 
@@ -45,6 +45,6 @@ flowchart TD
   H --> I[Capture winner's hold]
   I --> J[Release losing holds]
 ```
-- Live updates: GraphQL subscriptions with Redis carrying events, on one backend server; most likely served over a WebSocket beside Apollo Server 3 with `graphql-ws`, since Apollo Server 3 dropped built-in subscriptions.
+- Live updates: GraphQL subscriptions over a WebSocket, with Redis carrying events between server processes, on one backend server.
 - Tests and CI: Jest on the mission-critical paths (about 75% coverage); GitHub Actions on every change; CircleCI for image builds and deploys
 - What I'd do next: ship a simpler auction early and iterate on it while the rest is built (see What I'd do differently)

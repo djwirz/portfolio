@@ -2,6 +2,8 @@
 
 **Live:** https://holdfast-production-ba968615.up.railway.app · **Code:** https://github.com/djwirz/holdfast · **Skills proven:** TypeScript, Node.js, PostgreSQL, Stripe, Redis, Server-Sent Events, Playwright, OpenTelemetry, CI/CD
 
+The demo runs on Stripe test mode: use the test card 4242 4242 4242 4242, and no real money moves.
+
 ## The story
 **Context.** Timed auctions with real money have to make two things true at the same moment: the highest bid wins, and the winner can pay. The usual shortcuts each break one of them. Taking bids first and charging later leaves unpaid winners; a flat deposit doesn't cover a bid bigger than the deposit; and check-then-insert code under load lets two bids at the same price both "win". Holdfast is a public rebuild of a problem I worked on as a founding engineer at HYP, solved from scratch with synthetic data and Stripe test mode.
 
@@ -27,4 +29,4 @@
 - Alerts for orphaned holds, outbox work that gave up, and winners never charged, each fired once on purpose and resolved by its runbook.
 - Tests and CI: unit, integration (real Postgres and Redis), Playwright with two bidders, and a short load test with the invariant checker on every pull request; a smoke test after every deploy.
 - A demo GIF recorded by a script against real Stripe test mode, which fails unless Stripe's own record shows every losing hold released and the winner's captured.
-- What I'd do next: a soft close (a late bid extends the auction), proxy bidding, and a small Go bid-storm CLI for load runs from outside Node.
+- What I'd do next: a soft close (a late bid extends the auction) and proxy bidding. The load runs from outside Node that I wanted are now [bid-storm](https://github.com/djwirz/bid-storm), a separate Go project.

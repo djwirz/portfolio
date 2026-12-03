@@ -18,13 +18,13 @@
   },
   "experience": [
     {
-      "title": "Operations & Technology",
+      "title": "Operations",
       "org": "Wally's Vending",
       "location": "Eau Claire, WI",
       "start": "2025-05",
       "end": "present",
       "highlights": [
-        "brag/entries/2026-11-13.md#pitched-in-at-a-family-vending-business-through-a-transition"
+        "brag/entries/2026-11-13.md#helped-run-routes-inventory-equipment-and-accounts-at-a-family-vending-business-through-a-transition"
       ]
     },
     {
@@ -65,7 +65,6 @@
       "start": "2019-09",
       "end": "2021-10",
       "highlights": [
-        "brag/entries/2021-10-31.md#supported-a-few-dozen-research-and-clinical-programs-usually-15-20-at-a-time",
         "brag/entries/2021-10-31.md#helped-make-the-provider-portal-work-inside-epic-s-legacy-internet-explorer-environment"
       ]
     },
@@ -80,7 +79,8 @@
         "brag/entries/2021-10-31.md#owned-the-code-redemption-service-behind-an-express-scripts-mail-campaign",
         "brag/entries/2021-10-31.md#set-up-and-deployed-separate-aws-stacks-for-partner-services-later-with-the-serverless-framework",
         "brag/entries/2021-10-31.md#built-partner-and-research-data-reports-in-python-and-pandas-in-dozens-of-file-formats",
-        "brag/entries/2021-10-31.md#served-as-the-platform-s-technical-voice-in-partner-conversations"
+        "brag/entries/2021-10-31.md#served-as-the-platform-s-technical-voice-in-partner-conversations",
+        "brag/entries/2021-10-31.md#supported-a-few-dozen-research-and-clinical-programs-usually-15-20-at-a-time"
       ]
     },
     {
@@ -102,7 +102,7 @@
       "end": "2017-04",
       "highlights": [
         "brag/entries/2017-04-30.md#taught-the-second-cohort-of-a-four-month-software-engineering-immersive-for-refugees-and-jordanians-in-amman",
-        "brag/entries/2017-04-30.md#helped-pitch-rebootkamp-for-malala-fund-support-at-the-2017-no-lost-generation-ed-tech-summit-in-amman",
+        "brag/entries/2017-04-30.md#co-presented-a-pitch-for-reboot-kamp-at-the-2017-no-lost-generation-ed-tech-summit-in-amman",
         "brag/entries/2017-04-30.md#coached-students-through-their-final-projects-including-deploying-them-to-aws"
       ]
     }
@@ -250,7 +250,7 @@
     },
     {
       "name": "bid-storm",
-      "one_liner": "A Go load generator that records every stage of a storm of auction bids against a local Holdfast, then checks the recording; a live page shows a recorded storm and sweeps",
+      "one_liner": "A Go load generator that records every stage of a storm of auction bids against a local Holdfast, then checks the recording; a live page shows a recorded storm and sweeps, and compares Holdfast with holdfast-ex",
       "status": "live",
       "backs": [],
       "url": "https://bid-storm.pages.dev",
@@ -268,6 +268,7 @@
       "evidence": [
         "Checks over a published recording, each with what it can't show",
         "CI storms a pinned Holdfast and requires a broken copy to fail",
+        "A Holdfast and holdfast-ex comparison reported as run: seven recordings, six usable, no winner claimed",
         "ADRs 0001 to 0015"
       ],
       "case_study": "case-studies/bid-storm.md"
@@ -335,6 +336,7 @@
       "depth": 0,
       "skills": [
         "Python",
+        "Kafka",
         "PostgreSQL",
         "FHIR"
       ],
