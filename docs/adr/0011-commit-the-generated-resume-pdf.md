@@ -26,5 +26,6 @@ Why: the site is the one record with many views (ADR 0002), and the PDF is one m
 - After any record change that touches /resume/, the PDF has to be regenerated and committed, or CI fails. That is the point.
 - The hash covers the page's text, not its styling: a print-CSS change doesn't mark the PDF stale, so regenerate by hand after one.
 - Binary diffs in the repo, one small file that changes only with the record.
+- The generic résumé prints to 5 pages today (a long record, no length target per spec §14.10), so the workflow sets `RESUME_MAX_PAGES=5`. The script's default stays 3 so a local run says so; lower the workflow's number as the record shortens.
 - The page limit is 3, a guard against a broken print layout, not a target (spec §14.10: the generic résumé has no length target).
 - **Revisit** if regenerating by hand gets tedious: option 4 would earn its place then.

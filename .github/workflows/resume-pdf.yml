@@ -4,8 +4,6 @@ name: Résumé PDF
 # branch, download the artifact, and commit the two files in it. It never pushes.
 on:
   workflow_dispatch:
-  pull_request:
-    paths: [".github/workflows/resume-pdf.yml"] # TEMP: dispatch needs the file on main first
 
 permissions:
   contents: read
