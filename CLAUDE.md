@@ -9,6 +9,7 @@ All five slices are done (spec §13): live at https://djwirz.withered-smoke-b9b4
 - Node 22.23+ (`.nvmrc` for CI), pnpm from `packageManager`.
 - `pnpm dev`, `pnpm build` (`astro check && astro build`; the build also runs the record checks in `src/lib/record.ts`), `pnpm preview`.
 - `pnpm record:copy`: mirrors the record from `~/projects/documents/portfolio/` (or `RECORD_SRC`). The only way record files change here.
+- `pnpm resume:pdf`: prints /resume/ to `public/dan-wirz-resume.pdf` with an installed Chromium (ADR 0011); `--check` fails CI if the committed PDF is stale. Regenerate after any record change that touches /resume/ (the "Résumé PDF" workflow works where no browser is installed).
 - New static pages go in `src/lib/routes.ts` so they're in `sitemap.xml` (the kit's scorer fetches that exact path); pages built from the record are derived there already.
 - Deploys: Cloudflare Workers with static assets (`wrangler.jsonc`, ADR 0008); `pnpm exec wrangler deploy --dry-run` checks the bundle without deploying. `pnpm-workspace.yaml` declines install scripts pnpm 12 asks about.
 - The preview server for the browser pane is `.claude/launch.json` (`portfolio-preview`).
