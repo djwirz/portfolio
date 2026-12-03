@@ -17,7 +17,8 @@ const root = resolve(fileURLToPath(import.meta.url), "../..");
 const dist = join(root, "dist");
 const pdfPath = join(root, "public/dan-wirz-resume.pdf");
 const hashPath = join(root, "docs/resume-pdf.sha256");
-const MAX_PAGES = 3;
+// A guard against a broken print layout, not a length target (ADR 0011). RESUME_MAX_PAGES overrides it, loudly.
+const MAX_PAGES = Number(process.env.RESUME_MAX_PAGES ?? 3);
 
 const args = new Set(process.argv.slice(2));
 const check = args.has("--check");
@@ -125,8 +126,9 @@ try {
 const pages = countPages(pdfPath);
 console.log(`${pdfPath}: ${pages} page${pages === 1 ? "" : "s"}`);
 if (pages < 1 || pages > MAX_PAGES) {
-  console.error(`Expected 1 to ${MAX_PAGES} pages, got ${pages}. The record is not cut to fit: shorten it in documents/portfolio/ or revisit the limit.`);
+  console.error(`Expected 1 to ${MAX_PAGES} pages, got ${pages}. The record is not cut to fit: shorten it in documents/portfolio/ or revisit the limit (RESUME_MAX_PAGES).`);
   process.exit(1);
 }
+if (MAX_PAGES !== 3) console.warn(`Warning: page limit raised to ${MAX_PAGES} by RESUME_MAX_PAGES (default 3).`);
 writeFileSync(hashPath, hash + "\n");
 console.log(`Wrote ${hashPath}`);

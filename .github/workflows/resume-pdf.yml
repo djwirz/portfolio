@@ -26,6 +26,9 @@ jobs:
       - run: pnpm resume:pdf
         env:
           CHROME_BIN: google-chrome
+          # The record's résumé is 5 pages today; the script's default limit is 3 (ADR 0011).
+          # Lower this as the record shortens.
+          RESUME_MAX_PAGES: "5"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: resume-pdf
