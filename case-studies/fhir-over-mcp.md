@@ -1,6 +1,6 @@
 # An AI agent's view of a patient record: read-only, cited, and measured
 
-**Live:** deployed on AWS Lambda; no public demo, since it answers only with a token · **Code:** https://github.com/djwirz/fhir-over-mcp · **Skills proven:** Python, MCP, FHIR, Evals, LLM APIs, AWS Lambda, OpenTelemetry, CI/CD, Observability
+**Status:** Deployed, on AWS Lambda; no public demo, since it answers only with a token · **Code:** https://github.com/djwirz/fhir-over-mcp · **Skills proven:** Python, MCP, FHIR, Evals, LLM APIs, AWS Lambda, OpenTelemetry, CI/CD, Observability
 
 ![A question about a patient's lung-function readings, the tool calls that follow, and an answer that gives a record reference for each reading](https://raw.githubusercontent.com/djwirz/fhir-over-mcp/main/docs/demo/answer.gif)
 

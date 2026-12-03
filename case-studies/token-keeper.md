@@ -1,6 +1,6 @@
 # Third-party account connections that stay alive: OAuth tokens refreshed safely under concurrency, on AWS
 
-**Live:** deployed on AWS in my own account; no public demo · **Code:** https://github.com/djwirz/token-keeper · **Skills proven:** Python, AWS Lambda, Amazon SQS, Amazon DynamoDB, Amazon EventBridge, AWS KMS, AWS CDK, OAuth, CI/CD, Observability
+**Status:** Deployed, on AWS in my own account; no public demo · **Code:** https://github.com/djwirz/token-keeper · **Skills proven:** Python, AWS Lambda, Amazon SQS, Amazon DynamoDB, Amazon EventBridge, AWS KMS, AWS CDK, OAuth, CI/CD, Observability
 
 ## The story
 **Context.** Apps that act on a user's third-party account all need the same unglamorous machinery: run the OAuth consent, store tokens safely, refresh them before they expire, notice when the user revokes access, and tell the product what state each connection is in. Token Keeper is that machinery as a small connector service for one provider, GitHub. It's a public version of patterns I used for partner OAuth at Propeller Health and for Instagram handle verification at HYP. Instagram's long-lived token and GitHub's user tokens pose the same problem, a credential that lapses at a hard cliff unless it's renewed, and GitHub adds a twist: each refresh token works only once.

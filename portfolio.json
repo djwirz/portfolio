@@ -144,7 +144,7 @@
     {
       "name": "Token Keeper",
       "one_liner": "Keeps third-party account connections alive: OAuth tokens refreshed and re-verified on a schedule, state reported through one signed webhook",
-      "status": "live",
+      "status": "deployed",
       "backs": [
         {
           "story": "walgreens-fhir-integration",
@@ -183,7 +183,7 @@
     {
       "name": "FHIR over MCP",
       "one_liner": "A read-only, patient-scoped MCP server over synthetic FHIR data, with an eval suite that checks every claim in an agent's structured answer",
-      "status": "live",
+      "status": "deployed",
       "backs": [
         {
           "story": "walgreens-fhir-integration",
@@ -217,7 +217,7 @@
     {
       "name": "Coverage Check",
       "one_liner": "Bulk insurance eligibility checks against a rate-limited, unreliable mock payer, with FHIR results, on Kubernetes",
-      "status": "live",
+      "status": "measured",
       "backs": [
         {
           "story": "insurance-eligibility-automation",
@@ -403,7 +403,7 @@
       "evidence": []
     }
   ],
-  "_artifacts_note": "Live public projects (deployed, depth 2 or more) go in artifacts. Projects still being built or planned go in in_flight, which the kit's scripts ignore, so planned work never counts as proof (portfolio repo ADR 0006). Employer stories live in case-studies/ and are not artifacts. Side projects (made for their own sake, not backing the career story) go in side_projects, which the kit's scripts also ignore (portfolio repo ADR 0009).",
+  "_artifacts_note": "Public projects at depth 2 or more go in artifacts, with a status of live (a demo you can open), deployed (running, not open to visitors) or measured (run and measured, then taken down). Projects still being built or planned go in in_flight, which the kit's scripts ignore, so planned work never counts as proof (portfolio repo ADR 0006). Employer stories live in case-studies/ and are not artifacts. Side projects (made for their own sake, not backing the career story) go in side_projects, which the kit's scripts also ignore (portfolio repo ADR 0009).",
   "education_line": "Hack Reactor, 2016. Chemistry and Biology coursework, University of Wisconsin–Madison, 2008–2012. About three years of research in the Biophysics Instrumentation Facility; co-author with Darrell R. McCaslin of the poster \"Exploitation of Variable Pathlength Spectroscopy for the Spectroscopic Characterization and Quantitation of Proteins and Peptides\".",
   "education": {
     "institution": "University of Wisconsin–Madison",
