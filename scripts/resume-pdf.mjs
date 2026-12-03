@@ -5,9 +5,10 @@
 //   --no-build                    reuse dist/ instead of running astro build
 //
 // The browser comes from CHROME_BIN, or the first of Chrome, Edge, Chromium, Brave found. No dependencies.
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { createServer } from "node:http";
 import { extname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -105,9 +106,18 @@ const server = await serve();
 mkdirSync(join(root, "public"), { recursive: true });
 try {
   const url = `http://127.0.0.1:${server.address().port}/resume/`;
-  const flags = ["--headless", "--disable-gpu", "--no-pdf-header-footer", `--print-to-pdf=${pdfPath}`];
+  // A throwaway profile keeps Chrome from touching (or waiting on) the user's own.
+  const profile = mkdtempSync(join(tmpdir(), "resume-pdf-"));
+  const flags = ["--headless", "--disable-gpu", "--no-first-run", "--disable-dev-shm-usage", `--user-data-dir=${profile}`, "--no-pdf-header-footer", `--print-to-pdf=${pdfPath}`];
   if (process.env.CI) flags.push("--no-sandbox"); // the CI runner's sandbox forbids Chrome's own
-  execFileSync(browser, [...flags, url], { stdio: ["ignore", "ignore", "inherit"] });
+  // The server must answer while Chrome runs, so this can't be execFileSync (it blocks the event loop).
+  await new Promise((ok, fail) => {
+    const child = spawn(browser, [...flags, url], { stdio: ["ignore", "inherit", "inherit"] });
+    const timer = setTimeout(() => { child.kill("SIGKILL"); fail(new Error("Chrome did not finish printing in 60 s")); }, 60_000);
+    child.on("exit", (code) => { clearTimeout(timer); code === 0 ? ok() : fail(new Error(`Chrome exited with ${code}`)); });
+    child.on("error", fail);
+  });
+  rmSync(profile, { recursive: true, force: true });
 } finally {
   server.close();
 }
