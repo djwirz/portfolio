@@ -29,6 +29,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      # The committed résumé PDF must match /resume/ (ADR 0011). Here, not in the Cloudflare build.
+      - run: pnpm resume:pdf --check --no-build
 
   gitleaks:
     name: Secret scan

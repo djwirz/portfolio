@@ -10,6 +10,7 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
+    "resume:pdf": "node scripts/resume-pdf.mjs",
     "record:copy": "sh -c 'S=\"${RECORD_SRC:-$HOME/projects/documents/portfolio}\"; rsync -a \"$S/portfolio.json\" ./ && mkdir -p brag && rsync -a --delete \"$S/brag/entries/\" brag/entries/ && rsync -a --delete \"$S/case-studies/\" case-studies/ && rsync -a --delete \"$S/decisions/\" decisions/'"
   },
   "dependencies": {
