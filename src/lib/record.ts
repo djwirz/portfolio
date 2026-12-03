@@ -9,7 +9,7 @@ const Backs = z.object({ story: z.string(), org: z.string(), label: z.string() }
 const Project = z.looseObject({
   name: z.string(),
   one_liner: z.string(),
-  status: z.enum(["live", "released", "building", "planned", "next"]).optional(),
+  status: z.enum(["live", "deployed", "measured", "released", "building", "planned", "next"]).optional(),
   backs: z.array(Backs).default([]),
   url: z.string().default(""),
   repo: z.string().default(""),
@@ -106,10 +106,12 @@ function load() {
   // Projects (ADR 0006): live work in artifacts, everything else in in_flight; backs point at real stories.
   const stories = new Set(Object.keys(storyText).map((p) => base(p).replace(/\.md$/, "")));
   for (const a of record.artifacts) {
-    if (a.status !== "live" || a.depth < 2) problems.push(`artifacts: ${a.name} must be status "live" at depth 2 or more (ADR 0006)`);
+    if (!a.status || !["live", "deployed", "measured"].includes(a.status) || a.depth < 2) {
+      problems.push(`artifacts: ${a.name} must be live, deployed or measured at depth 2 or more (ADR 0006, ADR 0012)`);
+    }
   }
   for (const p of record.in_flight) {
-    if (!p.status || p.status === "live" || p.depth > 1) problems.push(`in_flight: ${p.name} must be released, building, planned or next, at depth 0 or 1 (ADR 0006, ADR 0010)`);
+    if (!p.status || ["live", "deployed", "measured"].includes(p.status) || p.depth > 1) problems.push(`in_flight: ${p.name} must be released, building, planned or next, at depth 0 or 1 (ADR 0006, ADR 0010)`);
   }
   // Side projects (ADR 0009) are for their own sake: they back no story, and "live" means deployed.
   for (const p of record.side_projects) {
@@ -142,16 +144,16 @@ export const displayName = record.profile.preferred_name
 
 // --- Projects and stories, for the pages (spec §5) ---
 
-// To add a status: the zod enum near the top of this file, here, STATUS_LABEL below, the
+// To add a status (last: ADR 0012): the zod enum near the top of this file, here, STATUS_LABEL below, the
 // badge class in src/components/ProjectCard.astro and the blurb in src/pages/work/[slug].astro.
-const STATUS_ORDER = { live: 0, released: 1, building: 2, planned: 3, next: 4 } as const;
-export const STATUS_LABEL = { live: "Live", released: "Released", building: "Building", planned: "Planned", next: "Next" } as const;
+const STATUS_ORDER = { live: 0, deployed: 1, measured: 2, released: 3, building: 4, planned: 5, next: 6 } as const;
+export const STATUS_LABEL = { live: "Live", deployed: "Deployed", measured: "Built and measured", released: "Released", building: "Building", planned: "Planned", next: "Next" } as const;
 export type Status = keyof typeof STATUS_LABEL;
 
 export const projectSlug = (name: string) => slug(name);
 export const statusOf = (p: Project): Status => p.status ?? "planned";
 
-/** Live projects first, then released, building, planned, next; lineup order within each. */
+/** Live projects first, then deployed, measured, released, building, planned, next; lineup order within each. */
 const byStatus = (list: Project[]): Project[] =>
   list
     .map((p, i) => ({ p, i }))
