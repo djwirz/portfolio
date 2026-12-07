@@ -25,7 +25,7 @@ Delivered about a dozen large refactors in a live React, TypeScript and Express 
 Mentored 3 junior engineers through code review, pairing and scoped handoffs: Shaped features so juniors could own parts of them; scoped onboarding eligibility checks for a junior engineer, who refined them with the onboarding team.
 Founding Engineer, HYP
 New York, NY (remote) · Dec 2021 – Mar 2023
-Took a greenfield real-time auction platform from founder goals to launch in about 15 months: One of 2 founding engineers reporting to the founder; restarted a dev shop's proof of concept from scratch and launched after 2 soft launches.
+Took a greenfield real-time auction platform from founder goals to launch in about 15 months: One of 2 founding engineers reporting to the founder; restarted a dev shop's proof of concept from scratch and launched after 2 soft launches; wrote HTML and CSS (Tailwind) in the Next.js and React frontend.
 Designed bid payment assurance: no bid counted until a Stripe authorization hold confirmed it: Payment failures stopped at Stripe instead of reaching the auction; 1 hold per bidder, raised as bids rose, across 1-day auctions inside Stripe's 7-day hold window; the winner's hold was captured after review and losing holds released.
 Resolved near-simultaneous bids in a PostgreSQL transaction, ordered by Stripe hold confirmation: Kept auction state from crossing when bids landed together; a bid that couldn't stand left no hold on the bidder's card.
 Pushed live bid updates to each auction page with GraphQL subscriptions over Redis: Every viewer saw the new price as soon as a bid was recorded, on a TypeGraphQL and Apollo Server API.
