@@ -1,0 +1,70 @@
+name: Smoke check
+
+# Deploys come from Cloudflare Workers Builds, not Actions (ADR 0008), so this runs
+# when its check run on main succeeds. A weekly run catches breakage between deploys,
+# including a deploy that never happened.
+on:
+  check_run:
+    types: [completed]
+  schedule:
+    - cron: "37 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Live site responds
+    # Skip every other check run (branch preview builds, other apps).
+    if: >-
+      github.event_name != 'check_run' ||
+      (github.event.check_run.app.slug == 'cloudflare-workers-and-pages' &&
+      github.event.check_run.check_suite.head_branch == 'main' &&
+      github.event.check_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Only for the site's URL, which the record holds (links.site).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: portfolio.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Check pages and assets
+        run: |
+          set -euo pipefail
+          fail() { echo "::error::$1"; exit 1; }
+          get() {
+            curl --silent --show-error --fail --max-time 20 \
+              --retry 4 --retry-delay 10 --retry-all-errors "$@"
+          }
+
+          site=$(jq -er '.links.site' portfolio.json) || fail "no links.site in portfolio.json"
+          site=${site%/}
+
+          home=$(get "$site/") || fail "/: no response"
+
+          # Every page in the sitemap answers, with a heading.
+          sitemap=$(get "$site/sitemap.xml") || fail "/sitemap.xml: no response"
+          pages=$(grep -o '<loc>[^<]*</loc>' <<<"$sitemap" | sed -e 's/<loc>//' -e 's/<\/loc>//') ||
+            fail "/sitemap.xml: lists no pages"
+          for url in $pages; do
+            [[ $url == "$site/"* ]] || fail "$url: in the sitemap but not on $site"
+            html=$(get "$url") || fail "$url: no response"
+            grep -q '<h1' <<<"$html" || fail "$url: no heading"
+            echo "ok $url"
+          done
+
+          # The stylesheet the home page loads exists.
+          style=$(grep -o '/_astro/[^"]*\.css' <<<"$home" | head -n 1) || fail "/: no stylesheet"
+          type=$(get --output /dev/null --write-out '%{content_type}' "$site$style") ||
+            fail "$style: no response"
+          [[ $type == text/css* ]] || fail "$style: served as $type"
+          echo "ok $style"
+
+          # A missing page is a 404, not a page served as found.
+          status=$(curl --silent --show-error --max-time 20 --output /dev/null \
+            --write-out '%{http_code}' "$site/smoke-check-missing-page/") || fail "404 page: no response"
+          [[ $status == 404 ]] || fail "missing page: answered $status, expected 404"
+          echo "ok 404"
