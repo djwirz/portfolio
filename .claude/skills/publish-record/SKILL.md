@@ -12,7 +12,7 @@ The record lives in this repo; `~/projects/documents/portfolio` is a symlink to 
 2. If it says "in sync", say so and stop.
 3. Otherwise ask for a go. Read the changed files if the user wants them summarized; the record becomes public when the PR merges.
 4. On a go, run `pnpm record:publish`. It copies the record's files into a temporary worktree cut from `origin/main`, so no branch or uncommitted work is touched. It runs the install and `pnpm build` (a broken record or private data fails the build and nothing is pushed), commits, pushes `record/sync-<date>` and opens a PR. It never merges.
-5. Report the PR link and the build result. If the script printed that the résumé PDF is stale, say so. Bind the PR with the ccd_pr tools if they are available. Leave the merge to the user. After they merge it, `pnpm record:update` brings the record checkout up to date.
+5. Report the PR link and the build result. Bind the PR with the ccd_pr tools if they are available. Leave the merge to the user. After they merge it, `pnpm record:update` brings the record checkout up to date.
 
 `pnpm record:publish --dry-run` stops before the push and the PR, to see what would be sent.
 

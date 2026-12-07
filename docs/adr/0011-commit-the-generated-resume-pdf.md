@@ -1,7 +1,7 @@
 # 11. Commit the résumé PDF, generated from /resume/ by a script and checked for staleness in CI
 
 Date: 2026-12-03
-Status: Accepted. Narrows the spec's "no résumé files in this repo" (§2) to tailored résumés.
+Status: Accepted. Narrows the spec's "no résumé files in this repo" (§2) to tailored résumés. Superseded by ADR 0016.
 
 ## Context
 Applications and the kit's resume scorer need a file, and printing /resume/ by hand each time is error-prone (header and footer, page breaks, a forgotten refresh after a record change). Cloudflare's build (ADR 0008) can't run a headless browser, so the PDF can't be made in the deploy. The kit's `.gitignore` rule (`*resume*`) and the spec kept résumé files out of this repo, for tailored résumés, which quote private job-search data. /resume/ is different: it's already public, a projection of the record.
