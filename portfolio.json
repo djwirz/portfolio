@@ -210,7 +210,9 @@
         "CI checks the eval itself with an agent that knows the answers and one that always says not recorded",
         "Deployed to AWS Lambda behind a token, from main, with a smoke test",
         "One question traced end to end; Grafana alerts fired on purpose",
-        "ADRs 0001 to 0015 and a runbook"
+        "Late-sync adherence Observations added, with a separate 10-case late-sync eval set; the answer-key agent passes 10 of 10 (ADR 0017)",
+        "One Haiku run of three repetitions passed 29 of 30 late-sync attempts after wording fixes; one main-set question still fails, where the key says not in the record and the agent says answered with nothing listed",
+        "ADRs 0001 to 0017 and a runbook"
       ],
       "case_study": "case-studies/fhir-over-mcp.md"
     },
@@ -328,24 +330,33 @@
     },
     {
       "name": "late-sync",
-      "one_liner": "A planned pipeline that turns synthetic inhaler sensor events, arriving late, out of order or twice, into controller and rescue adherence data that says how sure it is; a clean-slate version of the late-arriving sensor data problem met at Propeller; spec and ADRs written, no code yet",
-      "status": "planned",
+      "one_liner": "Turns synthetic inhaler sensor data that arrives late, out of order or twice into controller and rescue adherence that says how sure it is",
+      "status": "released",
       "backs": [],
       "url": "",
       "repo": "https://github.com/djwirz/late-sync",
-      "depth": 0,
+      "depth": 1,
       "skills": [
         "Python",
         "Kafka",
         "PostgreSQL",
-        "FHIR"
+        "FHIR",
+        "Docker",
+        "CI/CD",
+        "Observability"
       ],
-      "evidence": []
+      "evidence": [
+        "A checker compares the stored tables with the simulator's truth file for six invariants",
+        "In the seed 1 run, 4,356 delivered puffs were each stored once, with no invented puff and no confirmed day with a wrong count",
+        "Property tests for any order and repetition of records, clock drift and resets, and daylight saving",
+        "CI with unit tests, integration tests against real Kafka and Postgres, the demo run with every invariant, and a secret scan"
+      ],
+      "case_study": "case-studies/late-sync.md"
     },
     {
       "name": "Respiratory view",
-      "one_liner": "A SMART on FHIR app showing asthma and COPD patients' controller and rescue medication use, with an AI summary measured by evals",
-      "status": "planned",
+      "one_liner": "A SMART on FHIR app showing an asthma or COPD patient's controller and rescue inhaler use, with confirmed, provisional and not-known days drawn differently and an AI summary measured by evals",
+      "status": "released",
       "backs": [
         {
           "story": "walgreens-fhir-integration",
@@ -354,14 +365,29 @@
         }
       ],
       "url": "",
-      "repo": "",
-      "depth": 0,
+      "repo": "https://github.com/djwirz/respiratory-view",
+      "depth": 1,
       "skills": [
         "SMART on FHIR",
+        "FHIR",
         "OAuth",
-        "FHIR"
+        "TypeScript",
+        "React",
+        "Python",
+        "MCP",
+        "Evals",
+        "LLM APIs",
+        "OpenTelemetry",
+        "Docker",
+        "CI/CD"
       ],
-      "evidence": []
+      "evidence": [
+        "On the current data the summary passed 14 of 21 attempts with Claude Haiku (eight cases; the run stopped at its cost cap)",
+        "Oracle and null baselines, and a scripted reader of the real MCP server's output, run in CI with no model",
+        "CI with unit tests, the eval baselines, an end-to-end Playwright run of the Compose stack, and a secret scan",
+        "Logs, one trace per summary and counters; tests check the token, patient id and summary text are never recorded"
+      ],
+      "case_study": "case-studies/respiratory-view.md"
     }
   ],
   "side_projects": [
@@ -390,17 +416,22 @@
     },
     {
       "name": "moonclock",
-      "one_liner": "A glowing moon and sun-time wall clock, simulated in the browser first",
-      "status": "planned",
+      "one_liner": "A wall clock with a glowing moon and a 24-hour dial of sunrise and sunset, built as a browser simulator; the physical clock is not started",
+      "status": "live",
       "backs": [],
-      "url": "",
+      "url": "https://djwirz.github.io/moonclock/",
       "repo": "https://github.com/djwirz/moonclock",
-      "depth": 0,
+      "depth": 2,
       "skills": [
         "Python",
-        "MicroPython"
+        "MicroPython",
+        "CI/CD"
       ],
-      "evidence": []
+      "evidence": [
+        "One Python astronomy core, run by MicroPython in the browser; tested against US Naval Observatory reference values under CPython and single-precision MicroPython in CI",
+        "Simulator built in five slices: moon, 24-hour dial, and time travel by playing or stepping a day, a month or a year",
+        "ADRs 0001 to 0003, with CI and a Pages deploy from main"
+      ]
     }
   ],
   "_artifacts_note": "Public projects at depth 2 or more go in artifacts, with a status of live (a demo you can open), deployed (running, not open to visitors) or measured (run and measured, then taken down). Projects still being built or planned go in in_flight, which the kit's scripts ignore, so planned work never counts as proof (portfolio repo ADR 0006). Employer stories live in case-studies/ and are not artifacts. Side projects (made for their own sake, not backing the career story) go in side_projects, which the kit's scripts also ignore (portfolio repo ADR 0009).",
