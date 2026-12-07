@@ -174,6 +174,7 @@ Statuses move fast: by the time this PR was written, FHIR over MCP had merged sl
 - **Smoke check** (`.github/workflows/smoke.yml`): curl against the live site after Cloudflare's build on `main` succeeds, weekly, and by hand: every page in the sitemap, the stylesheet and the 404. It takes the URL from `links.site`.
 - **Page checks:** the kit's `portfolio_audit.py` against the live site, in the deploy slice and at go-live. Lighthouse once by hand on home, /work/ and /resume/.
 - **Unit tests:** only if a piece of logic earns them. The résumé projection is the likeliest candidate.
+- **Updates** (`.github/dependabot.yml`): monthly, one grouped PR for Actions and one for packages. TypeScript majors are ignored while `@astrojs/check` doesn't accept them.
 
 ## 12. Acceptance criteria (v1 "done", depth 3)
 1. The record is in the repo, validated on every build; `brag/inbox/` has never been committed.
