@@ -14,7 +14,7 @@ Token Keeper · Deployed · Deep diveKeeps third-party account connections alive
 Code
 FHIR over MCP · Deployed · Eval resultsA read-only, patient-scoped MCP server over synthetic FHIR data, with an eval suite that checks every claim in an agent's structured answer.
 Code
-RésuméDownload PDFAll the work
+RésuméAll the work
 GitHub
 LinkedIn
 Contact

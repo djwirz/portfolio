@@ -10,7 +10,7 @@ const bare = (u: string) => u.replace(/^https?:\/\//, "").replace(/\/$/, "");
 ---
 <Base title={`Résumé: ${displayName}, ${profile.target_role}`} description={`${displayName}'s résumé: ${profile.headline}.`}>
   <div class="resume max-w-3xl">
-    <p class="text-sm text-muted-foreground print:hidden"><a href="/dan-wirz-resume.pdf" class="inline-block py-3 underline underline-offset-2">Download PDF</a> · or print this page from your browser.</p>
+    <p class="py-3 text-sm text-muted-foreground print:hidden">To save a copy, print this page from your browser.</p>
     <h1 class="mt-2 text-3xl font-semibold tracking-tight">{displayName}</h1>
     <p class="mt-1 text-lg">{profile.target_role}</p>
     <p class="mt-2 text-sm">

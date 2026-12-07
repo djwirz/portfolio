@@ -125,21 +125,9 @@ cmd_publish() {
   fi
   build_note="\`pnpm install --frozen-lockfile\` and \`pnpm build\` passed (typecheck, build and the record checks in src/lib/record.ts)."
 
-  # The committed résumé PDF must match /resume/ (ADR 0011).
-  pdf_note=""
-  if ! pnpm resume:pdf --check --no-build >"$T/pdf.log" 2>&1; then
-    if RESUME_MAX_PAGES="${RESUME_MAX_PAGES:-5}" pnpm resume:pdf --no-build >"$T/pdf2.log" 2>&1; then
-      git add public/dan-wirz-resume.pdf docs/resume-pdf.sha256
-      pdf_note="The résumé text changed, so the PDF was regenerated and is part of this PR."
-    else
-      pdf_note="**The résumé PDF is stale** (the record changed /resume/) and no browser was available to regenerate it: CI's PDF check will fail until it is. Run the \"Résumé PDF\" workflow or \`pnpm resume:pdf\` on this branch."
-    fi
-  fi
-
   git commit -q -m "$msg" -m "Copied from the record source with scripts/record.sh (pnpm record:publish)."
   echo "Committed on $branch: $msg"
   printf '%s\n' "$changes" | sed 's/^/  /'
-  [ -n "$pdf_note" ] && echo "$pdf_note"
 
   if [ "$dry" = 1 ]; then
     echo "Dry run: stopped before push and PR. The temporary worktree is removed."
@@ -155,7 +143,6 @@ cmd_publish() {
     printf '%s\n' "$changes" | sed 's/^\(.\) \(.*\)$/- `\1` \2/'
     echo
     echo "Build: $build_note"
-    [ -n "$pdf_note" ] && { echo; echo "$pdf_note"; }
     echo
     echo "Read the diff before merging: the record becomes public when this lands."
   } >"$body"

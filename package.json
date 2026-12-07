@@ -10,7 +10,6 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "resume:pdf": "node scripts/resume-pdf.mjs",
     "record:status": "sh scripts/record.sh status",
     "record:publish": "sh scripts/record.sh publish",
     "record:update": "sh scripts/record.sh update",
