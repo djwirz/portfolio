@@ -1,0 +1,25 @@
+# Monthly, one pull request per ecosystem. Actions stay pinned to full commit
+# SHAs; Dependabot updates the SHA and the version comment beside it.
+# Node (.nvmrc) and pnpm (packageManager) are changed by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Dependabot uses the npm ecosystem for pnpm.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      packages:
+        patterns: ["*"]
+    ignore:
+      # Held at 6: @astrojs/check, which runs in `pnpm build`, accepts only 5 or 6.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
