@@ -24,7 +24,7 @@ function sizeOf(file: URL): { width: number; height: number } {
     if (b.toString("ascii", 12, 16) === "VP8X") return { width: b.readUIntLE(24, 3) + 1, height: b.readUIntLE(27, 3) + 1 };
   }
   if (name.endsWith(".svg")) {
-    const m = b.toString("utf8", 0, 2000).match(/viewBox="[\d.-]+ [\d.-]+ ([\d.]+) ([\d.]+)"/);
+    const m = b.toString("utf8", 0, 2000).match(/viewBox=["'][\d.-]+ [\d.-]+ ([\d.]+) ([\d.]+)["']/);
     if (m) return { width: Math.round(Number(m[1])), height: Math.round(Number(m[2])) };
   }
   throw new Error(`case-study-plugin: can't read the size of ${name}`);
