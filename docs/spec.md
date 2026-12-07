@@ -171,6 +171,7 @@ Statuses move fast: by the time this PR was written, FHIR over MCP had merged sl
 ## 11. Testing, CI and deploy
 - **CI** (`.github/workflows/ci.yml`): gitleaks on every PR and push to `main` (from PR #1), and `astro build` on every PR from slice 1, so a bad record or a privacy hit fails before merge.
 - **Deploy:** Cloudflare Workers Builds builds on push to `main` and gives other branches a preview (ADRs 0007 and 0008). No deploy workflow and no secrets in GitHub.
+- **Smoke check** (`.github/workflows/smoke.yml`): curl against the live site after Cloudflare's build on `main` succeeds, weekly, and by hand: every page in the sitemap, the stylesheet and the 404. It takes the URL from `links.site`.
 - **Page checks:** the kit's `portfolio_audit.py` against the live site, in the deploy slice and at go-live. Lighthouse once by hand on home, /work/ and /resume/.
 - **Unit tests:** only if a piece of logic earns them. The résumé projection is the likeliest candidate.
 

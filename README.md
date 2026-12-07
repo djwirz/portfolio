@@ -60,7 +60,7 @@ Node comes from `.nvmrc`, and pnpm from `packageManager`. Response headers are i
 | `docs/` | Spec, artifact spec, ADRs, record additions |
 
 ## Checks
-CI runs gitleaks, `pnpm build` and `pnpm test` on every PR. The one test (`tests/`) snapshots the text of /resume/ and /recruiters/ as built from the record, so a record edit that changes the generated wording shows as a diff to review. Run `pnpm build && pnpm test`; accept an intended change with `UPDATE=1 pnpm test` and commit `tests/snapshots/`. The kit's portfolio scorer checks the live site from slice 4 (ADR 0007).
+CI runs gitleaks, `pnpm build` and `pnpm test` on every PR. The one test (`tests/`) snapshots the text of /resume/ and /recruiters/ as built from the record, so a record edit that changes the generated wording shows as a diff to review. Run `pnpm build && pnpm test`; accept an intended change with `UPDATE=1 pnpm test` and commit `tests/snapshots/`. The kit's portfolio scorer checks the live site from slice 4 (ADR 0007). After each deploy and weekly, a smoke check (`.github/workflows/smoke.yml`) curls the live site and fails if a page, the stylesheet or the 404 is wrong.
 
 ## License
 The code is MIT licensed ([LICENSE](LICENSE)), covering `src/`, `scripts/`, the configuration files and the tests. The career record (`portfolio.json`, `brag/`, `case-studies/`, `decisions/`, `reading/`) and the writing on the site are copyright djwirz, all rights reserved: you can read and link to them, but not republish them (ADRs 0014 and 0015).
