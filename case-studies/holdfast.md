@@ -1,6 +1,6 @@
 # A bid counts only once a card hold covers it: live auctions that stay correct under a storm of near-simultaneous bids
 
-**Live:** https://holdfast-production-ba968615.up.railway.app · **Code:** https://github.com/djwirz/holdfast · **Skills proven:** TypeScript, Node.js, PostgreSQL, Stripe, Redis, Server-Sent Events, Playwright, OpenTelemetry, CI/CD
+**Live:** https://holdfast-web-production-9f4b6a45.up.railway.app · **Code:** https://github.com/djwirz/holdfast · **Skills proven:** TypeScript, Node.js, PostgreSQL, Stripe, Redis, Server-Sent Events, Playwright, OpenTelemetry, CI/CD
 
 The demo runs on Stripe test mode: use the test card 4242 4242 4242 4242, and no real money moves.
 
@@ -27,6 +27,6 @@ The demo runs on Stripe test mode: use the test card 4242 4242 4242 4242, and no
 - Load test: the storm chart and the invariant checker, in the repo's README.
 - One production bid traced end to end, from the request through the card hold and the locked decision to the live update on the other replica.
 - Alerts for orphaned holds, outbox work that gave up, and winners never charged, each fired once on purpose and resolved by its runbook.
-- Tests and CI: unit, integration (real Postgres and Redis), Playwright with two bidders, and a short load test with the invariant checker on every pull request; a smoke test after every deploy.
+- Tests and CI: unit, integration (real Postgres and Redis) and a short load test with the invariant checker on every pull request; a smoke test after every deploy. The page is its own service, [holdfast-web](https://github.com/djwirz/holdfast-web), where Playwright runs a bid war against a pinned Holdfast commit on every pull request.
 - A demo GIF recorded by a script against real Stripe test mode, which fails unless Stripe's own record shows every losing hold released and the winner's captured.
 - What I'd do next: a soft close (a late bid extends the auction) and proxy bidding. The load runs from outside Node that I wanted are now [bid-storm](https://github.com/djwirz/bid-storm), a separate Go project.
