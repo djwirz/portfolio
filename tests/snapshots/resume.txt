@@ -54,8 +54,12 @@ Co-presented a pitch for Reboot Kamp at the 2017 No Lost Generation Ed-Tech Summ
 Coached students through their final projects, including deploying them to AWS: Helped students build and debug in the stacks they chose for their final projects, adapted the pace to the cohort, and mentored advanced students as they deployed to AWS.
 Projects
 Holdfast
-Live demo · github.com/djwirz/holdfast
-Real-time auctions where a bid counts only once a Stripe test-mode hold covers it. Built with TypeScript, Node.js, PostgreSQL, Stripe, Redis, Server-Sent Events.
+TypeScript: Live demo · github.com/djwirz/holdfast
+Elixir/OTP: Live demo · github.com/djwirz/holdfast-ex
+Comparison: bid-storm.pages.dev/comparison · github.com/djwirz/bid-storm
+Real-time auctions where a bid counts only once a Stripe test-mode hold covers it.
+Built it twice to one HTTP and event-stream contract behind a shared UI: a row lock with an outbox in TypeScript, then a process per auction with an event log in Elixir/OTP.
+Wrote a Go load recorder that checks each storm from outside, and reported a two-way comparison as run, without claiming a winner. Built with TypeScript, Elixir, OTP, PostgreSQL, Stripe, Go.
 Token Keeper
 github.com/djwirz/token-keeper
 Keeps third-party account connections alive: OAuth tokens refreshed and re-verified on a schedule, state reported through one signed webhook. Built with Python, AWS Lambda, Amazon SQS, Amazon DynamoDB, Amazon EventBridge, AWS KMS.
@@ -65,12 +69,6 @@ A read-only, patient-scoped MCP server over synthetic FHIR data, with an eval su
 Coverage Check
 github.com/djwirz/coverage-check
 Bulk insurance eligibility checks against a rate-limited, unreliable mock payer, with FHIR results, on Kubernetes. Built with Python, FastAPI, PostgreSQL, FHIR, Kubernetes, Docker.
-bid-storm
-Live demo · github.com/djwirz/bid-storm
-A Go load generator that records every stage of a storm of auction bids against a local Holdfast, then checks the recording; a live page shows a recorded storm and sweeps, and compares Holdfast with holdfast-ex. Built with Go, Load testing, Server-Sent Events, Python, DuckDB, TypeScript.
-holdfast-ex
-Live demo · github.com/djwirz/holdfast-ex
-Holdfast's problem solved again in Elixir/OTP: one process per auction, an append-only event log, holds derived from state, live on Railway. Built with Elixir, OTP, Event sourcing, PostgreSQL, Stripe, OpenTelemetry.
 Skills
 TypeScript, Node.js, PostgreSQL, Stripe, Redis, Server-Sent Events, Playwright, OpenTelemetry, CI/CD, Python, AWS Lambda, Amazon SQS, Amazon DynamoDB, Amazon EventBridge, AWS KMS, AWS CDK, OAuth, Observability, MCP, FHIR, Evals, LLM APIs, FastAPI, Kubernetes, Docker, Amazon EKS, Go, Load testing, DuckDB, Elixir, OTP, Event sourcing, React, Express, pg-boss, Mentoring, JavaScript, AWS, Code review, Regulated software development
 Education
