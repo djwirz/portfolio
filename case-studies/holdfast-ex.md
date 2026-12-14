@@ -1,11 +1,11 @@
 # Holdfast again in Elixir/OTP: one process per auction, a log that rebuilds it, and a hold behind every bid
 
-**Live:** https://holdfast-ex-production.up.railway.app · **Code:** https://github.com/djwirz/holdfast-ex · **Skills proven:** Elixir, OTP, Event sourcing, PostgreSQL, Stripe, OpenTelemetry, CI/CD
+**Live:** https://holdfast-web-production-aa99a8ad.up.railway.app · **Code:** https://github.com/djwirz/holdfast-ex · **Skills proven:** Elixir, OTP, Event sourcing, PostgreSQL, Stripe, OpenTelemetry, CI/CD
 
 ![Two people bid against each other in two browsers. Each page updates live, the loser is told they were outbid, a bid under the minimum is refused, and the auction ends on the server's clock.](https://raw.githubusercontent.com/djwirz/holdfast-ex/main/docs/img/demo.gif)
 
 ## The story
-**Context.** [Holdfast](https://github.com/djwirz/holdfast) solves auctions where a bid counts only once a Stripe test-mode hold covers it, in TypeScript with one Postgres row lock ordering the bids. holdfast-ex solves the same problem a second way, in a language and runtime that were new to me: each auction is one supervised process that decides its bids and rebuilds itself from an append-only event log, so a crash is a restart, not a repair. Holdfast's page and load test run against it unchanged.
+**Context.** [Holdfast](https://github.com/djwirz/holdfast) solves auctions where a bid counts only once a Stripe test-mode hold covers it, in TypeScript with one Postgres row lock ordering the bids. holdfast-ex solves the same problem a second way, in a language and runtime that were new to me: each auction is one supervised process that decides its bids and rebuilds itself from an append-only event log, so a crash is a restart, not a repair. Holdfast's page and load test run against it unchanged; the page is its own service, [holdfast-web](https://github.com/djwirz/holdfast-web), in front of either API.
 
 **My role and constraints.** Solo project, AI-assisted (Claude Code): each slice was planned and approved before any code, one pull request per slice. Stripe test mode and synthetic data only, one Railway node with a hard spending limit, and Grafana Cloud shared with another project.
 
@@ -23,6 +23,6 @@
 ## The evidence
 - Property tests over random commands, times around the end of an auction, repeated keys and log truncation, shown to catch a deliberately broken rule.
 - Storms run with a node killed or the two nodes split, and the invariants checked from the log afterwards.
-- A trace of one bid across two nodes, an alert runbook, and ADRs 0001 to 0022.
+- A trace of one bid across two nodes, an alert runbook, and ADRs 0001 to 0023.
 - The [case study in the repo](https://github.com/djwirz/holdfast-ex/blob/main/docs/case-study.md) has the longer account.
 - Known limits: a correctness exercise, not a throughput measurement or a comparison with Holdfast; Railway's budget alert was not drilled; one node deployed.

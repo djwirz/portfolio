@@ -119,7 +119,7 @@
           "label": "Stripe holds and real-time bidding"
         }
       ],
-      "url": "https://holdfast-production-ba968615.up.railway.app",
+      "url": "https://holdfast-web-production-9f4b6a45.up.railway.app",
       "repo": "https://github.com/djwirz/holdfast",
       "depth": 3,
       "skills": [
@@ -136,8 +136,9 @@
       "evidence": [
         "Load test of near-simultaneous bids with an invariant checker",
         "End-to-end trace of one bid",
-        "ADRs 0001 to 0007",
-        "CI with unit, integration and Playwright tests"
+        "ADRs 0001 to 0009",
+        "CI with unit, integration and load tests",
+        "The page is its own service (holdfast-web), with Playwright browser tests"
       ],
       "case_study": "case-studies/holdfast.md"
     },
@@ -286,7 +287,7 @@
           "label": "Stripe holds and real-time bidding, told a second way"
         }
       ],
-      "url": "https://holdfast-ex-production.up.railway.app",
+      "url": "https://holdfast-web-production-aa99a8ad.up.railway.app",
       "repo": "https://github.com/djwirz/holdfast-ex",
       "depth": 3,
       "skills": [
@@ -302,7 +303,8 @@
         "Property tests of the pure core, shown to catch a deliberately broken rule",
         "Holdfast's page and storm run against two clustered nodes, with the invariants checked from the log",
         "One bid's trace across two nodes; four alerts each fired on purpose, with a runbook",
-        "ADRs 0001 to 0022"
+        "ADRs 0001 to 0023",
+        "The same page as Holdfast (holdfast-web), deployed as its own service in front of this API"
       ],
       "case_study": "case-studies/holdfast-ex.md"
     }
