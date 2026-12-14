@@ -25,4 +25,4 @@
 - Storms run with a node killed or the two nodes split, and the invariants checked from the log afterwards.
 - A trace of one bid across two nodes, an alert runbook, and ADRs 0001 to 0023.
 - The [case study in the repo](https://github.com/djwirz/holdfast-ex/blob/main/docs/case-study.md) has the longer account.
-- Known limits: a correctness exercise, not a throughput measurement or a comparison with Holdfast; Railway's budget alert was not drilled; one node deployed.
+- Known limits: a correctness exercise, not a throughput measurement or a comparison with Holdfast (the [recorded comparison of the two](https://bid-storm.pages.dev/comparison) claims no winner); Railway's budget alert was not drilled; one node deployed.
