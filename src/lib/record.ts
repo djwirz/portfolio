@@ -19,6 +19,14 @@ const Project = z.looseObject({
   case_study: z.string().optional(),
 });
 
+// Several artifacts told as one project on /resume/. The kit's scripts don't read this.
+const ResumeEntry = z.object({
+  name: z.string(),
+  members: z.array(z.object({ project: z.string(), label: z.string(), url: z.string().optional() })).min(2),
+  bullets: z.array(z.string()).min(1),
+  skills: z.array(z.string()).min(1),
+});
+
 const Record = z.looseObject({
   profile: z.looseObject({
     name: z.string(),
@@ -47,6 +55,7 @@ const Record = z.looseObject({
   artifacts: z.array(Project).default([]),
   in_flight: z.array(Project).default([]),
   side_projects: z.array(Project).default([]),
+  resume_entries: z.array(ResumeEntry).default([]),
   education_line: z.string().optional(),
 });
 
@@ -123,6 +132,21 @@ function load() {
   for (const p of [...record.artifacts, ...record.in_flight]) {
     for (const b of p.backs) {
       if (!stories.has(b.story)) problems.push(`${p.name}: backs "${b.story}", but there's no case-studies/${b.story}.md`);
+    }
+  }
+
+  // A grouped résumé entry only names live work, each once, and claims only skills that work has.
+  const grouped = new Set<string>();
+  for (const e of record.resume_entries) {
+    const members = e.members.flatMap(({ project }) => {
+      const found = record.artifacts.find((a) => a.name === project);
+      if (!found) problems.push(`resume_entries: ${e.name} names "${project}", which isn't in artifacts`);
+      if (grouped.has(project)) problems.push(`resume_entries: "${project}" is in more than one place`);
+      grouped.add(project);
+      return found ? [found] : [];
+    });
+    for (const s of e.skills) {
+      if (!members.some((m) => m.skills.includes(s))) problems.push(`resume_entries: ${e.name} lists "${s}", which none of its projects has`);
     }
   }
 

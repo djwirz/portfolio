@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { record, displayName } from "../../lib/record";
-import { jobs, projects, skills } from "../../lib/resume";
+import { jobs, resumeProjects, skills } from "../../lib/resume";
 
 const { profile, links } = record;
 // Only a real site URL (set at deploy), never the build placeholder.
@@ -33,17 +33,20 @@ const bare = (u: string) => u.replace(/^https?:\/\//, "").replace(/\/$/, "");
       </section>
     ))}
 
-    {projects.length > 0 && (
+    {resumeProjects.length > 0 && (
       <>
         <h2>Projects</h2>
-        {projects.map((p) => (
+        {resumeProjects.map((p) => (
           <section class="job">
             <h3>{p.name}</h3>
-            <p class="meta">
-              {p.url && <><a href={p.url}>Live demo</a> · </>}
-              <a href={p.repo}>{bare(p.repo)}</a>
-            </p>
-            <ul><li>{p.one_liner}. Built with {p.skills.slice(0, 6).join(", ")}.</li></ul>
+            {p.links.map((l) => (
+              <p class="meta">
+                {l.label && `${l.label}: `}
+                {l.live && <><a href={l.live.url}>{l.live.text}</a> · </>}
+                <a href={l.repo}>{bare(l.repo)}</a>
+              </p>
+            ))}
+            <ul>{p.bullets.map((b) => <li>{b}</li>)}</ul>
           </section>
         ))}
       </>

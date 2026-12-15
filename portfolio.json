@@ -436,6 +436,22 @@
       ]
     }
   ],
+  "resume_entries": [
+    {
+      "name": "Holdfast",
+      "members": [
+        { "project": "Holdfast", "label": "TypeScript" },
+        { "project": "holdfast-ex", "label": "Elixir/OTP" },
+        { "project": "bid-storm", "label": "Comparison", "url": "https://bid-storm.pages.dev/comparison" }
+      ],
+      "bullets": [
+        "Real-time auctions where a bid counts only once a Stripe test-mode hold covers it",
+        "Built it twice to one HTTP and event-stream contract behind a shared UI: a row lock with an outbox in TypeScript, then a process per auction with an event log in Elixir/OTP",
+        "Wrote a Go load recorder that checks each storm from outside, and reported a two-way comparison as run, without claiming a winner"
+      ],
+      "skills": ["TypeScript", "Elixir", "OTP", "PostgreSQL", "Stripe", "Go"]
+    }
+  ],
   "_artifacts_note": "Public projects at depth 2 or more go in artifacts, with a status of live (a demo you can open), deployed (running, not open to visitors) or measured (run and measured, then taken down). Projects still being built or planned go in in_flight, which the kit's scripts ignore, so planned work never counts as proof (portfolio repo ADR 0006). Employer stories live in case-studies/ and are not artifacts. Side projects (made for their own sake, not backing the career story) go in side_projects, which the kit's scripts also ignore (portfolio repo ADR 0009).",
   "education_line": "Hack Reactor, 2016. Chemistry and Biology coursework, University of Wisconsin–Madison, 2008–2012. About three years of research in the Biophysics Instrumentation Facility; co-author with Darrell R. McCaslin of the poster \"Exploitation of Variable Pathlength Spectroscopy for the Spectroscopic Characterization and Quantitation of Proteins and Peptides\".",
   "education": {

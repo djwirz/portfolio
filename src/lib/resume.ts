@@ -35,6 +35,33 @@ export const jobs: ResumeJob[] = [...record.experience]
 
 export const projects = record.artifacts;
 
+export interface ResumeProject {
+  name: string;
+  links: { label: string; live?: { url: string; text: string }; repo: string }[];
+  bullets: string[];
+}
+
+const bare = (u: string) => u.replace(/^https?:\/\//, "").replace(/\/$/, "");
+const builtWith = (s: string[]) => `Built with ${s.slice(0, 6).join(", ")}`;
+
+/** Live projects as the résumé lists them: a group from resume_entries takes its first member's place. */
+export const resumeProjects: ResumeProject[] = projects.flatMap((p): ResumeProject[] => {
+  const group = record.resume_entries.find((e) => e.members.some((m) => m.project === p.name));
+  if (!group) {
+    const live = p.url ? { url: p.url, text: "Live demo" } : undefined;
+    return [{ name: p.name, links: [{ label: "", live, repo: p.repo }], bullets: [`${p.one_liner}. ${builtWith(p.skills)}.`] }];
+  }
+  if (group.members[0].project !== p.name) return [];
+  const links = group.members.map((m) => {
+    const project = projects.find((a) => a.name === m.project)!;
+    const live = m.url ? { url: m.url, text: bare(m.url) } : project.url ? { url: project.url, text: "Live demo" } : undefined;
+    return { label: m.label, live, repo: project.repo };
+  });
+  const bullets = group.bullets.map((b) => `${b}.`);
+  bullets[bullets.length - 1] += ` ${builtWith(group.skills)}.`;
+  return [{ name: group.name, links, bullets }];
+});
+
 // The same skill under two names in the brag entries.
 const ALIAS: { [name: string]: string } = { DynamoDB: "Amazon DynamoDB", "Stripe API": "Stripe" };
 const canonical = (s: string) => ALIAS[s] ?? s;
