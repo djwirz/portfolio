@@ -1,0 +1,17 @@
+---
+interface Props {
+  /** The group's label, shown above its cards. */
+  label: string;
+  /** One short line under the label. */
+  note?: string;
+  id: string;
+}
+const { label, note, id } = Astro.props;
+---
+<div role="group" aria-labelledby={id} class="rounded-lg border border-dashed border-border p-4 sm:col-span-2">
+  <p id={id} class="font-semibold">{label}</p>
+  {note && <p class="mt-1 text-sm text-muted-foreground">{note}</p>}
+  <div class="mt-3 grid gap-4 sm:grid-cols-2">
+    <slot />
+  </div>
+</div>

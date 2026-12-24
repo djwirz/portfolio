@@ -1,7 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
-import { displayName, sideProjects } from "../../lib/record";
+import ProjectGroup from "../../components/ProjectGroup.astro";
+import { displayName, workbenchBefore, workbenchPool, workbenchAfter } from "../../lib/record";
 ---
 <Base
   title={`Workbench: side projects by ${displayName}`}
@@ -12,6 +13,12 @@ import { displayName, sideProjects } from "../../lib/record";
     Things I'm noodling on for their own sake. They don't retell employer work, so they're kept apart from <a href="/work/" class="underline underline-offset-2">the work</a> and left off my résumé.
   </p>
   <div class="mt-8 grid gap-4 sm:grid-cols-2">
-    {sideProjects.map((project) => <ProjectCard project={project} level={2} />)}
+    {workbenchBefore.map((project) => <ProjectCard project={project} level={2} />)}
+    {workbenchPool.length > 0 && (
+      <ProjectGroup id="pool-heading" label="Pool" note="A small pool system: rack-clock is the scoreboard; pool-match and bracket-engine are the packages under it, and rack-tournaments is the app being built on them.">
+        {workbenchPool.map((project) => <ProjectCard project={project} level={2} />)}
+      </ProjectGroup>
+    )}
+    {workbenchAfter.map((project) => <ProjectCard project={project} level={2} />)}
   </div>
 </Base>

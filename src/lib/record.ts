@@ -222,3 +222,57 @@ export const STORY_ORG: { [story: string]: string } = {
 
 /** Employer stories about one org, in the order above. */
 export const storiesFor = (org: string) => Object.keys(STORY_ORG).filter((s) => STORY_ORG[s] === org);
+
+// --- Lineup (no record fields: derived from backs and resume_entries) ---
+
+/** Projects named by a grouped résumé entry (the Holdfast family). */
+const familyNames = new Set(record.resume_entries.flatMap((e) => e.members.map((m) => m.project)));
+/** The name of that entry, for the group's label on the pages. */
+export const familyLabel = record.resume_entries[0]?.name ?? "";
+
+const rank = (order: string[]) => (p: Project) => {
+  const i = order.indexOf(p.name);
+  return i === -1 ? order.length : i;
+};
+const inOrder = (list: Project[], order: string[]) => {
+  const r = rank(order);
+  return list.map((p, i) => ({ p, i })).sort((a, b) => r(a.p) - r(b.p) || a.i - b.i).map(({ p }) => p);
+};
+
+const isNextStatus = (p: Project) => ["planned", "next"].includes(statusOf(p));
+/** Lineup order for the top group; a project not named here goes after these, in status order. */
+const FEATURED_ORDER = ["Holdfast", "holdfast-ex", "bid-storm", "FHIR over MCP", "Respiratory view", "Coverage Check", "Token Keeper"];
+const SHARED_ORDER = ["late-sync", "synthetic-cohort", "parts-bin"];
+
+/** Home and /work/ lead with these: projects that back an employer story or belong to a résumé family. */
+export const featured = inOrder(
+  projects.filter((p) => !isNextStatus(p) && (p.backs.length > 0 || familyNames.has(p.name))),
+  FEATURED_ORDER,
+);
+/** The résumé family's members, in lineup order, and everything else in the top group. */
+export const featuredFamily = featured.filter((p) => familyNames.has(p.name));
+export const featuredRest = featured.filter((p) => !familyNames.has(p.name));
+/** Work that backs no story itself: shared by the projects above (shown on /work/ only). */
+export const sharedWork = inOrder(
+  projects.filter((p) => !isNextStatus(p) && !featured.includes(p)),
+  SHARED_ORDER,
+);
+
+/** /workbench/ order: Crapless, moonclock, then the pool group, then chicago-euchre; the rest keep status order after. */
+const WORKBENCH_ORDER = ["Crapless", "moonclock", "rack-clock", "pool-match", "bracket-engine", "rack-tournaments", "chicago-euchre"];
+const POOL = ["rack-clock", "pool-match", "bracket-engine", "rack-tournaments"];
+const orderedSide = inOrder(sideProjects, WORKBENCH_ORDER);
+export const workbenchBefore = orderedSide.filter((p) => WORKBENCH_ORDER.indexOf(p.name) < 2 && WORKBENCH_ORDER.includes(p.name));
+export const workbenchPool = orderedSide.filter((p) => POOL.includes(p.name));
+export const workbenchAfter = orderedSide.filter((p) => !workbenchBefore.includes(p) && !workbenchPool.includes(p));
+
+/** A short tagline for a <title>: the one-liner up to its first colon, semicolon or full stop, at most 60 characters (cut at a comma if there is one past 25, else a word), no dangling article. */
+export function tagline(oneLiner: string): string {
+  let t = oneLiner.split(/[:;.]/)[0].trim();
+  if (t.length > 60) {
+    const head = t.slice(0, 60);
+    const comma = head.lastIndexOf(",");
+    t = comma >= 25 ? head.slice(0, comma) : head.replace(/\s+\S*$/, "");
+  }
+  return t.replace(/,$/, "").replace(/\s+(a|an|the|of|to|with|against|that|where|for|and|in|on|by|from|into)$/i, "");
+}

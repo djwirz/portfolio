@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { allProjects, sideProjects, projectSlug, statusOf, STATUS_LABEL, caseStudyTitle, type Project } from "../../lib/record";
+import { allProjects, sideProjects, projectSlug, statusOf, STATUS_LABEL, caseStudyTitle, tagline, type Project } from "../../lib/record";
 
 export async function getStaticPaths() {
   const studies = await getCollection("caseStudies");
@@ -20,7 +20,7 @@ const title = study ? caseStudyTitle(study.body) : project.name;
 const { Content } = study ? await render(study) : { Content: null };
 const spec = project.repo ? `${project.repo}/blob/main/docs/spec.md` : "";
 ---
-<Base title={`${project.name}: ${project.one_liner}`} description={project.one_liner}>
+<Base title={`${project.name}: ${tagline(project.one_liner)}`} description={project.one_liner}>
   <p class="text-sm text-muted-foreground"><a href={index.href} class="hover:underline">{index.label}</a> · {project.name} · {STATUS_LABEL[status]}</p>
   {!study && <h1 class="mt-2 text-3xl font-semibold tracking-tight">{title}</h1>}
   <p class="mt-4 flex flex-wrap gap-4 text-sm font-medium">
