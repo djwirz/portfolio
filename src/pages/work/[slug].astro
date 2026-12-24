@@ -55,7 +55,7 @@ const spec = project.repo ? `${project.repo}/blob/main/docs/spec.md` : "";
         {status === "next" && " It's next in line and not planned yet."}
         {["building", "planned", "next"].includes(status) && " The full deep dive comes when it ships."}
       </p>
-      {project.skills.length > 0 && <p>{status === "released" ? "Stack" : "Planned stack"}: {project.skills.join(", ")}.</p>}
+      {project.skills.length > 0 && <p>{["building", "planned", "next"].includes(status) ? "Planned stack" : "Stack"}: {project.skills.join(", ")}.</p>}
     </div>
   )}
 </Base>

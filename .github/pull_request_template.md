@@ -6,6 +6,9 @@
 ## Record and privacy
 <!-- Record files added or changed, or "none". For any page about employer work: checked against the private guardrails? (Never quote them here.) Anything outward-facing on GitHub or the host that Dan approved? -->
 
+## Synced
+<!-- Project-repo PRs this change covers, as repo#number (or "none"), and whether the table in docs/sync.md was updated. Query: docs/sync.md -->
+
 ## How it was tested
 
 ## How AI was used

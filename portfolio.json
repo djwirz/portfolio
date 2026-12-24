@@ -138,7 +138,7 @@
         "End-to-end trace of one bid",
         "ADRs 0001 to 0009",
         "CI with unit, integration and load tests",
-        "The page is its own service (holdfast-web), with Playwright browser tests"
+        "The page is its own service (holdfast-web), with Playwright browser tests; it uses the parts-bin design system for its tokens, button, field, state pill, announcer, countdown and live price"
       ],
       "case_study": "case-studies/holdfast.md"
     },
@@ -176,7 +176,7 @@
       "evidence": [
         "Concurrency test of the refresh lease",
         "Alarm drills fired live against the deployed stack",
-        "ADRs 0001 to 0020",
+        "ADRs 0001 to 0021",
         "CI with OIDC deploys"
       ],
       "case_study": "case-studies/token-keeper.md"
@@ -324,10 +324,10 @@
         "FHIR"
       ],
       "evidence": [
-        "Released as v0.2.0; FHIR over MCP and Coverage Check install it from a pinned tag",
-        "Tagged v0.1.0 and v0.2.0; v0.2.0 adds one hand-written instruction-like text for a prompt-injection eval",
+        "Released as v0.3.0; FHIR over MCP, Coverage Check and Respiratory view install v0.2.0 from a pinned tag, and late-sync installs v0.3.0",
+        "Tagged v0.1.0 to v0.3.0; v0.2.0 adds one hand-written instruction-like text for a prompt-injection eval, and v0.3.0 adds an inhaler file (inhalers.json) for late-sync",
         "A test checks each generated file against its recorded hash",
-        "ADRs 0001 to 0004, with CI"
+        "ADRs 0001 to 0005, with CI"
       ]
     },
     {
@@ -387,7 +387,8 @@
         "On the current data the summary passed 14 of 21 attempts with Claude Haiku (eight cases; the run stopped at its cost cap)",
         "Oracle and null baselines, and a scripted reader of the real MCP server's output, run in CI with no model",
         "CI with unit tests, the eval baselines, an end-to-end Playwright run of the Compose stack, and a secret scan",
-        "Logs, one trace per summary and counters; tests check the token, patient id and summary text are never recorded"
+        "Logs, one trace per summary and counters; tests check the token, patient id and summary text are never recorded",
+        "The day strips use the parts-bin design system (grid component and its own theme, ADR 0018); a real screen reader and forced colours are not checked"
       ],
       "case_study": "case-studies/respiratory-view.md"
     }
@@ -412,13 +413,17 @@
       "evidence": [
         "House edge of every bet checked against textbook values",
         "Server and two-phone browser tests in CI",
-        "ADRs 0001 to 0010 and a runbook"
+        "The server keeps a log of every accepted action and can rebuild a table from it, tested by restarting it at random points in random play; the code keeps tables in Neon Postgres when given a database URL and otherwise in memory",
+        "The rules also exist as a separate Rust core, rules-core (v0.1.0), held to the same recorded game traces; the server can run on either engine, and Python is the default",
+        "Runs the shared parts-bin design system for its theme, sheet, switch, confirm button and button",
+        "A scheduled workflow checks the live service every six hours",
+        "ADRs 0001 to 0018 and a runbook"
       ],
       "case_study": "case-studies/crapless.md"
     },
     {
       "name": "moonclock",
-      "one_liner": "A wall clock with a glowing moon and a 24-hour dial of sunrise and sunset, built as a browser simulator; the physical clock is not started",
+      "one_liner": "A wall clock with a glowing moon and a 24-hour dial of sunrise and sunset, built as a browser simulator, with a 3D model of its parts written as code and simulated firmware; the physical clock is not started",
       "status": "live",
       "backs": [],
       "url": "https://djwirz.github.io/moonclock/",
@@ -432,7 +437,8 @@
       "evidence": [
         "One Python astronomy core, run by MicroPython in the browser; tested against US Naval Observatory reference values under CPython and single-precision MicroPython in CI",
         "Simulator built in five slices: moon, 24-hour dial, and time travel by playing or stepping a day, a month or a year",
-        "ADRs 0001 to 0003, with CI and a Pages deploy from main"
+        "A 3D model of the parts written as code, with a three-design size comparison, and a firmware program (homing, index sensors, summer time, a light sensor) run against simulated motors; no hardware has been chosen or tested",
+        "ADRs 0001 to 0008, with CI and a Pages deploy from main"
       ]
     }
   ],
