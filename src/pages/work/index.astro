@@ -1,7 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
-import { displayName, projects } from "../../lib/record";
+import ProjectGroup from "../../components/ProjectGroup.astro";
+import { displayName, featuredFamily, featuredRest, familyLabel, sharedWork } from "../../lib/record";
 ---
 <Base
   title={`Work: public projects by ${displayName}`}
@@ -9,9 +10,23 @@ import { displayName, projects } from "../../lib/record";
 >
   <h1 class="text-3xl font-semibold tracking-tight">Work</h1>
   <p class="mt-3 max-w-2xl text-muted-foreground">
-    Live projects first, then deployed and measured ones, then the rest. Where a project backs an employer story, its card says which.
+    Projects that back an employer story come first, with the Holdfast family together. Where a project backs a story, its card says which. Released means a tagged version that other work uses; it may not be deployed.
   </p>
   <div class="mt-8 grid gap-4 sm:grid-cols-2">
-    {projects.map((project) => <ProjectCard project={project} level={2} />)}
+    {featuredFamily.length > 0 && (
+      <ProjectGroup id="family-heading" label={`${familyLabel}, built twice`} note="One problem, two builds behind one page, and the recording that compares them.">
+        {featuredFamily.map((project) => <ProjectCard project={project} level={2} />)}
+      </ProjectGroup>
+    )}
+    {featuredRest.map((project) => <ProjectCard project={project} level={2} />)}
   </div>
+  {sharedWork.length > 0 && (
+    <section class="mt-12" aria-labelledby="shared-heading">
+      <h2 id="shared-heading" class="text-xl font-semibold tracking-tight">Shared by the projects above</h2>
+      <p class="mt-1 max-w-2xl text-sm text-muted-foreground">Data, a library and a design system that the projects above use. They back no story on their own.</p>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        {sharedWork.map((project) => <ProjectCard project={project} level={3} />)}
+      </div>
+    </section>
+  )}
 </Base>
