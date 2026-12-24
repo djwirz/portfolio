@@ -49,7 +49,7 @@ const spec = project.repo ? `${project.repo}/blob/main/docs/spec.md` : "";
         Status: <strong>{STATUS_LABEL[status]}</strong>.
         {status === "deployed" && " It's deployed and running on a host, but there's no public demo to open. The code, decisions and tests are in the repo."}
         {status === "measured" && " It was brought up for a demo window, run and measured, then taken down. The numbers are in the deep dive; there's nothing running to open."}
-        {status === "released" && " It's tagged and released, and other projects here install it from a pinned tag. It isn't deployed anywhere: it's data, not a service."}
+        {status === "released" && (project.url ? " It's released, and other projects here install it. It isn't a service: the link above opens a deployed workshop that shows what it contains." : " It's tagged and released, and other projects here install it from a pinned tag. It isn't deployed anywhere: it's data, not a service.")}
         {status === "building" && " It's being built in thin slices, one pull request each, starting from a written spec and decision records."}
         {status === "planned" && " The spec and decision records are written; the build hasn't started."}
         {status === "next" && " It's next in line and not planned yet."}

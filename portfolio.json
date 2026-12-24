@@ -331,6 +331,31 @@
       ]
     },
     {
+      "name": "parts-bin",
+      "one_liner": "A shared design system for my own projects: design tokens and 24 web components, published to npm, with a deployed workshop that shows every component in each state. Deliberately over-engineered, to show front-end work; no component is marked stable yet",
+      "status": "released",
+      "backs": [],
+      "url": "https://djwirz.github.io/parts-bin/",
+      "repo": "https://github.com/djwirz/parts-bin",
+      "depth": 1,
+      "skills": [
+        "TypeScript",
+        "Lit",
+        "Web Components",
+        "Design Tokens",
+        "Storybook",
+        "Playwright",
+        "Accessibility",
+        "GitHub Actions"
+      ],
+      "evidence": [
+        "@djwirzz/tokens 0.4.0 and @djwirzz/components 0.12.0 are on npm under the MIT licence; the latest components release carries a provenance attestation",
+        "24 components, each with a written brief; four are marked adopted (they run in Holdfast's page) and twenty are still prototypes, none stable. Respiratory view and Crapless use some of the others",
+        "A workshop on GitHub Pages shows every component in each state; CI runs interaction and accessibility checks, light and dark screenshot diffs and a size budget on every pull request",
+        "ADRs 0001 to 0014; releases go through Changesets and npm trusted publishing with no stored token. Early releases failed to publish, and the repo records that"
+      ]
+    },
+    {
       "name": "late-sync",
       "one_liner": "Turns synthetic inhaler sensor data that arrives late, out of order or twice into controller and rescue adherence that says how sure it is",
       "status": "released",
@@ -434,6 +459,139 @@
         "Simulator built in five slices: moon, 24-hour dial, and time travel by playing or stepping a day, a month or a year",
         "ADRs 0001 to 0003, with CI and a Pages deploy from main"
       ]
+    },
+    {
+      "name": "rack-clock",
+      "one_liner": "A scoreboard for 8-ball you prop on the pool rail: chess-clock layout, a winner-stays-on queue, a shot-clock ring and a quick match mode. Installs to the phone and works offline. The front end of a small pool system with pool-match, bracket-engine and rack-tournaments",
+      "status": "live",
+      "backs": [],
+      "url": "https://djwirz.github.io/rack-clock/",
+      "repo": "https://github.com/djwirz/rack-clock",
+      "depth": 2,
+      "skills": [
+        "TypeScript",
+        "Lit",
+        "PWA",
+        "Playwright",
+        "Accessibility",
+        "Property testing"
+      ],
+      "evidence": [
+        "Static app with no backend: installable, works offline, state kept on the phone; end-to-end tests cover offline use, updates and moving a session, with axe accessibility checks",
+        "The scoring logic is pure code with property tests; match scoring comes from the pool-match package",
+        "A plain-words guide for friends at /guide/ says what works today, what is next and what is later",
+        "ADRs 0001 to 0012, with CI and a Pages deploy from main"
+      ],
+      "case_study": "case-studies/rack-clock.md"
+    },
+    {
+      "name": "pool-match",
+      "one_liner": "The match rules a pool scoreboard and a tournament app share, as a small TypeScript package with no dependencies: race to N, one reporter, confirmed by the other player. Used by rack-clock; the demo runs the real package",
+      "status": "live",
+      "backs": [],
+      "url": "https://djwirz.github.io/pool-match/",
+      "repo": "https://github.com/djwirz/pool-match",
+      "depth": 2,
+      "skills": [
+        "TypeScript",
+        "npm publishing",
+        "GitHub Actions",
+        "Property testing"
+      ],
+      "evidence": [
+        "Published to npm as @djwirzz/pool-match, latest 0.1.2, MIT; the README says the contract may change between minor versions",
+        "Released from CI with Changesets and npm trusted publishing, no stored token, with a provenance attestation",
+        "Property tests, and the README's example runs as a test",
+        "ADRs 0001 to 0005, with CI and a Pages deploy for the demo; rack-clock pins 0.1.1"
+      ]
+    },
+    {
+      "name": "bracket-engine",
+      "one_liner": "Tournament brackets worked out from results, so an organiser can fix anything: single and double elimination, round robin, and groups into a bracket. Pure TypeScript with no dependencies; the demo runs the real package, with made-up players",
+      "status": "live",
+      "backs": [],
+      "url": "https://djwirz.github.io/bracket-engine/",
+      "repo": "https://github.com/djwirz/bracket-engine",
+      "depth": 2,
+      "skills": [
+        "TypeScript",
+        "npm publishing",
+        "GitHub Actions",
+        "Property testing"
+      ],
+      "evidence": [
+        "Published to npm as @djwirzz/bracket-engine 0.1.1, MIT, with a provenance attestation, released from CI",
+        "Property tests with fast-check, and the README's worked example runs as a test",
+        "Results are the only thing stored and the bracket is derived again each time; eleven rule defaults (forfeits, byes, tie-breaks and others) are listed in the repo as still waiting for a decision",
+        "ADRs 0001 to 0007, with CI and a Pages deploy for the demo; rack-tournaments installs 0.1.1"
+      ]
+    },
+    {
+      "name": "rack-tournaments",
+      "one_liner": "Async pool tournaments for a friend group, played on rack-clock: a static app with a Supabase Postgres backend. You can create a tournament, invite people by personal link, start it and see the bracket. Reporting and confirming results is not built yet, and no tournament has been run on it",
+      "status": "building",
+      "backs": [],
+      "url": "",
+      "repo": "https://github.com/djwirz/rack-tournaments",
+      "depth": 1,
+      "skills": [
+        "PostgreSQL",
+        "Row-level security",
+        "pgTAP",
+        "Supabase",
+        "TypeScript",
+        "Playwright"
+      ],
+      "evidence": [
+        "Database rules tested in three pgTAP files (119 planned assertions) run in CI, and end-to-end tests with accessibility checks",
+        "Row-level security keeps phone numbers private by default (ADR 0004); phone sign-in is written but switched off, and people sign in by personal link or as guests",
+        "Draws its bracket with bracket-engine; it does not use pool-match yet",
+        "ADRs 0001 to 0009, built in thin slices, one pull request each"
+      ]
+    },
+    {
+      "name": "chicago-euchre",
+      "one_liner": "A phone-first web table for a family's bid euchre: join by link, take a seat, and the server deals and keeps the rules. The rules engine and server are built and tested, and the page can join, bid and play a hand. Scoring a whole game on the page and tables that survive a restart are still to do",
+      "status": "building",
+      "backs": [],
+      "url": "",
+      "repo": "https://github.com/djwirz/chicago-euchre",
+      "depth": 1,
+      "skills": [
+        "Python",
+        "FastAPI",
+        "WebSockets",
+        "TypeScript",
+        "Lit",
+        "Property testing"
+      ],
+      "evidence": [
+        "A rules engine with property tests, and a server whose per-seat views are tested not to depend on anyone else's cards",
+        "The page uses the parts-bin tokens and components",
+        "Free-tier hosting: tables live in memory, so a restart ends a game, and the first visit after a quiet spell can take about a minute",
+        "ADRs 0001 to 0011, built in thin slices, one pull request each"
+      ]
+    },
+    {
+      "name": "cartkit",
+      "one_liner": "A from-scratch dev loop for the Nintendo Entertainment System: write 6502 assembly, run make, and a ROM boots in an emulator a second later. The ROM draws a floor and moves one sprite; it is not a game, and it is not deployed",
+      "status": "building",
+      "backs": [],
+      "url": "",
+      "repo": "https://github.com/djwirz/cartkit",
+      "depth": 1,
+      "skills": [
+        "6502 assembly",
+        "Python",
+        "Make",
+        "GitHub Actions"
+      ],
+      "evidence": [
+        "CI builds the ROM on every pull request and runs it headless in an emulator, checking that the sprite moves when a button is pressed",
+        "Python tools turn PNGs into tiles and palettes, with unit tests; tests check the ROM file's header, size and symbols",
+        "ADRs 0001 to 0010; the repo's case study lists what went wrong and what the tests cannot see, such as real hardware"
+      ],
+      "case_study": "case-studies/cartkit.md"
     }
   ],
   "resume_entries": [
