@@ -9,6 +9,7 @@ const body = {
   full_name: profile.name,
   email: profile.email!,
   github_url: links.github,
+  linkedin_url: links.linkedin,
   resume_url: new URL("/hidden/scribe/resume/", Astro.site).href,
 };
 const fields = Object.entries(body);
@@ -70,7 +71,8 @@ Content-Type: application/json
 {fields.map(([key, value], i) => (
   <>  "{key}": "{value.startsWith("http") ? <a class="underline" href={value}>{value}</a> : value}"{i < fields.length - 1 ? "," : ""}{"\n"}</>
 ))}{"}"}</code></pre>
-    <p class="mt-2 text-sm"><a class="underline" href="/hidden/scribe/resume/">Read the résumé</a></p>
+    <p class="mt-3">The posting lists four fields; the API asked for a fifth, <code>linkedin_url</code>.</p>
+    <p class="mt-2 text-sm"><a class="underline" href="/hidden/scribe/application/">See it sent, and the response</a> · <a class="underline" href="/hidden/scribe/resume/">Read the résumé</a></p>
 
     <h2 class="mt-10 text-xl font-semibold">Your posting, checked against my work</h2>
     <ul class="mt-4 divide-y divide-border border-y border-border">

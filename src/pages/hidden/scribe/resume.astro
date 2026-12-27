@@ -116,12 +116,13 @@ const education = [
 <Base title={`Résumé for Scribe: ${displayName}`} description={`${displayName}'s résumé for Scribe.`}>
   <meta slot="head" name="robots" content="noindex, nofollow" />
   <div class="resume max-w-3xl">
-    <p class="py-3 text-sm text-muted-foreground print:hidden"><a href="/hidden/scribe/">Back to the application</a> · To save a copy, print this page.</p>
+    <p class="py-3 text-sm text-muted-foreground print:hidden"><a href="/hidden/scribe/">Back to the letter</a> · <a href="/hidden/scribe/application/">The request and response</a> · To save a copy, print this page.</p>
     <h1 class="mt-2 text-3xl font-semibold tracking-tight">{profile.name}</h1>
     <p class="mt-2 text-sm">
       {profile.location} · <a href={`mailto:${profile.email}`}>{profile.email}</a>
       {" · "}<a href={links.site}>{bare(links.site!)}</a>
       {" · "}<a href={links.github}>{bare(links.github)}</a>
+      {" · "}<a href={links.linkedin}>{bare(links.linkedin)}</a>
     </p>
     <p class="mt-4">{summary}</p>
 
