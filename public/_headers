@@ -7,3 +7,7 @@
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Unlisted application pages (spec §5).
+/hidden/*
+  X-Robots-Tag: noindex, nofollow
