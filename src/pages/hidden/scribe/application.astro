@@ -1,0 +1,61 @@
+---
+// The application as it was sent, with the API's answers (spec §5). Unlisted and noindex.
+import Base from "../../../layouts/Base.astro";
+import { record, displayName } from "../../../lib/record";
+
+const { profile, links } = record;
+const request = `curl -i -X POST https://apply.scribe.com \\
+  -H 'Content-Type: application/json' \\
+  -d '${JSON.stringify(
+    {
+      full_name: profile.name,
+      email: profile.email,
+      github_url: links.github,
+      linkedin_url: links.linkedin,
+      resume_url: new URL("/hidden/scribe/resume/", Astro.site).href,
+    },
+    null,
+    2,
+  )}'`;
+const rejected = `HTTP/2 400
+
+{"ok":false,"errors":[{"field":"linkedin_url","message":"linkedin_url must be a non-empty string"}]}`;
+const art = String.raw` __     __         _
+ \ \   / /        ( )
+  \ \_/ /__  _   _|/__   _____
+   \   / _ \| | | | \ \ / / _ \
+    | | (_) | |_| |  \ V /  __/
+    |_|\___/ \__,_| _ \_/ \___|  _
+                   | (_)        | |
+   __ _ _ __  _ __ | |_  ___  __| |
+  / _' | '_ \| '_ \| | |/ _ \/ _' |
+ | (_| | |_) | |_) | | |  __/ (_| |
+  \__,_| .__/| .__/|_|_|\___|\__,_|
+ | |   | |   | |
+ | |_ _|_|   |_|
+ | __/ _ \
+ | || (_) |
+  \__\___/         _ _          _
+  / ____|         (_) |        | |
+ | (___   ___ _ __ _| |__   ___| |
+  \___ \ / __| '__| | '_ \ / _ \ |
+  ____) | (__| |  | | |_) |  __/_|
+ |_____/ \___|_|  |_|_.__/ \___(_)`.replaceAll("_'", "_`");
+const block = "mt-3 overflow-x-auto rounded-lg bg-muted p-4 font-mono text-sm leading-6";
+---
+<Base title={`${displayName}'s application to Scribe, as sent`} description={`The request ${displayName} sent to Scribe, and the answer.`}>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <div class="max-w-2xl">
+    <p class="text-sm text-muted-foreground"><a class="underline" href="/hidden/scribe/">Back to the letter</a> · <a class="underline" href="/hidden/scribe/resume/">Résumé</a></p>
+    <h1 class="mt-2 text-3xl font-semibold tracking-tight">Sent, December 27, 2026</h1>
+    <p class="mt-4">The posting lists four fields. The first try sent those four, and the API asked for a fifth:</p>
+    <pre class="mt-3 whitespace-pre-wrap break-words rounded-lg bg-muted p-4 text-sm leading-6"><code>{rejected}</code></pre>
+
+    <h2 class="mt-10 text-xl font-semibold">The request that went through</h2>
+    <pre class="mt-3 whitespace-pre-wrap break-words rounded-lg bg-muted p-4 text-sm leading-6"><code>{request}</code></pre>
+
+    <h2 class="mt-10 text-xl font-semibold">The response</h2>
+    <p class="mt-3 font-mono text-sm">HTTP/2 201</p>
+    <pre class={block} style="line-height: 1.2" role="img" aria-label="ASCII art reading: You've applied to Scribe!">{art}</pre>
+  </div>
+</Base>
