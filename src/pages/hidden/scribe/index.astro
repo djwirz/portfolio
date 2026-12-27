@@ -1,0 +1,104 @@
+---
+// Unlisted page for one application (spec §5): not in the nav, the sitemap or llms.txt,
+// and noindex here and in public/_headers. Anyone with the URL can still read it.
+import Base from "../../../layouts/Base.astro";
+import { record, displayName } from "../../../lib/record";
+
+const { profile, links } = record;
+const body = {
+  full_name: profile.name,
+  email: profile.email!,
+  github_url: links.github,
+  resume_url: new URL("/hidden/scribe/resume/", Astro.site).href,
+};
+const fields = Object.entries(body);
+
+const repo = (name: string) => `https://github.com/djwirz/${name}`;
+const rows = [
+  {
+    asks: "from database and API to UI",
+    mark: "Yes",
+    name: "Holdfast",
+    text: "Real-time auctions where a bid counts only once a Stripe test-mode hold covers it. PostgreSQL through to the page, live for you to bid on.",
+    links: [
+      ["Live demo", "https://holdfast-web-production-9f4b6a45.up.railway.app"],
+      ["Case study", "/work/holdfast/"],
+      ["Code", repo("holdfast")],
+    ],
+  },
+  {
+    asks: "AI/LLM product experience",
+    mark: "Project",
+    name: "FHIR over MCP",
+    text: "A read-only, patient-scoped MCP server over synthetic FHIR data, with an eval suite that checks every claim in an agent's structured answer. Deployed, behind a token.",
+    links: [["Case study", "/work/fhir-over-mcp/"], ["Code", repo("fhir-over-mcp")]],
+  },
+  {
+    asks: "test coverage and observability",
+    mark: "Yes",
+    name: "Token Keeper",
+    text: "OAuth tokens refreshed and re-verified on a schedule, on AWS. The refresh lease has a concurrency test, and alarm drills were fired against the deployed stack.",
+    links: [["Case study", "/work/token-keeper/"], ["Code", repo("token-keeper")]],
+  },
+  {
+    asks: "backend services across Python and Go",
+    mark: "Partly",
+    name: "Coverage Check",
+    text: "Python and FastAPI: bulk eligibility checks against an unreliable mock payer, on Kubernetes, measured on EKS in a demo window and then taken down. My professional Python was mostly reporting, and I have not used Go on the job.",
+    links: [["Case study", "/work/coverage-check/"], ["Code", repo("coverage-check")]],
+  },
+  {
+    asks: "startup experience",
+    mark: "Yes",
+    name: "HYP",
+    text: "One of two founding engineers on a real-time auction platform, from founder goals to launch in about 15 months.",
+    links: [["The story", "/experience/real-time-bidding-stripe-holds/"]],
+  },
+  { asks: "Django experience", mark: "No", name: "", text: "I have not used it.", links: [] },
+];
+---
+<Base title={`${displayName} for Scribe: Senior Full-Stack Engineer`} description={`${displayName}'s application to Scribe.`}>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <div class="max-w-2xl">
+    <p class="text-sm text-muted-foreground">For the Scribe team · Senior Full-Stack Engineer</p>
+    <h1 class="mt-1 text-3xl font-semibold tracking-tight">Show, don't tell: here's the request</h1>
+
+    <pre class="mt-6 whitespace-pre-wrap break-words rounded-lg bg-muted p-4 text-sm leading-6"><code>POST https://apply.scribe.com
+Content-Type: application/json
+
+{"{"}
+{fields.map(([key, value], i) => (
+  <>  "{key}": "{value.startsWith("http") ? <a class="underline" href={value}>{value}</a> : value}"{i < fields.length - 1 ? "," : ""}{"\n"}</>
+))}{"}"}</code></pre>
+    <p class="mt-2 text-sm"><a class="underline" href="/hidden/scribe/resume/">Read the résumé</a></p>
+
+    <h2 class="mt-10 text-xl font-semibold">Your posting, checked against my work</h2>
+    <ul class="mt-4 divide-y divide-border border-y border-border">
+      {rows.map((row) => (
+        <li class="py-4">
+          <p class="flex justify-between gap-4 text-sm text-muted-foreground"><span>“{row.asks}”</span><span class="font-mono">{row.mark}</span></p>
+          <p class="mt-1">{row.name && <strong>{row.name}. </strong>}{row.text}</p>
+          {row.links.length > 0 && (
+            <p class="mt-1 text-sm">{row.links.map(([label, href], i) => <>{i > 0 && " · "}<a class="underline" href={href}>{label}<span class="sr-only"> ({row.name})</span></a></>)}</p>
+          )}
+        </li>
+      ))}
+    </ul>
+    <p class="mt-3 text-sm text-muted-foreground">The projects are personal ones, solo and AI-assisted with Claude Code.</p>
+
+    <h2 class="mt-10 text-xl font-semibold">The letter</h2>
+    <div class="mt-4 space-y-4 leading-7">
+      <p>Hi Scribe team,</p>
+      <p>I'd like to be considered for the Senior Full-Stack Engineer role. Owning a product area from database to UI and then watching how it performs is how I like to work.</p>
+      <p>What lines up:</p>
+      <ul class="list-disc space-y-1 pl-5">
+        <li>At Kyros I shipped features end to end in a live React and TypeScript product for web and React Native, and moved legacy modules onto a new architecture with no production incidents.</li>
+        <li>At HYP I was one of two founding engineers, from founder goals to launch in about 15 months.</li>
+        <li>At Propeller Health I built partner and research data reports in Python and Pandas; on my own I have built a FastAPI service and an eval suite for agent answers.</li>
+      </ul>
+      <p>Where I'm thin: My professional Python was mostly reporting, not product services, and I have not used Django or Go on the job. My Python services are personal projects, solo and AI-assisted with Claude Code, which I use every day. TypeScript has been my main language for about three years professionally, with React for about five.</p>
+      <p>I'm in Eau Claire, WI (Central time) and work remotely.</p>
+      <p>Dan Wirz<br /><a class="underline" href={`mailto:${profile.email}`}>{profile.email}</a></p>
+    </div>
+  </div>
+</Base>

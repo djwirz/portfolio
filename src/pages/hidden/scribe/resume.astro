@@ -1,0 +1,156 @@
+---
+// The résumé sent with the Scribe application (spec §5). Unlisted and noindex, like its
+// parent page. No phone number (ADR 0005). Copied from the tailored résumé; bullets are the record's.
+import Base from "../../../layouts/Base.astro";
+import { record, displayName } from "../../../lib/record";
+
+const { profile, links } = record;
+const bare = (u: string) => u.replace(/^https?:\/\//, "").replace(/\/$/, "");
+const summary = "Senior full stack engineer since 2017: end-to-end features in React, TypeScript and Node.js at Kyros, a real-time platform at HYP, and integrations and Python data reports at Propeller Health. Python services and agent evals in personal projects; daily AI-assisted development in Claude Code. Based in Eau Claire, WI; remote.";
+const jobs = [
+  {
+    "head": "Operations, Wally's Vending, May 2025 - Present",
+    "bullets": [
+      "Supported the day-to-day of a family vending business through a transition: routes, inventory, equipment and accounts"
+    ]
+  },
+  {
+    "head": "Senior Software Engineer, Kyros, Apr 2023 - Oct 2024",
+    "bullets": [
+      "Delivered about a dozen large refactors in a live React, TypeScript and Express monolith: Moved legacy modules, including users, scheduling and billing, onto the monolith's second-version architecture with no production incidents, by extending tests to cover existing behavior before each change and running database migrations against generated production-like data",
+      "Shipped patient-facing features in both the React web app and the React Native mobile app: Built each client-side change for both apps and verified every API change against the endpoints each app relied on; a small but regular part of the work",
+      "Mentored 3 junior engineers through code review, pairing and scoped handoffs",
+      "Automated monthly insurance eligibility checks for 1,000–2,000 active patients through the Inovalon API: Replaced a few days a month of portal and spreadsheet work for each of 3–5 billing staff; full runs took about 7–16 minutes after a three-month staged rollout",
+      "Kept eligibility runs under the vendor's 200-request-per-minute limit with 20 concurrent workers: Held traffic at 125–150 requests per minute and retried vendor-side failures in batches",
+      "Rewrote inefficient PostgreSQL billing queries and tightened TypeScript types to match real data: Validated unchecked queries and audited data paths so types reflected what payloads and records actually contained"
+    ]
+  },
+  {
+    "head": "Founding Engineer, HYP, Dec 2021 - Mar 2023",
+    "bullets": [
+      "Took a greenfield real-time auction platform from founder goals to launch in about 15 months: One of 2 founding engineers reporting to the founder; launched after 2 soft launches; wrote HTML and CSS (Tailwind) in the Next.js and React frontend",
+      "Pushed live bid updates to each auction page with GraphQL subscriptions over Redis: Built on a TypeGraphQL and Apollo Server API, so viewers saw a new price as soon as the bid was recorded",
+      "Designed and built, alone, an Instagram verification service on AWS Lambda, SQS and DynamoDB that granted blue checks by matching handles: Exchanged short-lived tokens for 60-day tokens and re-checked every connected account weekly through queue-driven Lambdas",
+      "Resolved near-simultaneous bids in a PostgreSQL transaction with Prisma: Accepted a bid only after a Stripe authorization hold confirmed it, so a bid that couldn't stand left no hold on the bidder's card",
+      "Co-built an internal npm package that deployed Docker containers to AWS ECS: Wrote Dockerfiles for the backend; the package handled deploys to dev and production, one of 3 deployments alongside a Next.js frontend on Vercel and the Instagram verification service"
+    ]
+  },
+  {
+    "head": "Full Stack Engineer, Propeller Health, Sep 2019 - Oct 2021",
+    "bullets": [
+      "Helped make the provider portal work inside Epic's legacy Internet Explorer environment: Used Babel to compile modern JavaScript for old IE while the portal moved incrementally from AngularJS to React, both running in one Webpack bundle"
+    ]
+  },
+  {
+    "head": "Platform Consultant, Propeller Health, May 2018 - Sep 2019",
+    "bullets": [
+      "Built a standalone OAuth service that sent consented patient data to Walgreens' new FHIR server: Ran the OAuth flow, stored and refreshed partner tokens, and forwarded about a dozen Propeller webhook event types; as the first integration on Walgreens' new server, debugged its undocumented behavior from server error responses to reach go-live",
+      "Set up and deployed separate AWS stacks for partner services, later with the Serverless Framework: Built each partner's service as a standalone stack, using AWS services including Lambda, SQS and DynamoDB, so the partner could take it over or pay Propeller for maintenance",
+      "Built partner and research data reports in Python and Pandas, in dozens of file formats: Ran reports on cron or on request and delivered them by SFTP, email and other routes"
+    ]
+  },
+  {
+    "head": "Full Stack Engineer, Propeller Health, May 2017 - May 2018",
+    "bullets": [
+      "Wrote a large share of the generated API tests for Class II medical-device software: One of the 3–4 engineers who did most of the work, filling in tests generated from the API docs across dozens of endpoints, building on a mentor's generator script",
+      "Shipped code under medical-device audit rules: every change tied to a Jira ticket and reviewed"
+    ]
+  },
+  {
+    "head": "Volunteer Instructor, Reboot Kamp, Dec 2016 - Apr 2017",
+    "bullets": [
+      "Taught the second cohort of a four-month software engineering immersive for refugees and Jordanians in Amman: Ran 6-day weeks of two-day sprints, with a cohort that started with more than 30 students and finished in the twenties; coached final projects, including deploying them to AWS"
+    ]
+  }
+];
+const projects = [
+  {
+    "name": "FHIR over MCP",
+    "links": [
+      "https://djwirz.withered-smoke-b9b4.workers.dev/work/fhir-over-mcp/",
+      "https://github.com/djwirz/fhir-over-mcp"
+    ],
+    "bullets": [
+      "A read-only, patient-scoped MCP server over synthetic FHIR data, with an eval suite that checks every claim in an agent's structured answer. Built with Python, CI/CD, MCP, FHIR, Evals"
+    ]
+  },
+  {
+    "name": "Coverage Check",
+    "links": [
+      "https://djwirz.withered-smoke-b9b4.workers.dev/work/coverage-check/",
+      "https://github.com/djwirz/coverage-check"
+    ],
+    "bullets": [
+      "Bulk insurance eligibility checks against a rate-limited, unreliable mock payer, with FHIR results, on Kubernetes. Built with Python, PostgreSQL, Kubernetes, Docker, CI/CD",
+      "Python and FastAPI service deployed to Amazon EKS with AWS CDK for a demo window; CI runs lint, types, tests and an end-to-end run on a local Kubernetes cluster"
+    ]
+  },
+  {
+    "name": "Token Keeper",
+    "links": [
+      "https://djwirz.withered-smoke-b9b4.workers.dev/work/token-keeper/",
+      "https://github.com/djwirz/token-keeper"
+    ],
+    "bullets": [
+      "Keeps third-party account connections alive: OAuth tokens refreshed and re-verified on a schedule, state reported through one signed webhook. Built with Python, CI/CD, AWS Lambda, Amazon SQS, Amazon DynamoDB",
+      "Deployed on AWS with CDK: Lambda, SQS, EventBridge, DynamoDB and KMS encryption of tokens, with least-privilege IAM grants that are unit-tested"
+    ]
+  }
+];
+const skills = [
+  "Languages: TypeScript, JavaScript, Python, Go, SQL",
+  "Frontend and mobile: React, React Native, Next.js",
+  "Backend and data: Node.js, Express, FastAPI, PostgreSQL, Redis, DynamoDB, Prisma, GraphQL, REST API design, webhooks, OAuth, FHIR, rate limiting, database transactions, database migrations",
+  "Cloud and DevOps: AWS, AWS Lambda, Amazon SQS, Amazon DynamoDB, Amazon API Gateway, Amazon EventBridge, AWS ECS, AWS CDK, Docker, Kubernetes, Amazon EKS, CI/CD, Git, OpenTelemetry",
+  "Testing and quality: Jest, Playwright, API testing, automated testing, load testing, code review",
+  "AI: Claude Code, AI-assisted development, LLM APIs, MCP, LLM evals"
+];
+const poster = "https://www.repligen.com/ctech-resources/pdf/University-of-Wisconsin-Characterization-and-Quantitation-of-Proteins-and-Peptides.pdf";
+const education = [
+  "Hack Reactor, 2016",
+  "University of Wisconsin–Madison, Chemistry and Biology coursework, 2008–2012",
+  "- About three years of research in the Biophysics Instrumentation Facility",
+  "- Co-author, with Darrell R. McCaslin, of the conference poster \"Exploitation of Variable Pathlength Spectroscopy for the Spectroscopic Characterization and Quantitation of Proteins and Peptides\""
+];
+---
+<Base title={`Résumé for Scribe: ${displayName}`} description={`${displayName}'s résumé for Scribe.`}>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <div class="resume max-w-3xl">
+    <p class="py-3 text-sm text-muted-foreground print:hidden"><a href="/hidden/scribe/">Back to the application</a> · To save a copy, print this page.</p>
+    <h1 class="mt-2 text-3xl font-semibold tracking-tight">{profile.name}</h1>
+    <p class="mt-2 text-sm">
+      {profile.location} · <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      {" · "}<a href={links.site}>{bare(links.site!)}</a>
+      {" · "}<a href={links.github}>{bare(links.github)}</a>
+    </p>
+    <p class="mt-4">{summary}</p>
+
+    <h2>Experience</h2>
+    {jobs.map((job) => (
+      <section class="job">
+        <h3>{job.head}</h3>
+        <ul>{job.bullets.map((b) => <li>{b}</li>)}</ul>
+      </section>
+    ))}
+
+    <h2>Projects</h2>
+    {projects.map((p) => (
+      <section class="job">
+        <h3>{p.name}</h3>
+        <p class="meta">{p.links.map((l, i) => <>{i > 0 && " · "}<a href={l}>{bare(l)}</a></>)}</p>
+        <ul>{p.bullets.map((b) => <li>{b}</li>)}</ul>
+      </section>
+    ))}
+
+    <h2>Skills</h2>
+    {skills.map((s) => <p>{s}</p>)}
+
+    <h2>Education</h2>
+    <p>{education[0]}</p>
+    <p>{education[1]}</p>
+    <ul>
+      <li>{education[2].replace(/^- /, "")}</li>
+      <li><a href={poster}>{education[3].replace(/^- /, "")}</a></li>
+    </ul>
+  </div>
+</Base>
