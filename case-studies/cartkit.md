@@ -2,7 +2,7 @@
 
 **Code:** https://github.com/djwirz/cartkit · **Skills proven:** 6502 assembly, Python, Make, GitHub Actions
 
-The repo's README plays a short recording of the ship over the floor, made in a headless emulator.
+The repo's README plays a short recording of the ship over the floor, made in a headless emulator. There is also a [plain-language page](https://djwirz.github.io/cartkit/) with the same recording and notes on pixel art and real cartridges.
 
 ## The story
 **Context.** I have always wanted to make a Nintendo ROM and had no working setup. A dev loop decides whether a later game gets made: if an edit takes a minute to see, nothing gets made. So the first milestone is the loop, not a game. 6502 assembly goes in, a ROM comes out, it opens in an emulator about a second after a file is saved, and a headless test in CI proves that the sprite moves when a button is pressed. The ROM boots, draws a brick floor and moves one ship with the d-pad.
