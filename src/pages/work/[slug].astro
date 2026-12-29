@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { allProjects, sideProjects, projectSlug, statusOf, STATUS_LABEL, caseStudyTitle, tagline, type Project } from "../../lib/record";
+import { allProjects, sideProjects, projectSlug, statusOf, urlLabel, STATUS_LABEL, caseStudyTitle, tagline, type Project } from "../../lib/record";
 
 export async function getStaticPaths() {
   const studies = await getCollection("caseStudies");
@@ -24,7 +24,7 @@ const spec = project.repo ? `${project.repo}/blob/main/docs/spec.md` : "";
   <p class="text-sm text-muted-foreground"><a href={index.href} class="hover:underline">{index.label}</a> · {project.name} · {STATUS_LABEL[status]}</p>
   {!study && <h1 class="mt-2 text-3xl font-semibold tracking-tight">{title}</h1>}
   <p class="mt-4 flex flex-wrap gap-4 text-sm font-medium">
-    {project.url && <a href={project.url} class="underline underline-offset-2">Live demo</a>}
+    {project.url && <a href={project.url} class="underline underline-offset-2">{urlLabel(project)}</a>}
     {project.repo && <a href={project.repo} class="underline underline-offset-2">Code</a>}
     {!study && spec && <a href={spec} class="underline underline-offset-2">Spec</a>}
     {study && spec && <a href={`${spec}#4-architecture`} class="underline underline-offset-2">Architecture and data model</a>}
