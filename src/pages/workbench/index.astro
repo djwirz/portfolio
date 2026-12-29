@@ -18,7 +18,7 @@ import { displayName, workbenchBefore, workbenchPool, workbenchAfter } from "../
       {workbenchBefore.map((project) => <ProjectCard project={project} level={2} />)}
     </div>
     {workbenchPool.length > 0 && (
-      <ProjectGroup id="pool-heading" label="Pool" note="A small pool system: rack-clock is the scoreboard; pool-match and bracket-engine are the packages under it, and rack-tournaments is the app being built on them.">
+      <ProjectGroup id="pool-heading" label="Pool" note="A small pool system: rack-clock is the scoreboard; pool-match and bracket-engine are the packages under it, and rack-tournaments is the tournament app built on them, deployed and invite-only.">
         {workbenchPool.map((project) => <ProjectCard project={project} level={2} />)}
       </ProjectGroup>
     )}
