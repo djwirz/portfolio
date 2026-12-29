@@ -468,7 +468,7 @@
     },
     {
       "name": "rack-clock",
-      "one_liner": "A scoreboard for 8-ball you prop on the pool rail: chess-clock layout, a winner-stays-on queue, a shot-clock ring and a quick match mode. Installs to the phone and works offline. The front end of a small pool system with pool-match, bracket-engine and rack-tournaments",
+      "one_liner": "A scoreboard for 8-ball you prop on the pool rail: chess-clock layout, a winner-stays-on queue, a shot-clock ring and a quick match mode. Installs to the phone and works offline. The front end of a small pool system with pool-match, bracket-engine and rack-tournaments, and it can hand a tournament match over to the tournament app by link",
       "status": "live",
       "backs": [],
       "url": "https://djwirz.github.io/rack-clock/",
@@ -485,8 +485,10 @@
       "evidence": [
         "Static app with no backend: installable, works offline, state kept on the phone; end-to-end tests cover offline use, updates and moving a session, with axe accessibility checks",
         "The scoring logic is pure code with property tests; match scoring comes from the pool-match package",
-        "A plain-words guide for friends at /guide/ says what works today, what is next and what is later",
-        "ADRs 0001 to 0012, with CI and a Pages deploy from main"
+        "A plain-words guide for friends at /guide/ says what works today, what is next and what is later, and covers the tournament app too",
+        "The UI moved onto the shared parts-bin tokens and components in slice 9 (menu, sheets, ball and shot-clock ring, queue chips, match screen, share link), pinned to exact versions; the size budget is checked in CI",
+        "Match scoring comes from pool-match 0.1.2. A tournament match can open on the clock from a link and send its racks back by a link (ADR 0014, PR 44); the tournament app's half is built too, but it is not switched on yet and has not been tried at a table",
+        "ADRs 0001 to 0014, with CI and a Pages deploy from main"
       ],
       "case_study": "case-studies/rack-clock.md"
     },
@@ -508,7 +510,7 @@
         "Published to npm as @djwirzz/pool-match, latest 0.1.2, MIT; the README says the contract may change between minor versions",
         "Released from CI with Changesets and npm trusted publishing, no stored token, with a provenance attestation",
         "Property tests, and the README's example runs as a test",
-        "ADRs 0001 to 0005, with CI and a Pages deploy for the demo; rack-clock pins 0.1.1"
+        "ADRs 0001 to 0005, with CI and a Pages deploy for the demo; rack-clock and rack-tournaments pin 0.1.2"
       ]
     },
     {
@@ -534,8 +536,8 @@
     },
     {
       "name": "rack-tournaments",
-      "one_liner": "Async pool tournaments for a friend group, played on rack-clock: a static app with a Supabase Postgres backend. You can create a tournament, invite people by personal link, start it and see the bracket. Reporting and confirming results is not built yet, and no tournament has been run on it",
-      "status": "building",
+      "one_liner": "Async pool tournaments for a friend group: a director invites people by personal link, everyone plays their match when it suits them and scores it on their phone, and the other player confirms. A static app with a Supabase Postgres backend; invite-only, and no tournament has been run on it yet",
+      "status": "deployed",
       "backs": [],
       "url": "",
       "repo": "https://github.com/djwirz/rack-tournaments",
@@ -546,14 +548,24 @@
         "pgTAP",
         "Supabase",
         "TypeScript",
-        "Playwright"
+        "Lit",
+        "Playwright",
+        "Vitest",
+        "Cloudflare Pages",
+        "Fuzz testing"
       ],
       "evidence": [
-        "Database rules tested in three pgTAP files (119 planned assertions) run in CI, and end-to-end tests with accessibility checks",
-        "Row-level security keeps phone numbers private by default (ADR 0004); phone sign-in is written but switched off, and people sign in by personal link or as guests",
-        "Draws its bracket with bracket-engine; it does not use pool-match yet",
-        "ADRs 0001 to 0009, built in thin slices, one pull request each"
-      ]
+        "Deployed on Cloudflare Pages with a hosted Supabase project, and invite-only: you need a director's link, so there is no public demo. Four formats are built: single elimination, round robin, double elimination, and round-robin groups into a bracket (PRs 23, 25, 28)",
+        "Players score a match on their phone with pool-match and the other player confirms or disputes; only confirmed matches move the bracket, which bracket-engine derives from stored facts (ADR 0006, ADR 0010)",
+        "Director tools show a before-and-after of every change before it is saved, and every change goes in an open audit log (ADR 0012, PR 22)",
+        "Personal invite links, guest sign-in the owner can switch on, and owner recovery from the database (ADR 0007, 0008, 0009, 0013); phone numbers stay private by default (ADR 0004). Phone sign-in is written but off, and the text-message account has never been used",
+        "An optional buy-in kept as a ledger of who has paid; it records and never moves money (ADR 0016)",
+        "Tested against a real local Supabase stack with browsers and random actions: the testing report lists ten integrity bugs found and fixed, one of them a director being able to take over the owner (ADR 0018, PR 29). The suite is not in CI, and nothing has been tried on a real phone",
+        "Play now, opening a match on rack-clock and sending the racks back by link, is built on both sides (ADR 0019) but not switched on",
+        "ADRs 0001 to 0019, built in thin slices, one pull request each, on the shared parts-bin look",
+        "Test counts in the December 2026 report: 371 database tests, 210 unit tests, 70 browser tests on a fake backend and 61 full-stack tests, 20 of them random scenarios"
+      ],
+      "case_study": "case-studies/rack-tournaments.md"
     },
     {
       "name": "chicago-euchre",
