@@ -1,5 +1,5 @@
 ---
-import { projectSlug, statusOf, STATUS_LABEL, type Project } from "../lib/record";
+import { projectSlug, statusOf, urlLabel, STATUS_LABEL, type Project } from "../lib/record";
 
 interface Props {
   project: Project;
@@ -42,7 +42,7 @@ const deepDive = `/work/${projectSlug(project.name)}/`;
     </ul>
   )}
   <p class="mt-auto flex flex-wrap gap-x-4 pt-3 text-sm font-medium">
-    {project.url && <a href={project.url} class="inline-block py-1 underline underline-offset-2">Live demo</a>}
+    {project.url && <a href={project.url} class="inline-block py-1 underline underline-offset-2">{urlLabel(project)}</a>}
     {project.repo && <a href={project.repo} class="inline-block py-1 underline underline-offset-2">Code</a>}
     <a href={deepDive} class="inline-block py-1 underline underline-offset-2">Deep dive</a>
   </p>

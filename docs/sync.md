@@ -23,6 +23,7 @@ As of the PR that added this file (2026-12-24), after the audit of that day. "Co
 | moonclock | #13 |
 | crapless | #36 |
 | rules-core | #7 |
+| cartkit | #46 |
 
 Repos with no row yet: `gh repo list djwirz --visibility public --no-archived --json name --jq '.[].name'` against the table.
 

@@ -13,7 +13,10 @@ import { displayName, workbenchBefore, workbenchPool, workbenchAfter } from "../
     Things I'm noodling on for their own sake. They don't retell employer work, so they're kept apart from <a href="/work/" class="underline underline-offset-2">the work</a> and left off my résumé.
   </p>
   <div class="mt-8 grid gap-4 sm:grid-cols-2">
-    {workbenchBefore.map((project) => <ProjectCard project={project} level={2} />)}
+    {/* An odd card before the Pool box takes the whole row, so there's no hole beside it. */}
+    <div class="contents sm:[&>article:last-child:nth-child(odd)]:col-span-2">
+      {workbenchBefore.map((project) => <ProjectCard project={project} level={2} />)}
+    </div>
     {workbenchPool.length > 0 && (
       <ProjectGroup id="pool-heading" label="Pool" note="A small pool system: rack-clock is the scoreboard; pool-match and bracket-engine are the packages under it, and rack-tournaments is the app being built on them.">
         {workbenchPool.map((project) => <ProjectCard project={project} level={2} />)}

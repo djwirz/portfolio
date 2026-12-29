@@ -580,22 +580,24 @@
     },
     {
       "name": "cartkit",
-      "one_liner": "A from-scratch dev loop for the Nintendo Entertainment System: write 6502 assembly, run make, and a ROM boots in an emulator a second later. The ROM draws a floor and moves one sprite; it is not a game, and it is not deployed",
+      "one_liner": "Three small programs for the Nintendo Entertainment System, written from scratch in 6502 assembly: a spaceship you fly with the d-pad, and early versions of a mower and a backyard fire that run on their own. None is a game, and none has run on real hardware",
       "status": "building",
       "backs": [],
-      "url": "",
+      "url": "https://djwirz.github.io/cartkit/",
       "repo": "https://github.com/djwirz/cartkit",
       "depth": 1,
       "skills": [
         "6502 assembly",
         "Python",
         "Make",
+        "pytest",
         "GitHub Actions"
       ],
       "evidence": [
-        "CI builds the ROM on every pull request and runs it headless in an emulator, checking that the sprite moves when a button is pressed",
-        "Python tools turn PNGs into tiles and palettes, with unit tests; tests check the ROM file's header, size and symbols",
-        "ADRs 0001 to 0010; the repo's case study lists what went wrong and what the tests cannot see, such as real hardware"
+        "A website with a page and a recording for each ROM (spaceship, mower, backyard fire); the recordings come from a headless emulator, and there is nothing to play in the browser",
+        "The spaceship flies with the d-pad and has no goal or enemies; the mower and the backyard fire are early versions where the controller does nothing",
+        "CI builds all three ROMs on every pull request and runs them headless in an emulator, checking that the ship moves when a button is pressed and that the other two ignore the controller",
+        "Python tools turn PNGs into tiles and palettes and build the website, with unit tests; ADRs 0001 to 0021"
       ],
       "case_study": "case-studies/cartkit.md"
     }

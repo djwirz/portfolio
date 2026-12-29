@@ -176,6 +176,8 @@ export type Status = keyof typeof STATUS_LABEL;
 
 export const projectSlug = (name: string) => slug(name);
 export const statusOf = (p: Project): Status => p.status ?? "planned";
+/** What a project's url is called. A project still being built has no demo to promise (cartkit's is recordings). */
+export const urlLabel = (p: Project) => (statusOf(p) === "building" ? "Website" : "Live demo");
 
 /** Live projects first, then deployed, measured, released, building, planned, next; lineup order within each. */
 const byStatus = (list: Project[]): Project[] =>
@@ -258,11 +260,11 @@ export const sharedWork = inOrder(
   SHARED_ORDER,
 );
 
-/** /workbench/ order: Crapless, moonclock, then the pool group, then chicago-euchre; the rest keep status order after. */
-const WORKBENCH_ORDER = ["Crapless", "moonclock", "rack-clock", "pool-match", "bracket-engine", "rack-tournaments", "chicago-euchre"];
+/** /workbench/ order: Crapless, moonclock, cartkit, then the pool group, then chicago-euchre; the rest keep status order after. */
+const WORKBENCH_ORDER = ["Crapless", "moonclock", "cartkit", "rack-clock", "pool-match", "bracket-engine", "rack-tournaments", "chicago-euchre"];
 const POOL = ["rack-clock", "pool-match", "bracket-engine", "rack-tournaments"];
 const orderedSide = inOrder(sideProjects, WORKBENCH_ORDER);
-export const workbenchBefore = orderedSide.filter((p) => WORKBENCH_ORDER.indexOf(p.name) < 2 && WORKBENCH_ORDER.includes(p.name));
+export const workbenchBefore = orderedSide.filter((p) => WORKBENCH_ORDER.includes(p.name) && WORKBENCH_ORDER.indexOf(p.name) < WORKBENCH_ORDER.indexOf(POOL[0]));
 export const workbenchPool = orderedSide.filter((p) => POOL.includes(p.name));
 export const workbenchAfter = orderedSide.filter((p) => !workbenchBefore.includes(p) && !workbenchPool.includes(p));
 
