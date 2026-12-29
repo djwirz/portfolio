@@ -487,7 +487,7 @@
         "The scoring logic is pure code with property tests; match scoring comes from the pool-match package",
         "A plain-words guide for friends at /guide/ says what works today, what is next and what is later, and covers the tournament app too",
         "The UI moved onto the shared parts-bin tokens and components in slice 9 (menu, sheets, ball and shot-clock ring, queue chips, match screen, share link), pinned to exact versions; the size budget is checked in CI",
-        "Match scoring comes from pool-match 0.1.2. A tournament match can open on the clock from a link and send its racks back by a link (ADR 0014, PR 44); the tournament app's half is built too, but it is not switched on yet and has not been tried at a table",
+        "Match scoring comes from pool-match 0.1.2. A tournament match can open on the clock from a link and send its racks back by a link (ADR 0014, PR 44); the tournament app's half is merged too and its database function is live, but the button stays hidden until a build variable is set, and none of it has been tried on a phone",
         "ADRs 0001 to 0014, with CI and a Pages deploy from main"
       ],
       "case_study": "case-studies/rack-clock.md"
@@ -561,7 +561,7 @@
         "Personal invite links, guest sign-in the owner can switch on, and owner recovery from the database (ADR 0007, 0008, 0009, 0013); phone numbers stay private by default (ADR 0004). Phone sign-in is written but off, and the text-message account has never been used",
         "An optional buy-in kept as a ledger of who has paid; it records and never moves money (ADR 0016)",
         "Tested against a real local Supabase stack with browsers and random actions: the testing report lists ten integrity bugs found and fixed, one of them a director being able to take over the owner (ADR 0018, PR 29). The suite is not in CI, and nothing has been tried on a real phone",
-        "Play now, opening a match on rack-clock and sending the racks back by link, is built on both sides (ADR 0019) but not switched on",
+        "Play now, opening a match on rack-clock and sending the racks back by link, is built and merged on both sides, with its database function live (ADR 0019); the button is switched on only when a build variable is set, which has not been done, and it has not been tried on a phone",
         "ADRs 0001 to 0019, built in thin slices, one pull request each, on the shared parts-bin look",
         "Test counts in the December 2026 report: 371 database tests, 210 unit tests, 70 browser tests on a fake backend and 61 full-stack tests, 20 of them random scenarios"
       ],
